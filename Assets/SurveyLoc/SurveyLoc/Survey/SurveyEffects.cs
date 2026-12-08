@@ -1,0 +1,135 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+[Serializable]
+public abstract class SurveyEffect
+{
+    public abstract void Run(SurveyContext ctx);
+
+    public static void RunAll(List<SurveyEffect> list, SurveyContext ctx)
+    {
+        if (list == null) return;
+        foreach (var e in list) e?.Run(ctx);
+    }
+}
+
+[Serializable]
+public class AddCounter : SurveyEffect
+{
+    public string counter = SurveyContext.ISANG;
+    public int amount = 1;
+    public override void Run(SurveyContext ctx) => ctx.Add(counter, amount);
+}
+
+[Serializable]
+public class SetFlag : SurveyEffect
+{
+    public string flag;
+    public bool on = true;
+    public override void Run(SurveyContext ctx) => ctx.SetFlag(flag, on);
+}
+
+[Serializable]
+public class SetTruth : SurveyEffect
+{
+    public string truthKey;
+    public int value;
+    public override void Run(SurveyContext ctx) => ctx.truths[truthKey] = value;
+}
+
+//고른 답이랑 맞는 방들 의심+
+[Serializable]
+public class UisimByAnswer : SurveyEffect
+{
+    public float amount = 10f;
+    public override void Run(SurveyContext ctx)
+    {
+        if (ctx.CurrentQuestion == null) return;
+        ctx.RaiseUisim(ctx.CurrentQuestion.truthKey, ctx.LastValue, amount);
+    }
+}
+
+//게임쪽에서 이름으로 받아서 처리~
+[Serializable]
+public class RaiseEvent : SurveyEffect
+{
+    public string name;
+    public float f;
+    public string s;
+    public bool useAnswerValue = true;
+    public int i;
+    public override void Run(SurveyContext ctx) => ctx.Raise(name, useAnswerValue ? ctx.LastValue : i, f, s);
+}
+
+[Serializable]
+public class PlaySound : SurveyEffect
+{
+    public AudioClip clip;
+    [Range(0f, 1f)] public float volume = 1f;
+    public override void Run(SurveyContext ctx) => ctx.PlaySound(clip, volume);
+}
+
+[Serializable]
+public class InsertQuestion : SurveyEffect
+{
+    public SurveyQuestion question;
+    public override void Run(SurveyContext ctx) => ctx.flow?.Insert(question);
+}
+
+[Serializable]
+public class SkipTo : SurveyEffect
+{
+    public string questionId;
+    public override void Run(SurveyContext ctx) => ctx.flow?.SkipTo(questionId);
+}
+
+[Serializable]
+public class EndSurvey : SurveyEffect
+{
+    public override void Run(SurveyContext ctx) => ctx.flow?.End();
+}
+
+[Serializable]
+public class SetLanguage : SurveyEffect
+{
+    public Lang lang;
+    public override void Run(SurveyContext ctx) => Loc.SetLang(lang);
+}
+
+[Serializable]
+public class SetToken : SurveyEffect
+{
+    public string token;
+    public string value;
+    public override void Run(SurveyContext ctx) => Loc.SetToken(token, value);
+}
+
+[Serializable]
+public class Chance : SurveyEffect
+{
+    [Range(0f, 1f)] public float p = 0.5f;
+    [SerializeReference, SubclassPicker] public List<SurveyEffect> then = new List<SurveyEffect>();
+    [SerializeReference, SubclassPicker] public List<SurveyEffect> otherwise = new List<SurveyEffect>();
+
+    public override void Run(SurveyContext ctx)
+    {
+        RunAll(UnityEngine.Random.value < p ? then : otherwise, ctx);
+    }
+}
+
+[Serializable]
+public class IfThen : SurveyEffect
+{
+    [SerializeReference, SubclassPicker] public List<SurveyCondition> conditions = new List<SurveyCondition>();
+    [SerializeReference, SubclassPicker] public List<SurveyEffect> then = new List<SurveyEffect>();
+    [SerializeReference, SubclassPicker] public List<SurveyEffect> otherwise = new List<SurveyEffect>();
+
+    public override void Run(SurveyContext ctx)
+    {
+        bool ok = true;
+        foreach (var c in conditions)
+            if (c != null && !c.Check(ctx)) { ok = false; break; }
+        RunAll(ok ? then : otherwise, ctx);
+    }
+}

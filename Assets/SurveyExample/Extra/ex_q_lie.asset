@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1f4e57ab4e40b444a4c6cfee2dc4672, type: 3}
+  m_Name: ex_q_lie
+  m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
+  id: ex_q_lie
+  type: 4
+  textKeys:
+  - ex_q_lie.text
+  truthKey: 
+  chance: 1
+  showIf: []
+  answers:
+  - textKey: answer.yes
+    rawText: 
+    value: 0
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects:
+    - rid: 5172024813188022412
+    - rid: 5172024813188022413
+  - textKey: answer.no
+    rawText: 
+    value: 1
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects:
+    - rid: 5172024813188022414
+  - textKey: answer.dontknow
+    rawText: 
+    value: 2
+    isang: 1
+    onlyLangs: 
+    showIf: []
+    effects: []
+  useRange: 0
+  rangeFrom: 0
+  rangeTo: 100
+  rangeStep: 1
+  rangeEffects: []
+  afterAny: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5172024813188022412
+      type: {class: IfThen, ns: , asm: Assembly-CSharp}
+      data:
+        conditions:
+        - rid: 5172024813188022415
+        then:
+        - rid: 5172024813188022416
+        otherwise: []
+    - rid: 5172024813188022413
+      type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
+      data:
+        name: uisim_undo
+        f: 0
+        s: 
+        useAnswerValue: 1
+        i: 0
+    - rid: 5172024813188022414
+      type: {class: IfThen, ns: , asm: Assembly-CSharp}
+      data:
+        conditions:
+        - rid: 5172024813188022417
+        then:
+        - rid: 5172024813188022418
+        otherwise:
+        - rid: 5172024813188022419
+    - rid: 5172024813188022415
+      type: {class: PrevWasLie, ns: , asm: Assembly-CSharp}
+      data:
+        not: 1
+    - rid: 5172024813188022416
+      type: {class: AddCounter, ns: , asm: Assembly-CSharp}
+      data:
+        counter: geojit
+        amount: 1
+    - rid: 5172024813188022417
+      type: {class: PrevWasLie, ns: , asm: Assembly-CSharp}
+      data:
+        not: 0
+    - rid: 5172024813188022418
+      type: {class: AddCounter, ns: , asm: Assembly-CSharp}
+      data:
+        counter: geojit
+        amount: 1
+    - rid: 5172024813188022419
+      type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
+      data:
+        name: uisim_deep
+        f: 0
+        s: 
+        useAnswerValue: 1
+        i: 0

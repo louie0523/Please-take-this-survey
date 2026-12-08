@@ -43,10 +43,15 @@ public class ViewCameraController : MonoBehaviour
             return;
         }
 
-        if (TurnPressed() && Current.backView != null)
+        //뒤돌기 없으면 나가기로~
+        if (TurnPressed())
         {
-            GoTo(Current.backView);
-            return;
+            ViewPoint next = Current.backView != null ? Current.backView : Current.exitView;
+            if (next != null)
+            {
+                GoTo(next);
+                return;
+            }
         }
 
         if (Clicked() && !OverUI())

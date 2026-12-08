@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1f4e57ab4e40b444a4c6cfee2dc4672, type: 3}
+  m_Name: ex_q_009
+  m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
+  id: ex_q_009
+  type: 2
+  textKeys:
+  - ex_q_009.text
+  truthKey: room_odd
+  chance: 1
+  showIf: []
+  answers:
+  - textKey: answer.yes
+    rawText: 
+    value: 0
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects: []
+  - textKey: answer.no
+    rawText: 
+    value: 1
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects: []
+  useRange: 0
+  rangeFrom: 0
+  rangeTo: 100
+  rangeStep: 1
+  rangeEffects: []
+  afterAny:
+  - rid: 5172024813188022454
+  - rid: 5172024813188022455
+  references:
+    version: 2
+    RefIds:
+    - rid: 5172024813188022454
+      type: {class: UisimByAnswer, ns: , asm: Assembly-CSharp}
+      data:
+        amount: 10
+    - rid: 5172024813188022455
+      type: {class: IfThen, ns: , asm: Assembly-CSharp}
+      data:
+        conditions:
+        - rid: 5172024813188022456
+        then:
+        - rid: 5172024813188022457
+        otherwise: []
+    - rid: 5172024813188022456
+      type: {class: CounterAtLeast, ns: , asm: Assembly-CSharp}
+      data:
+        not: 1
+        counter: liecheck
+        value: 2
+    - rid: 5172024813188022457
+      type: {class: Chance, ns: , asm: Assembly-CSharp}
+      data:
+        p: 0.5
+        then:
+        - rid: 5172024813188022458
+        - rid: 5172024813188022459
+        otherwise: []
+    - rid: 5172024813188022458
+      type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
+      data:
+        question: {fileID: 11400000, guid: e1ab27c0529f2684f8055f04856d68e1, type: 2}
+    - rid: 5172024813188022459
+      type: {class: AddCounter, ns: , asm: Assembly-CSharp}
+      data:
+        counter: liecheck
+        amount: 1

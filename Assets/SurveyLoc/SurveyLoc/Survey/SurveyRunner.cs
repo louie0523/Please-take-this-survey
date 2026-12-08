@@ -1,0 +1,194 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+
+//씬에 하나 두고 셋 돌리는애~
+public class SurveyRunner : MonoBehaviour
+{
+    [Serializable]
+    public class RoomStat
+    {
+        public string key = "light";
+        public int min = 0;
+        public int max = 3;
+    }
+
+    public class Room
+    {
+        public int number;
+        public readonly Dictionary<string, int> stats = new Dictionary<string, int>();
+    }
+
+    [Serializable]
+    public class NamedEvent
+    {
+        public string name;
+        public UnityEvent<int> evt;
+    }
+
+    public SurveySet set;
+    public SurveyScreen screen;
+    public AudioSource sfx;
+    public bool loop;               //메뉴용. 끝나면 처음부터 (플래그는 유지)
+    public bool startOnAwake = true;
+
+    [Header("방 (비우면 방 생성 안함)")]
+    public int roomCount = 99;
+    public List<RoomStat> roomStats = new List<RoomStat>();
+
+    [Header("카운터")]
+    public int captchaAt = 3;       //이상한 답 n번이면 캡차
+    public int alarmOver = 3;       //거짓말 n번 넘으면 경보
+
+    [Header("너무 빨리 답하면 캡차")]
+    public float fastAnswerTime = 0.6f;   //이거보다 빨리 Next 누르면
+    [Range(0f, 1f)] public float fastChance = 0.2f;     //첫 확률
+    [Range(0f, 1f)] public float fastChanceStep = 0.15f; //연속으로 빨리 누를때마다 +
+    public bool skipFastOnRange = true;   //0~100 숫자 질문은 봐주기
+
+    [Header("이벤트 (RaiseEvent 이름)")]
+    public List<NamedEvent> events = new List<NamedEvent>();
+    public UnityEvent onCaptcha;
+    public UnityEvent onAlarm;
+    public UnityEvent onEnd;
+
+    public SurveyFlow Flow { get; private set; }
+    public readonly List<Room> Rooms = new List<Room>();
+    public Room MyRoom { get; private set; }
+
+    bool alarmed;
+    bool stopped;
+    int fastStreak;
+
+    void Reset()
+    {
+        roomStats = new List<RoomStat>
+        {
+            new RoomStat { key = "light", min = 0, max = 3 },  //빨 파 흰 초
+            new RoomStat { key = "window", min = 0, max = 3 }, //창문 개수
+            new RoomStat { key = "wall", min = 0, max = 3 },   //타일 벽지 콘크리트 나무
+        };
+    }
+
+    void Start()
+    {
+        Loc.LoadSavedLang();
+        if (startOnAwake) Begin();
+    }
+
+    public void Begin()
+    {
+        HashSet<string> keepFlags = Flow != null ? new HashSet<string>(Flow.ctx.flags) : null;
+
+        Flow = new SurveyFlow(set);
+        alarmed = false;
+        stopped = false;
+        fastStreak = 0;
+
+        if (keepFlags != null) Flow.ctx.flags.UnionWith(keepFlags);
+
+        if (MyRoom == null && roomStats.Count > 0) MakeRooms();
+        if (MyRoom != null)
+            foreach (var kv in MyRoom.stats) Flow.ctx.truths[kv.Key] = kv.Value;
+
+        Flow.ctx.OnGameEvent += OnGameEvent;
+        Flow.ctx.OnUisim += OnUisim;
+        Flow.ctx.OnSound += (clip, vol) => { if (sfx != null && clip != null) sfx.PlayOneShot(clip, vol); };
+        Flow.OnQuestion += _ => CheckCounters();
+        Flow.OnEnd += OnFlowEnd;
+
+        if (screen != null) screen.Bind(Flow);
+        Flow.Next();
+    }
+
+    //메뉴 끝내고 본게임 넘길때~
+    public void Stop()
+    {
+        stopped = true;
+        if (screen != null) screen.Unbind();
+    }
+
+    public void MakeRooms()
+    {
+        Rooms.Clear();
+        for (int n = 1; n <= roomCount; n++)
+        {
+            var r = new Room { number = n };
+            foreach (var s in roomStats) r.stats[s.key] = UnityEngine.Random.Range(s.min, s.max + 1);
+
+            //방번호로 만드는 값들~
+            r.stats["room"] = n;
+            r.stats["room_odd"] = n % 2 == 1 ? 0 : 1; //예 0 아니오 1
+            r.stats["room_tens"] = n / 10;
+            r.stats["room_ones"] = n % 10;
+
+            Rooms.Add(r);
+        }
+        MyRoom = Rooms[UnityEngine.Random.Range(0, Rooms.Count)];
+    }
+
+    void CheckCounters()
+    {
+        var ctx = Flow.ctx;
+
+        bool captcha = false;
+
+        if (captchaAt > 0 && ctx.Isang >= captchaAt)
+        {
+            ctx.counters[SurveyContext.ISANG] = 0;
+            captcha = true;
+        }
+
+        //대충 찍는놈 잡기~
+        bool rangeQ = ctx.LastAnswer != null && ctx.CurrentQuestion != null && skipFastOnRange && !string.IsNullOrEmpty(ctx.LastAnswer.rawText);
+        if (fastChance > 0f && ctx.AnsweredCount > 0 && ctx.LastAnswerSeconds < fastAnswerTime && !rangeQ)
+        {
+            float p = Mathf.Clamp01(fastChance + fastChanceStep * fastStreak);
+            fastStreak++;
+            if (UnityEngine.Random.value < p)
+            {
+                captcha = true;
+                fastStreak = 0;
+            }
+        }
+        else if (ctx.LastAnswerSeconds >= fastAnswerTime)
+        {
+            fastStreak = 0;
+        }
+
+        if (captcha) onCaptcha?.Invoke();
+
+        if (!alarmed && ctx.Geojit > alarmOver)
+        {
+            alarmed = true;
+            onAlarm?.Invoke(); //경보 BAKEMONDA!!
+        }
+    }
+
+    void OnGameEvent(string name, int i, float f, string s)
+    {
+        if (stopped) return;
+        bool found = false;
+        foreach (var e in events)
+        {
+            if (e.name != name) continue;
+            e.evt?.Invoke(i);
+            found = true;
+        }
+        if (!found) Debug.Log($"[설문] 이벤트 {name} i={i} f={f} s={s} (연결 안됨)");
+    }
+
+    void OnUisim(string key, int value, float amount)
+    {
+        //괴물 생기면 여기 연결~ (Rooms에서 stats[key]==value 인 방들 +amount)
+        Debug.Log($"[설문] 의심 {key}={value} +{amount}");
+    }
+
+    void OnFlowEnd()
+    {
+        if (stopped) return;
+        onEnd?.Invoke();
+        if (loop) Begin();
+    }
+}
