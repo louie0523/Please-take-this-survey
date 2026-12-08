@@ -59,6 +59,13 @@ public class ViewCameraController : MonoBehaviour
             Ray ray = cam.ScreenPointToRay(MousePos());
             if (Physics.Raycast(ray, out RaycastHit hit, clickDistance, clickLayer))
             {
+                var act = hit.collider.GetComponentInParent<ClickAction>();
+                if (act != null && act.Nureul_su_inna(Current))
+                {
+                    act.Click();
+                    return;
+                }
+
                 var t = hit.collider.GetComponentInParent<ClickTarget>();
                 if (t != null && t.Nureul_su_inna(Current)) GoTo(t.target);
             }

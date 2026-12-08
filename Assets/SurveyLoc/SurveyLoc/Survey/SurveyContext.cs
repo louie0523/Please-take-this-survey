@@ -22,7 +22,7 @@ public class SurveyContext
     public int AnsweredCount;
     public float LastAnswerSeconds = 99f; //문항 뜨고 답하기까지 걸린 시간
 
-    public event Action<string, int, float> OnUisim;            //truthKey, 값, 양
+    public event Action<string, int, float, bool> OnUisim;      //truthKey, 값, 양, 반대(값이 아닌 방들)
     public event Action<string, int, float, string> OnGameEvent; //이름, i, f, s
     public event Action<AudioClip, float> OnSound;
 
@@ -39,7 +39,7 @@ public class SurveyContext
         else flags.Remove(f);
     }
 
-    public void RaiseUisim(string key, int value, float amount) => OnUisim?.Invoke(key, value, amount);
+    public void RaiseUisim(string key, int value, float amount, bool not = false) => OnUisim?.Invoke(key, value, amount, not);
     public void Raise(string name, int i, float f, string s) => OnGameEvent?.Invoke(name, i, f, s);
     public void PlaySound(AudioClip clip, float volume) => OnSound?.Invoke(clip, volume);
 }

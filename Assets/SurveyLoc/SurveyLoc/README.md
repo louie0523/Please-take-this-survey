@@ -32,7 +32,7 @@ Loc.LoadSavedLang();
 
 var flow = new SurveyFlow(set);
 flow.ctx.truths["light"] = 1;                 //내 방 정보
-flow.ctx.OnUisim += (key, value, amount) => { };
+flow.ctx.OnUisim += (key, value, amount, not) => { };
 flow.ctx.OnGameEvent += (name, i, f, s) => { };
 flow.ctx.OnSound += (clip, vol) => { };
 flow.OnEnd += () => { };

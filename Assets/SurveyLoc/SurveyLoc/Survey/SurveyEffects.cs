@@ -43,10 +43,20 @@ public class SetTruth : SurveyEffect
 public class UisimByAnswer : SurveyEffect
 {
     public float amount = 10f;
+    public float noMul = 0.4f; //예/아니오 질문에서 아니오면 "그 값 아닌 방들" + amount*noMul
+
     public override void Run(SurveyContext ctx)
     {
-        if (ctx.CurrentQuestion == null) return;
-        ctx.RaiseUisim(ctx.CurrentQuestion.truthKey, ctx.LastValue, amount);
+        var q = ctx.CurrentQuestion;
+        if (q == null) return;
+
+        if (q.askIs)
+        {
+            if (ctx.LastValue == 0) ctx.RaiseUisim(q.truthKey, q.askValue, amount);
+            else ctx.RaiseUisim(q.truthKey, q.askValue, amount * noMul, true);
+            return;
+        }
+        ctx.RaiseUisim(q.truthKey, ctx.LastValue, amount);
     }
 }
 

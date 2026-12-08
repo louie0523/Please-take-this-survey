@@ -179,10 +179,16 @@ public class SurveyRunner : MonoBehaviour
         if (!found) Debug.Log($"[설문] 이벤트 {name} i={i} f={f} s={s} (연결 안됨)");
     }
 
-    void OnUisim(string key, int value, float amount)
+    void OnUisim(string key, int value, float amount, bool not)
     {
-        //괴물 생기면 여기 연결~ (Rooms에서 stats[key]==value 인 방들 +amount)
-        Debug.Log($"[설문] 의심 {key}={value} +{amount}");
+        //괴물 생기면 여기 연결~ (not이면 stats[key]!=value, 아니면 == 인 방들 +amount)
+        Debug.Log($"[설문] 의심 {key}{(not ? "!=" : "==")}{value} +{amount}");
+    }
+
+    //괴물이 못찾았을때 기습 질문 같은거~
+    public void InsertQuestion(SurveyQuestion q)
+    {
+        Flow?.Insert(q);
     }
 
     void OnFlowEnd()

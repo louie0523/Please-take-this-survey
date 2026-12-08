@@ -26,7 +26,7 @@ public static class SurveyExampleMaker
         T("answer.no", "아니오", "No");
         T("answer.dontknow", "모르겠습니다", "I don't know");
         T("q.progress", "문항 {now} / {total}", "Question {now} / {total}");
-        T("end.code", "설문이 완료되었습니다.\\n{code}", "The survey is complete.\\n{code}");
+        T("end.done", "설문이 완료되었습니다.", "The survey is complete.");
         T("captcha.title", "인간이 맞습니까?", "Are you human?");
         T("captcha.verify", "확인", "Verify");
         T("captcha.p_eyes", "눈이 있는 사진을 모두 선택해 주십시오.", "Select all images with eyes.");
@@ -136,12 +136,15 @@ public static class SurveyExampleMaker
         Yes(q2, 0);
         No(q2, 1);
 
-        var q3 = Q(M, "ex_q_003", QType.Tracking, "현재 계신 방의 조명은 어떤 색입니까?", "What color is the light in the room you are in?", "light");
-        A(q3, "빨간색", "Red", 0);
-        A(q3, "파란색", "Blue", 1);
-        A(q3, "흰색", "White", 2);
-        A(q3, "초록색", "Green", 3);
-        Tracking(q3, lie);
+        //조명: 예/아니오로 하나씩, 풀에서 뽑힘
+        var lightPool = new List<SurveyQuestion>
+        {
+            AskIs(X, "ex_q_light_0", "light", 0, "현재 계신 방의 조명은 빨간색입니까?", "Is the light in your room red?", lie),
+            AskIs(X, "ex_q_light_1", "light", 1, "현재 계신 방의 조명은 파란색입니까?", "Is the light in your room blue?", lie),
+            AskIs(X, "ex_q_light_2", "light", 2, "현재 계신 방의 조명은 흰색입니까?", "Is the light in your room white?", lie),
+            AskIs(X, "ex_q_light_3", "light", 3, "현재 계신 방의 조명은 초록색입니까?", "Is the light in your room green?", lie),
+        };
+        var q3 = Pool(M, "ex_q_003", lightPool);
 
         var q4 = Q(M, "ex_q_004", QType.Normal, "하루 평균 수면 시간은 어느 정도입니까?", "On average, how many hours do you sleep per day?");
         A(q4, "4시간 이하", "4 hours or less", 0);
@@ -160,12 +163,14 @@ public static class SurveyExampleMaker
         A(q6, "검지가 없었다", "It had no index finger", 1);
         A(q6, "눈이 보였다", "I saw eyes", 2, true);
 
-        var q7 = Q(M, "ex_q_007", QType.Tracking, "방의 벽은 어떤 재질입니까?", "What material are the walls of your room?", "wall");
-        A(q7, "타일", "Tile", 0);
-        A(q7, "벽지", "Wallpaper", 1);
-        A(q7, "콘크리트", "Concrete", 2);
-        A(q7, "나무", "Wood", 3);
-        Tracking(q7, lie);
+        var wallPool = new List<SurveyQuestion>
+        {
+            AskIs(X, "ex_q_wall_0", "wall", 0, "방의 벽은 타일입니까?", "Are the walls of your room tiled?", lie),
+            AskIs(X, "ex_q_wall_1", "wall", 1, "방의 벽에 벽지가 발려 있습니까?", "Do the walls of your room have wallpaper?", lie),
+            AskIs(X, "ex_q_wall_2", "wall", 2, "방의 벽은 콘크리트입니까?", "Are the walls of your room concrete?", lie),
+            AskIs(X, "ex_q_wall_3", "wall", 3, "방의 벽은 나무입니까?", "Are the walls of your room wooden?", lie),
+        };
+        var q7 = Pool(M, "ex_q_007", wallPool);
 
         //답하고 나면 밖에서 소리~
         var q8 = Q(M, "ex_q_008", QType.Normal, "최근 이사를 고려한 적이 있습니까?", "Have you recently considered moving?");
@@ -190,11 +195,15 @@ public static class SurveyExampleMaker
         Range(q11, 0, 9);
         Tracking(q11, lie);
 
+        //같은 풀 자리 또 넣으면 아직 안물어본 값으로 또 나옴
+        var q3b = Pool(M, "ex_q_013", lightPool);
+        var q7b = Pool(M, "ex_q_014", wallPool);
+
         var q12 = Q(M, "ex_q_012", QType.Normal, "본 설문에 성실히 응답하셨습니까?", "Did you answer this survey honestly?");
         Yes(q12, 0);
         No(q12, 1);
 
-        return Set(Root + "/Main_Ex.asset", q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12);
+        return Set(Root + "/Main_Ex.asset", q1, q2, q3, q4, q5, q6, q7, q3b, q8, q9, q10, q7b, q11, q12);
     }
 
     //위치질문 공통: 의심 + 거짓확인 50% (최대 2번)
@@ -210,6 +219,40 @@ public static class SurveyExampleMaker
         it.conditions.Add(new CounterAtLeast { counter = "liecheck", value = 2, not = true });
         it.then.Add(ch);
         q.afterAny.Add(it);
+    }
+
+    static SurveyQuestion AskIs(string folder, string id, string key, int value, string ko, string en, SurveyQuestion lie)
+    {
+        var q = Q(folder, id, QType.Tracking, ko, en, key);
+        q.askIs = true;
+        q.askValue = value;
+        Yes(q, 0);
+        No(q, 1);
+        Tracking(q, lie);
+        return q;
+    }
+
+    static SurveyQuestion Pool(string folder, string id, List<SurveyQuestion> list)
+    {
+        string path = folder + "/" + id + ".asset";
+        var q = AssetDatabase.LoadAssetAtPath<SurveyQuestion>(path);
+        if (q == null)
+        {
+            q = ScriptableObject.CreateInstance<SurveyQuestion>();
+            AssetDatabase.CreateAsset(q, path);
+        }
+        q.id = id;
+        q.type = QType.Tracking;
+        q.truthKey = "";
+        q.textKeys = new string[0];
+        q.answers = new List<SurveyAnswer>();
+        q.showIf = new List<SurveyCondition>();
+        q.afterAny = new List<SurveyEffect>();
+        q.useRange = false;
+        q.askIs = false;
+        q.pool = new List<SurveyQuestion>(list);
+        EditorUtility.SetDirty(q);
+        return q;
     }
 
     // ───────── 도우미 ─────────
@@ -244,6 +287,9 @@ public static class SurveyExampleMaker
         q.afterAny = new List<SurveyEffect>();
         q.useRange = false;
         q.rangeEffects = new List<SurveyEffect>();
+        q.askIs = false;
+        q.askValue = 0;
+        q.pool = new List<SurveyQuestion>();
 
         T(id + ".text", ko, en);
         EditorUtility.SetDirty(q);

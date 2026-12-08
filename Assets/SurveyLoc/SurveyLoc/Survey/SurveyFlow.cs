@@ -48,6 +48,11 @@ public class SurveyFlow
             }
 
             if (q == null || !CanShow(q)) continue;
+            if (q.pool != null && q.pool.Count > 0)
+            {
+                q = PickFromPool(q);
+                if (q == null) continue;
+            }
 
             Current = q;
             ctx.CurrentQuestion = q;
@@ -59,8 +64,26 @@ public class SurveyFlow
         return null;
     }
 
+    SurveyQuestion PickFromPool(SurveyQuestion holder)
+    {
+        var list = new List<SurveyQuestion>();
+        foreach (var p in holder.pool)
+            if (p != null && (p.pool == null || p.pool.Count == 0) && CanShow(p)) list.Add(p);
+        if (list.Count == 0) return null;
+        return list[UnityEngine.Random.Range(0, list.Count)];
+    }
+
+    public static string AskedFlag(string key, int value) => "asked:" + key + ":" + value;
+    public static string KnowsFlag(string key) => "knows:" + key;
+
     bool CanShow(SurveyQuestion q)
     {
+        if (q.askIs && !string.IsNullOrEmpty(q.truthKey))
+        {
+            //예라고 했으면 그 항목 끝, 아니오한 값은 다시 안물어봄
+            if (ctx.HasFlag(KnowsFlag(q.truthKey))) return false;
+            if (ctx.HasFlag(AskedFlag(q.truthKey, q.askValue))) return false;
+        }
         if (q.chance < 1f && UnityEngine.Random.value > q.chance) return false;
         foreach (var c in q.showIf)
             if (c != null && !c.Check(ctx)) return false;
@@ -96,6 +119,12 @@ public class SurveyFlow
         if (!string.IsNullOrEmpty(q.id)) ctx.answers[q.id] = a.value;
         ctx.AnsweredCount++;
 
+        if (q.askIs && !string.IsNullOrEmpty(q.truthKey))
+        {
+            ctx.SetFlag(AskedFlag(q.truthKey, q.askValue), true);
+            if (a.value == 0) ctx.SetFlag(KnowsFlag(q.truthKey), true);
+        }
+
         answering = true;
         SurveyEffect.RunAll(a.effects, ctx);
         SurveyEffect.RunAll(q.afterAny, ctx);
@@ -112,7 +141,9 @@ public class SurveyFlow
     bool IsLie(SurveyQuestion q, SurveyAnswer a)
     {
         if (string.IsNullOrEmpty(q.truthKey)) return false;
-        return ctx.truths.TryGetValue(q.truthKey, out int t) && t != a.value;
+        if (!ctx.truths.TryGetValue(q.truthKey, out int t)) return false;
+        if (q.askIs) return a.value != (t == q.askValue ? 0 : 1);
+        return t != a.value;
     }
 
     public void Insert(SurveyQuestion q)

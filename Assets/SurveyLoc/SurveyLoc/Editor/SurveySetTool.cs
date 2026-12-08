@@ -175,6 +175,7 @@ public class SurveySetTool : EditorWindow
 
     string Preview(SurveyQuestion q)
     {
+        if (q.pool != null && q.pool.Count > 0) return "(풀 " + q.pool.Count + "개)";
         if (q.textKeys == null || q.textKeys.Length == 0) return "";
         string s = csv.Get(q.textKeys[0], "ko");
         if (string.IsNullOrEmpty(s)) s = csv.Get(q.textKeys[0], "en");
@@ -291,6 +292,17 @@ public class SurveySetTool : EditorWindow
         EditorGUILayout.PropertyField(qso.FindProperty("type"));
         EditorGUILayout.PropertyField(qso.FindProperty("truthKey"));
         EditorGUILayout.PropertyField(qso.FindProperty("chance"));
+
+        var askIs = qso.FindProperty("askIs");
+        EditorGUILayout.PropertyField(askIs, new GUIContent("예/아니오 값확인"));
+        if (askIs.boolValue)
+        {
+            EditorGUI.indentLevel++;
+            EditorGUILayout.PropertyField(qso.FindProperty("askValue"), new GUIContent("이 값입니까?"));
+            EditorGUILayout.LabelField("답 value: 예 0 / 아니오 1. 아니오한 값, 예한 항목은 다시 안 나옴", EditorStyles.miniLabel);
+            EditorGUI.indentLevel--;
+        }
+        EditorGUILayout.PropertyField(qso.FindProperty("pool"), new GUIContent("풀 (여기서 하나 뽑힘)"), true);
 
         // 질문 문장
         Header("질문 문장");
@@ -594,8 +606,25 @@ public class SurveySetTool : EditorWindow
             else if (ids.TryGetValue(q.id, out int prev)) problems.Add(($"{q.id} id 중복 ({prev}번이랑)", i));
             else ids[q.id] = i;
 
-            if (q.textKeys == null || q.textKeys.Length == 0) problems.Add(($"{q.id} 질문 문장 없음", i));
+            bool isPool = q.pool != null && q.pool.Count > 0;
+            if (isPool) { }
+            else if (q.textKeys == null || q.textKeys.Length == 0) problems.Add(($"{q.id} 질문 문장 없음", i));
             else foreach (var k in q.textKeys) CheckKey(k, q.id + " 질문", i);
+
+            if (q.askIs && string.IsNullOrEmpty(q.truthKey))
+                problems.Add(($"{q.id} 예/아니오 값확인인데 truthKey 없음", i));
+            if (q.askIs && q.answers != null)
+                foreach (var an in q.answers)
+                    if (an.value != 0 && an.value != 1) { problems.Add(($"{q.id} 예/아니오 값확인은 답 value 0/1만", i)); break; }
+            if (q.pool != null && q.pool.Count > 0)
+            {
+                foreach (var pq in q.pool)
+                {
+                    if (pq == null) problems.Add(($"{q.id} 풀에 빈 칸", i));
+                    else if (pq.textKeys != null) foreach (var k in pq.textKeys) CheckKey(k, $"{q.id} 풀 {pq.id}", i);
+                }
+                continue; //풀 자리는 자기 문장/답 없어도 됨
+            }
 
             if (!string.IsNullOrEmpty(q.truthKey) && q.type == QType.Normal)
                 problems.Add(($"{q.id} Normal인데 truthKey 있음 (거짓말 판정됨)", i));

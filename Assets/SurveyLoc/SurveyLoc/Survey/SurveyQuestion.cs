@@ -16,6 +16,13 @@ public class SurveyQuestion : ScriptableObject
     public string truthKey;   //비우면 거짓말 판정 안함
     [Range(0f, 1f)] public float chance = 1f;
 
+    //"조명이 빨간색입니까?" 식. 답 value 0 예 / 1 아니오
+    public bool askIs;
+    public int askValue;
+
+    //비어있지 않으면 자리만 차지하고 여기서 하나 뽑아서 나옴~
+    public List<SurveyQuestion> pool = new List<SurveyQuestion>();
+
     [SerializeReference, SubclassPicker] public List<SurveyCondition> showIf = new List<SurveyCondition>();
 
     public List<SurveyAnswer> answers = new List<SurveyAnswer>();
