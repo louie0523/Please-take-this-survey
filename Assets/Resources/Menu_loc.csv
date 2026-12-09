@@ -1,0 +1,11 @@
+﻿key,ko,en,ja,zh,info
+menu_lang_first.text,언어를 선택해 주십시오.\nSelect Language,언어를 선택해 주십시오.\nSelect Language,,,menu_lang_first | Menu | 질문
+menu_after_end.text,크레딧을 보시겠습니까?,Would you like to view the credits?,,,menu_after_end | Menu | 질문
+answer.yes,예,Yes,,,menu_after_end | 답0 | value=0
+answer.no,아니오,No,,,menu_after_end | 답1 | value=1
+menu_title.text,Please take this survey ,Please take this survey ,,,menu_title | Menu | 질문
+menu_title.a0,게임 시작,Start Game,,,menu_title | 답0 | value=0
+menu_title.a1,게임 규칙,How to Play,,,menu_title | 답1 | value=1
+menu_title.a2,설정,Settings,,,menu_title | 답2 | value=2
+menu_title.a3,크레딧,Credits,,,menu_title | 답3 | value=3
+menu_title.a4,게임 종료,Quit,,,menu_title | 답4 | value=4

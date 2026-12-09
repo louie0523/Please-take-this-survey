@@ -10,37 +10,35 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1f4e57ab4e40b444a4c6cfee2dc4672, type: 3}
-  m_Name: ex_menu_000
+  m_Name: menu_screen
   m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
-  id: ex_menu_000
+  id: menu_screen
   type: 5
   textKeys:
-  - ex_menu_000.text
+  - menu_screen.text
   truthKey: 
   chance: 1
   askIs: 0
   askValue: 0
   pool: []
-  showIf:
-  - rid: 5172024839879000476
+  showIf: []
   answers:
-  - textKey: answer.yes
+  - textKey: menu_screen.a0
     rawText: 
     value: 0
     isang: 0
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024839879000477
-    - rid: 5172024839879000478
-  - textKey: answer.no
+    - rid: 6561947186293637229
+  - textKey: menu_screen.a1
     rawText: 
     value: 1
     isang: 0
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024839879000479
+    - rid: 6561947186293637230
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
@@ -50,28 +48,18 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5172024839879000476
-      type: {class: FlagSet, ns: , asm: Assembly-CSharp}
-      data:
-        not: 1
-        flag: gate
-    - rid: 5172024839879000477
-      type: {class: SetFlag, ns: , asm: Assembly-CSharp}
-      data:
-        flag: gate
-        on: 1
-    - rid: 5172024839879000478
+    - rid: 6561947186293637229
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
-        name: show_title
+        name: screen
         f: 0
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 5172024839879000479
+    - rid: 6561947186293637230
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
-        name: quit
+        name: screen
         f: 0
         s: 
         useAnswerValue: 1

@@ -8,70 +8,35 @@ end.thanks,설문에 응해 주셔서 감사합니다.,Thank you for completing 
 captcha.title,인간이 맞습니까?,Are you human?,,,
 captcha.verify,확인,Verify,,,
 captcha.p_eyes,눈이 있는 사진을 모두 선택해 주십시오.,Select all images with eyes.,,,
-ex_menu_bgm.text,배경음 소리를 어느 정도로 조절하시겠습니까?,How loud would you like the background music?
-ex_menu_sfx.text,효과음 소리를 어느 정도로 조절하시겠습니까?,How loud would you like the sound effects?
-ex_menu_screen.text,화면 모드를 선택해 주십시오.,Please select a display mode.
-ex_menu_screen.a0,전체 화면,Fullscreen
-ex_menu_screen.a1,창 화면,Windowed
-ex_menu_lang.text,사용할 언어를 선택해 주십시오.,Please select a language.
-ex_menu_000.text,이 게임을 플레이하시겠습니까?,Would you like to play this game?
-ex_menu_001.text,게임을 시작하시겠습니까?,Would you like to start the game?
-ex_menu_002.text,사운드 설정을 조작하시겠습니까?,Would you like to adjust the sound settings?
-ex_menu_003.text,화면 설정을 변경하시겠습니까?,Would you like to change the display settings?
-ex_menu_004.text,언어를 변경하시겠습니까?,Would you like to change the language?
-ex_menu_005.text,크레딧을 보시겠습니까?,Would you like to view the credits?
-ex_menu_006.text,게임을 종료하시겠습니까?,Would you like to quit the game?
-ex_q_lie.text,혹시 방금 질문을 거짓으로 작성하지 않으셨습니까?,Did you perhaps answer the previous question falsely?
-ex_q_sori.text,방금 소리를 들으셨습니까?,Did you just hear something?
-ex_q_light_0.text,현재 계신 방의 조명은 빨간색입니까?,Is the light in your room red?
-ex_q_light_1.text,현재 계신 방의 조명은 파란색입니까?,Is the light in your room blue?
-ex_q_light_2.text,현재 계신 방의 조명은 흰색입니까?,Is the light in your room white?
-ex_q_light_3.text,현재 계신 방의 조명은 초록색입니까?,Is the light in your room green?
-ex_q_wall_0.text,방의 벽은 타일입니까?,Are the walls of your room tiled?
-ex_q_wall_1.text,방의 벽에 벽지가 발려 있습니까?,Do the walls of your room have wallpaper?
-ex_q_wall_2.text,방의 벽은 콘크리트입니까?,Are the walls of your room concrete?
-ex_q_wall_3.text,방의 벽은 나무입니까?,Are the walls of your room wooden?
-ex_q_window_0.text,방에 창문이 하나도 없습니까?,Are there no windows in your room?
-ex_q_window_1.text,방에 창문이 1개 있습니까?,Is there one window in your room?
-ex_q_window_2.text,방에 창문이 2개 있습니까?,Are there two windows in your room?
-ex_q_window_3.text,방에 창문이 3개 있습니까?,Are there three windows in your room?
-ex_q_ones_0.text,현재 계신 방 번호의 끝자리는 0입니까?,Does your room number end in 0?
-ex_q_ones_1.text,현재 계신 방 번호의 끝자리는 1입니까?,Does your room number end in 1?
-ex_q_ones_2.text,현재 계신 방 번호의 끝자리는 2입니까?,Does your room number end in 2?
-ex_q_ones_3.text,현재 계신 방 번호의 끝자리는 3입니까?,Does your room number end in 3?
-ex_q_ones_4.text,현재 계신 방 번호의 끝자리는 4입니까?,Does your room number end in 4?
-ex_q_ones_5.text,현재 계신 방 번호의 끝자리는 5입니까?,Does your room number end in 5?
-ex_q_ones_6.text,현재 계신 방 번호의 끝자리는 6입니까?,Does your room number end in 6?
-ex_q_ones_7.text,현재 계신 방 번호의 끝자리는 7입니까?,Does your room number end in 7?
-ex_q_ones_8.text,현재 계신 방 번호의 끝자리는 8입니까?,Does your room number end in 8?
-ex_q_ones_9.text,현재 계신 방 번호의 끝자리는 9입니까?,Does your room number end in 9?
-ex_q_001.text,귀하의 성별은 무엇입니까?,What is your gender?
-ex_q_001.a0,남성,Male
-ex_q_001.a1,여성,Female
-ex_q_001.a2,응답하지 않음,Prefer not to say
-ex_q_002.text,다음 중 가장 마음에 드는 이름을 선택해 주십시오.,Please choose the name you like the most.
-ex_q_004.text,하루 평균 수면 시간은 어느 정도입니까?,"On average, how many hours do you sleep per day?"
-ex_q_004.text2,평소 하루에 몇 시간 주무십니까?,How many hours do you usually sleep a day?
-ex_q_004.a0,4시간 이하,4 hours or less
-ex_q_004.a1,5~7시간,5-7 hours
-ex_q_004.a2,8시간 이상,8 hours or more
-ex_q_006.text,불이 꺼진 방에서 침대 아래의 손을 본 적이 있습니까?,Have you ever seen a hand under the bed in a dark room?
-ex_q_006.a0,빨간색 손톱,Red fingernails
-ex_q_006.a1,검지가 없었다,It had no index finger
-ex_q_006.a2,눈이 보였다,I saw eyes
-ex_q_007.text,그 눈은 지금도 보입니까?,Can you still see those eyes?
-ex_q_009.text,최근 이사를 고려한 적이 있습니까?,Have you recently considered moving?
-ex_q_010.text,현재 계신 방의 번호는 홀수입니까?,Is your room number odd?
-ex_q_011.text,최근 악몽을 꾸신 적이 있습니까?,Have you had any nightmares recently?
-ex_q_012.text,"{name}님, 지금 이 설문을 혼자 하고 계십니까?","{name}, are you taking this survey alone right now?"
-ex_q_012.a2,누군가 보고 있습니다,Someone is watching
-ex_q_014.text,혹시 지금 거짓말을 하고 계십니까?,Are you lying right now?
-ex_q_016.text,가장 좋아하는 음식은 무엇입니까?,What is your favorite food?
-ex_q_016.a0,김치찌개,Kimchi stew
-ex_q_016.a1,떡볶이,Tteokbokki
-ex_q_016.a2,피자,Pizza
-ex_q_016.a3,햄버거,Burger
-ex_q_016.a4,아무거나,Anything
-ex_q_017.text,거기 있지?,"You're there, aren't you?"
-ex_q_019.text,잠시 창밖을 내다봐 주시겠습니까?,Could you look out the window for a moment?
-ex_q_021.text,본 설문에 성실히 응답하셨습니까?,Did you answer this survey honestly?
+answer.ok,확인,OK
+menu.quit_web,브라우저 탭을 닫아 주십시오.,Please close the browser tab.
+cut.wall,벽... {wall}...,The walls... {wall}...
+cut.room,방 번호... {room}번...,Room number... {room}...
+cut.light,조명... {light}...,The light... {light}...
+wall.0,타일,tile
+wall.1,벽지,wallpaper
+wall.2,콘크리트,concrete
+wall.3,나무,wood
+light.0,빨간색,red
+light.1,파란색,blue
+light.2,흰색,white
+light.3,초록색,green
+menu_bgm.text,배경음 소리를 어느 정도로 조절하시겠습니까?,How loud would you like the background music?
+menu_sfx.text,효과음 소리를 어느 정도로 조절하시겠습니까?,How loud would you like the sound effects?
+menu_screen.text,화면 모드를 선택해 주십시오.,Please select a display mode.
+menu_screen.a0,전체 화면,Fullscreen
+menu_screen.a1,창 화면,Windowed
+menu_lang.text,사용할 언어를 선택해 주십시오.,Please select a language.
+menu_settings.text,변경할 설정을 선택해 주십시오.,Please select a setting to change.
+menu_settings.a0,사운드,Sound
+menu_settings.a1,화면,Display
+menu_settings.a2,언어,Language
+menu_credits.text,제작: (이름)\n폰트: (폰트 이름)\n셰이더: VNTG (Colby-O)\n에셋: (에셋 목록)\n\n플레이해 주셔서 감사합니다.,Made by: (name)\nFont: (font name)\nShader: VNTG (Colby-O)\nAssets: (asset list)\n\nThank you for playing.
+menu_lang_first.text,언어를 선택해 주십시오.\nSelect Language,언어를 선택해 주십시오.\nSelect Language
+menu_after_end.text,크레딧을 보시겠습니까?,Would you like to view the credits?
+menu_title.text,(게임 제목),(Game Title)
+menu_title.a0,게임 시작,Start Game
+menu_title.a1,게임 규칙,How to Play
+menu_title.a2,설정,Settings
+menu_title.a3,크레딧,Credits
+menu_title.a4,게임 종료,Quit

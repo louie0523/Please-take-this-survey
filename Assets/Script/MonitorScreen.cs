@@ -21,6 +21,11 @@ public class MonitorScreen : MonoBehaviour
 
     public bool Jakdong; //컴퓨터 시점일때만 켜기
 
+    [Header("딸깍 소리")]
+    public AudioSource clickSfx;
+    public AudioClip clickClip;
+    public static event System.Action OnScreenClick; //괴물이 들음~
+
     PointerEventData ped;
     readonly List<RaycastResult> results = new List<RaycastResult>();
     GameObject hover;
@@ -58,7 +63,14 @@ public class MonitorScreen : MonoBehaviour
         GameObject top = results.Count > 0 ? results[0].gameObject : null;
         SetHover(top);
 
-        if (top != null && Clicked())
+        bool klik = Clicked();
+        if (klik)
+        {
+            if (clickSfx != null && clickClip != null) clickSfx.PlayOneShot(clickClip);
+            OnScreenClick?.Invoke();
+        }
+
+        if (top != null && klik)
         {
             ped.pointerPress = top;
             ExecuteEvents.ExecuteHierarchy(top, ped, ExecuteEvents.pointerClickHandler);

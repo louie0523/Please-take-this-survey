@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: Menu
   m_EditorClassIdentifier: Assembly-CSharp::SurveySet
   questions:
-  - {fileID: 11400000, guid: bcdbfce7cd716a248a2e84fd13d14e6d, type: 2}
+  - {fileID: 11400000, guid: f57d3667031f9bb47ad3c69eab2afaeb, type: 2}
+  - {fileID: 11400000, guid: 4f00f52c14fa1704ebcbffa725e08240, type: 2}
+  - {fileID: 11400000, guid: 83fbb06602fb7a64cabf7ec4e459ffc7, type: 2}

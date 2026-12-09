@@ -143,3 +143,11 @@ public class IfThen : SurveyEffect
         RunAll(ok ? then : otherwise, ctx);
     }
 }
+
+//씬 이동~ (Build Profiles 씬 목록에 있어야됨)
+[Serializable]
+public class LoadScene : SurveyEffect
+{
+    public string sceneName = "Game";
+    public override void Run(SurveyContext ctx) => UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+}

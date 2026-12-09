@@ -61,6 +61,8 @@ public class SurveyRunner : MonoBehaviour
     public readonly List<Room> Rooms = new List<Room>();
     public Room MyRoom { get; private set; }
 
+    readonly Dictionary<string, List<Action<int>>> handlers = new Dictionary<string, List<Action<int>>>();
+
     bool alarmed;
     bool stopped;
     int fastStreak;
@@ -70,7 +72,6 @@ public class SurveyRunner : MonoBehaviour
         roomStats = new List<RoomStat>
         {
             new RoomStat { key = "light", min = 0, max = 3 },  //빨 파 흰 초
-            new RoomStat { key = "window", min = 0, max = 3 }, //창문 개수
             new RoomStat { key = "wall", min = 0, max = 3 },   //타일 벽지 콘크리트 나무
         };
     }
@@ -119,6 +120,13 @@ public class SurveyRunner : MonoBehaviour
     {
         stopped = true;
         if (screen != null) screen.Unbind();
+    }
+
+    //코드에서 이벤트 이름으로 받기~ (MenuActions 같은거)
+    public void On(string name, Action<int> a)
+    {
+        if (!handlers.TryGetValue(name, out var list)) handlers[name] = list = new List<Action<int>>();
+        list.Add(a);
     }
 
     public void MakeRooms()
@@ -182,6 +190,11 @@ public class SurveyRunner : MonoBehaviour
     {
         if (stopped) return;
         bool found = false;
+        if (handlers.TryGetValue(name, out var hs))
+        {
+            foreach (var h in hs) h?.Invoke(i);
+            found = hs.Count > 0;
+        }
         foreach (var e in events)
         {
             if (e.name != name) continue;
@@ -191,10 +204,12 @@ public class SurveyRunner : MonoBehaviour
         if (!found) Debug.Log($"[설문] 이벤트 {name} i={i} f={f} s={s} (연결 안됨)");
     }
 
+    public event Action<string, int, float, bool> UisimRaised; //괴물이 받음
+
     void OnUisim(string key, int value, float amount, bool not)
     {
-        //괴물 생기면 여기 연결~ (not이면 stats[key]!=value, 아니면 == 인 방들 +amount)
-        Debug.Log($"[설문] 의심 {key}{(not ? "!=" : "==")}{value} +{amount}");
+        if (UisimRaised != null) UisimRaised.Invoke(key, value, amount, not);
+        else Debug.Log($"[설문] 의심 {key}{(not ? "!=" : "==")}{value} +{amount} (괴물 없음)");
     }
 
     //괴물이 못찾았을때 기습 질문 같은거~

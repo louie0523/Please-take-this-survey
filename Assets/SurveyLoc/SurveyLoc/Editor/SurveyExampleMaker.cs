@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using static SurveyMake;
 
 //Tools → 설문 예제 만들기~ 기능 테스트용 질문 다 들어있음
 public static class SurveyExampleMaker
 {
     const string Root = "Assets/SurveyExample";
-    static LocCsvFile csv;
 
     [MenuItem("Tools/설문 예제 만들기")]
     static void Make()
@@ -16,11 +16,10 @@ public static class SurveyExampleMaker
             return;
 
         Folder("Assets", "SurveyExample");
-        Folder(Root, "Menu");
         Folder(Root, "Main");
         Folder(Root, "Extra"); //셋에 안 들어가고 끼워넣기/풀로만 나오는 질문
 
-        csv = LocCsvFile.Open();
+        SurveyMake.Begin();
 
         T("answer.yes", "예", "Yes");
         T("answer.no", "아니오", "No");
@@ -31,70 +30,13 @@ public static class SurveyExampleMaker
         T("captcha.verify", "확인", "Verify");
         T("captcha.p_eyes", "눈이 있는 사진을 모두 선택해 주십시오.", "Select all images with eyes.");
 
-        var menu = MakeMenu();
+        var menu = MenuSetMaker.Build(Root, "ex_", "Menu_Ex");
         var main = MakeMain();
 
-        csv.Save();
-        AssetDatabase.SaveAssets();
+        SurveyMake.End();
         Selection.activeObject = main;
         EditorGUIUtility.PingObject(main);
         Debug.Log("[설문] 예제 만듦: " + AssetDatabase.GetAssetPath(menu) + ", " + AssetDatabase.GetAssetPath(main));
-    }
-
-    // ───────── 메뉴 ─────────
-    static SurveySet MakeMenu()
-    {
-        string M = Root + "/Menu", X = Root + "/Extra";
-
-        //[테스트] 숫자 범위 답 + 고른 값 이벤트로 넘기기
-        var bgm = Q(X, "ex_menu_bgm", QType.Menu, "배경음 소리를 어느 정도로 조절하시겠습니까?", "How loud would you like the background music?");
-        Range(bgm, 0, 100, new RaiseEvent { name = "volume_bgm" });
-
-        var sfx = Q(X, "ex_menu_sfx", QType.Menu, "효과음 소리를 어느 정도로 조절하시겠습니까?", "How loud would you like the sound effects?");
-        Range(sfx, 0, 100, new RaiseEvent { name = "volume_sfx" });
-
-        var screen = Q(X, "ex_menu_screen", QType.Menu, "화면 모드를 선택해 주십시오.", "Please select a display mode.");
-        A(screen, "전체 화면", "Fullscreen", 0, false, new RaiseEvent { name = "screen" });
-        A(screen, "창 화면", "Windowed", 1, false, new RaiseEvent { name = "screen" });
-
-        //[테스트] rawText(번역 안함) + 언어 바꾸기
-        var lang = Q(X, "ex_menu_lang", QType.Menu, "사용할 언어를 선택해 주십시오.", "Please select a language.");
-        Raw(lang, "한국어", 0, new SetLanguage { lang = Lang.KO });
-        Raw(lang, "English", 1, new SetLanguage { lang = Lang.EN });
-
-        //[테스트] 플래그로 처음 한번만
-        var gate = Q(M, "ex_menu_000", QType.Menu, "이 게임을 플레이하시겠습니까?", "Would you like to play this game?");
-        gate.showIf.Add(new FlagSet { flag = "gate", not = true });
-        Yes(gate, 0, new SetFlag { flag = "gate" }, new RaiseEvent { name = "show_title" });
-        No(gate, 1, new RaiseEvent { name = "quit" });
-
-        var start = Q(M, "ex_menu_001", QType.Menu, "게임을 시작하시겠습니까?", "Would you like to start the game?");
-        Yes(start, 0, new RaiseEvent { name = "play" });
-        No(start, 1);
-
-        //[테스트] 한 답에서 질문 2개 끼우기 (순서대로 나와야 됨)
-        var sound = Q(M, "ex_menu_002", QType.Menu, "사운드 설정을 조작하시겠습니까?", "Would you like to adjust the sound settings?");
-        Yes(sound, 0, new InsertQuestion { question = bgm }, new InsertQuestion { question = sfx });
-        No(sound, 1);
-
-        var disp = Q(M, "ex_menu_003", QType.Menu, "화면 설정을 변경하시겠습니까?", "Would you like to change the display settings?");
-        Yes(disp, 0, new InsertQuestion { question = screen });
-        No(disp, 1);
-
-        var lg = Q(M, "ex_menu_004", QType.Menu, "언어를 변경하시겠습니까?", "Would you like to change the language?");
-        Yes(lg, 0, new InsertQuestion { question = lang });
-        No(lg, 1);
-
-        //엔딩 끝나면 여기로 돌아옴
-        var credit = Q(M, "ex_menu_005", QType.Menu, "크레딧을 보시겠습니까?", "Would you like to view the credits?");
-        Yes(credit, 0, new RaiseEvent { name = "credits" });
-        No(credit, 1);
-
-        var quit = Q(M, "ex_menu_006", QType.Menu, "게임을 종료하시겠습니까?", "Would you like to quit the game?");
-        Yes(quit, 0, new RaiseEvent { name = "quit" });
-        No(quit, 1);
-
-        return Set(Root + "/Menu_Ex.asset", gate, start, sound, disp, lg, credit, quit);
     }
 
     // ───────── 본 설문 ─────────
@@ -143,13 +85,6 @@ public static class SurveyExampleMaker
             AskIs(X, "ex_q_wall_1", "wall", 1, "방의 벽에 벽지가 발려 있습니까?", "Do the walls of your room have wallpaper?", lie),
             AskIs(X, "ex_q_wall_2", "wall", 2, "방의 벽은 콘크리트입니까?", "Are the walls of your room concrete?", lie),
             AskIs(X, "ex_q_wall_3", "wall", 3, "방의 벽은 나무입니까?", "Are the walls of your room wooden?", lie),
-        };
-        var windowPool = new List<SurveyQuestion>
-        {
-            AskIs(X, "ex_q_window_0", "window", 0, "방에 창문이 하나도 없습니까?", "Are there no windows in your room?", lie),
-            AskIs(X, "ex_q_window_1", "window", 1, "방에 창문이 1개 있습니까?", "Is there one window in your room?", lie),
-            AskIs(X, "ex_q_window_2", "window", 2, "방에 창문이 2개 있습니까?", "Are there two windows in your room?", lie),
-            AskIs(X, "ex_q_window_3", "window", 3, "방에 창문이 3개 있습니까?", "Are there three windows in your room?", lie),
         };
         var onesPool = new List<SurveyQuestion>();
         for (int d = 0; d <= 9; d++)
@@ -201,7 +136,7 @@ public static class SurveyExampleMaker
         No(q7, 1);
         list.Add(q7);
 
-        list.Add(Pool(M, "ex_q_008", windowPool));
+        list.Add(Pool(M, "ex_q_008", onesPool));
 
         //[테스트] 소리 이벤트: 답하면 소리 + 강제 뒤돌기 + 소리질문 끼움
         var q9 = Q(M, "ex_q_009", QType.Normal, "최근 이사를 고려한 적이 있습니까?", "Have you recently considered moving?");
@@ -265,16 +200,16 @@ public static class SurveyExampleMaker
 
         list.Add(Pool(M, "ex_q_018", wallPool));
 
-        //[테스트] TruthIs(창문 있을때만) + Chance 효과 + RaiseEvent
-        var q19 = Q(M, "ex_q_019", QType.Normal, "잠시 창밖을 내다봐 주시겠습니까?", "Could you look out the window for a moment?");
-        q19.showIf.Add(new TruthIs { truthKey = "window", value = 0, not = true });
+        //[테스트] TruthIs(조명 빨강일때만) + Chance 효과 + RaiseEvent
+        var q19 = Q(M, "ex_q_019", QType.Creepy, "조명이 잠깐 꺼졌던 것을 눈치채셨습니까?", "Did you notice the light went out for a moment?");
+        q19.showIf.Add(new TruthIs { truthKey = "light", value = 0 });
         var ch = new Chance { p = 0.5f };
-        ch.then.Add(new RaiseEvent { name = "eyes_window" });
+        ch.then.Add(new RaiseEvent { name = "light_flicker" });
         Yes(q19, 0, ch);
         No(q19, 1);
         list.Add(q19);
 
-        list.Add(Pool(M, "ex_q_020", windowPool));
+        list.Add(Pool(M, "ex_q_020", lightPool));
 
         var q21 = Q(M, "ex_q_021", QType.Normal, "본 설문에 성실히 응답하셨습니까?", "Did you answer this survey honestly?");
         Yes(q21, 0);
@@ -284,131 +219,4 @@ public static class SurveyExampleMaker
         return Set(Root + "/Main_Ex.asset", list.ToArray());
     }
 
-    //위치질문 공통: 의심 + 거짓확인 50% (최대 2번)
-    static void Tracking(SurveyQuestion q, SurveyQuestion lie)
-    {
-        q.afterAny.Add(new UisimByAnswer { amount = 10f });
-
-        var ch = new Chance { p = 0.5f };
-        ch.then.Add(new InsertQuestion { question = lie });
-        ch.then.Add(new AddCounter { counter = "liecheck", amount = 1 });
-
-        var it = new IfThen();
-        it.conditions.Add(new CounterAtLeast { counter = "liecheck", value = 2, not = true });
-        it.then.Add(ch);
-        q.afterAny.Add(it);
-    }
-
-    static SurveyQuestion AskIs(string folder, string id, string key, int value, string ko, string en, SurveyQuestion lie)
-    {
-        var q = Q(folder, id, QType.Tracking, ko, en, key);
-        q.askIs = true;
-        q.askValue = value;
-        Yes(q, 0);
-        No(q, 1);
-        Tracking(q, lie);
-        return q;
-    }
-
-    static SurveyQuestion Pool(string folder, string id, List<SurveyQuestion> pool)
-    {
-        var q = Q(folder, id, QType.Tracking, null, null);
-        q.textKeys = new string[0];
-        q.pool = new List<SurveyQuestion>(pool);
-        return q;
-    }
-
-    // ───────── 도우미 ─────────
-    static void Folder(string parent, string name)
-    {
-        if (!AssetDatabase.IsValidFolder(parent + "/" + name)) AssetDatabase.CreateFolder(parent, name);
-    }
-
-    static void T(string key, string ko, string en)
-    {
-        csv.Set(key, "ko", ko);
-        csv.Set(key, "en", en);
-    }
-
-    static SurveyQuestion Q(string folder, string id, QType type, string ko, string en, string truthKey = "")
-    {
-        string path = folder + "/" + id + ".asset";
-        var q = AssetDatabase.LoadAssetAtPath<SurveyQuestion>(path);
-        if (q == null)
-        {
-            q = ScriptableObject.CreateInstance<SurveyQuestion>();
-            AssetDatabase.CreateAsset(q, path);
-        }
-
-        q.id = id;
-        q.type = type;
-        q.truthKey = truthKey;
-        q.chance = 1f;
-        q.textKeys = new[] { id + ".text" };
-        q.answers = new List<SurveyAnswer>();
-        q.showIf = new List<SurveyCondition>();
-        q.afterAny = new List<SurveyEffect>();
-        q.useRange = false;
-        q.rangeEffects = new List<SurveyEffect>();
-        q.askIs = false;
-        q.askValue = 0;
-        q.pool = new List<SurveyQuestion>();
-
-        if (ko != null) T(id + ".text", ko, en);
-        EditorUtility.SetDirty(q);
-        return q;
-    }
-
-    static void Variant(SurveyQuestion q, string ko, string en)
-    {
-        string key = q.id + ".text" + (q.textKeys.Length + 1);
-        T(key, ko, en);
-        var arr = new List<string>(q.textKeys) { key };
-        q.textKeys = arr.ToArray();
-    }
-
-    static SurveyAnswer Add(SurveyQuestion q, SurveyAnswer a, SurveyEffect[] fx)
-    {
-        if (fx != null) a.effects.AddRange(fx);
-        q.answers.Add(a);
-        return a;
-    }
-
-    static SurveyAnswer A(SurveyQuestion q, string ko, string en, int value, bool isang = false, params SurveyEffect[] fx)
-    {
-        string key = q.id + ".a" + q.answers.Count;
-        T(key, ko, en);
-        return Add(q, new SurveyAnswer { textKey = key, value = value, isang = isang }, fx);
-    }
-
-    static SurveyAnswer Raw(SurveyQuestion q, string text, int value, params SurveyEffect[] fx)
-        => Add(q, new SurveyAnswer { rawText = text, value = value }, fx);
-
-    static SurveyAnswer Ans(SurveyQuestion q, string key, int value, params SurveyEffect[] fx)
-        => Add(q, new SurveyAnswer { textKey = key, value = value }, fx);
-
-    static SurveyAnswer Yes(SurveyQuestion q, int value, params SurveyEffect[] fx) => Ans(q, "answer.yes", value, fx);
-    static SurveyAnswer No(SurveyQuestion q, int value, params SurveyEffect[] fx) => Ans(q, "answer.no", value, fx);
-
-    static void Range(SurveyQuestion q, int from, int to, params SurveyEffect[] fx)
-    {
-        q.useRange = true;
-        q.rangeFrom = from;
-        q.rangeTo = to;
-        q.rangeStep = 1;
-        q.rangeEffects = new List<SurveyEffect>(fx);
-    }
-
-    static SurveySet Set(string path, params SurveyQuestion[] qs)
-    {
-        var s = AssetDatabase.LoadAssetAtPath<SurveySet>(path);
-        if (s == null)
-        {
-            s = ScriptableObject.CreateInstance<SurveySet>();
-            AssetDatabase.CreateAsset(s, path);
-        }
-        s.questions = new List<SurveyQuestion>(qs);
-        EditorUtility.SetDirty(s);
-        return s;
-    }
 }

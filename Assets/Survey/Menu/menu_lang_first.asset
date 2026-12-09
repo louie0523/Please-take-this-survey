@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1f4e57ab4e40b444a4c6cfee2dc4672, type: 3}
+  m_Name: menu_lang_first
+  m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
+  id: menu_lang_first
+  type: 5
+  textKeys:
+  - menu_lang_first.text
+  truthKey: 
+  chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
+  showIf:
+  - rid: 6561947186293637207
+  answers:
+  - textKey: 
+    rawText: "\uD55C\uAD6D\uC5B4"
+    value: 0
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects:
+    - rid: 6561947186293637208
+    - rid: 6561947186293637209
+  - textKey: 
+    rawText: English
+    value: 1
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects:
+    - rid: 6561947186293637210
+    - rid: 6561947186293637211
+  useRange: 0
+  rangeFrom: 0
+  rangeTo: 100
+  rangeStep: 1
+  rangeEffects: []
+  afterAny: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 6561947186293637207
+      type: {class: FlagSet, ns: , asm: Assembly-CSharp}
+      data:
+        not: 1
+        flag: gate
+    - rid: 6561947186293637208
+      type: {class: SetLanguage, ns: , asm: Assembly-CSharp}
+      data:
+        lang: 0
+    - rid: 6561947186293637209
+      type: {class: SetFlag, ns: , asm: Assembly-CSharp}
+      data:
+        flag: gate
+        on: 1
+    - rid: 6561947186293637210
+      type: {class: SetLanguage, ns: , asm: Assembly-CSharp}
+      data:
+        lang: 1
+    - rid: 6561947186293637211
+      type: {class: SetFlag, ns: , asm: Assembly-CSharp}
+      data:
+        flag: gate
+        on: 1

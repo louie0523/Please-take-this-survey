@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1f4e57ab4e40b444a4c6cfee2dc4672, type: 3}
+  m_Name: menu_title
+  m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
+  id: menu_title
+  type: 5
+  textKeys:
+  - menu_title.text
+  truthKey: 
+  chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
+  showIf: []
+  answers:
+  - textKey: menu_title.a0
+    rawText: 
+    value: 0
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects:
+    - rid: 6561947186293637212
+  - textKey: menu_title.a1
+    rawText: 
+    value: 1
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects:
+    - rid: 6561947186293637213
+  - textKey: menu_title.a2
+    rawText: 
+    value: 2
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects:
+    - rid: 6561947186293637214
+  - textKey: menu_title.a3
+    rawText: 
+    value: 3
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects:
+    - rid: 6561947186293637215
+  - textKey: menu_title.a4
+    rawText: 
+    value: 4
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects:
+    - rid: 6561947186293637216
+  useRange: 0
+  rangeFrom: 0
+  rangeTo: 100
+  rangeStep: 1
+  rangeEffects: []
+  afterAny: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 6561947186293637212
+      type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
+      data:
+        name: play
+        f: 0
+        s: 
+        useAnswerValue: 1
+        i: 0
+    - rid: 6561947186293637213
+      type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
+      data:
+        name: rules
+        f: 0
+        s: 
+        useAnswerValue: 1
+        i: 0
+    - rid: 6561947186293637214
+      type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
+      data:
+        question: {fileID: 11400000, guid: 1595866a15c32eb49900936f55624eed, type: 2}
+    - rid: 6561947186293637215
+      type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
+      data:
+        question: {fileID: 11400000, guid: 332ce5a5ab000b04fa4738f772b2abaa, type: 2}
+    - rid: 6561947186293637216
+      type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
+      data:
+        name: quit
+        f: 0
+        s: 
+        useAnswerValue: 1
+        i: 0
