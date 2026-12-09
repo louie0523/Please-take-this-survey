@@ -14,9 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SurveySet
   questions:
   - {fileID: 11400000, guid: 127eeafcc87ba44448b4d92480f3cc69, type: 2}
-  - {fileID: 11400000, guid: 6f4fec02998cb054d81823ce5cd02b96, type: 2}
-  - {fileID: 11400000, guid: abe8ee3de38b39740b513bcea106a6ce, type: 2}
-  - {fileID: 11400000, guid: f2a42ce3f337a504ba0a3b8713562637, type: 2}
   - {fileID: 11400000, guid: 1823a29eaffaf1c4c80770f336f0009f, type: 2}
   - {fileID: 11400000, guid: e776a816c88dd064c82d0f7c8962ec09, type: 2}
   - {fileID: 11400000, guid: 3af961c10fe3d294a9acead3d4fa7653, type: 2}
@@ -27,3 +24,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d986d3c729b811841902362c39fe959a, type: 2}
   - {fileID: 11400000, guid: 0864cbeefaba9b24885f609cbee602cb, type: 2}
   - {fileID: 11400000, guid: 2d4e96fb72598f547b168e8793770689, type: 2}
+  - {fileID: 11400000, guid: 0860bfc5e091b9e4a8d96906de9f1d66, type: 2}
+  - {fileID: 11400000, guid: d50da11ae95f438429a84985be746185, type: 2}
+  - {fileID: 11400000, guid: 26b207b4ca61dc644b8cde427593d7da, type: 2}
+  - {fileID: 11400000, guid: d046f5b52b688bb44994fb6eed46ac41, type: 2}
+  - {fileID: 11400000, guid: 6f559becf5e300440b99ceb98ecbb739, type: 2}
+  - {fileID: 11400000, guid: c17dc677c53d5894cb0d188708a46977, type: 2}
+  - {fileID: 11400000, guid: 9bcf404a0d817144599c7f007cb8b732, type: 2}
+  - {fileID: 11400000, guid: b186af0249e55f248bad8ef0738d0324, type: 2}
+  - {fileID: 11400000, guid: 753a9585ce4911b49a4733b47f9b6c82, type: 2}

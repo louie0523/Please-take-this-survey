@@ -53,6 +53,10 @@ public class SurveyRunner : MonoBehaviour
     public UnityEvent onAlarm;
     public UnityEvent onEnd;
 
+    //씬 다시 불러올때 여기서 시작 (엔딩 → 크레딧 질문)
+    public static string PendingStartId;
+    public static readonly HashSet<string> PendingFlags = new HashSet<string>();
+
     public SurveyFlow Flow { get; private set; }
     public readonly List<Room> Rooms = new List<Room>();
     public Room MyRoom { get; private set; }
@@ -87,6 +91,14 @@ public class SurveyRunner : MonoBehaviour
         fastStreak = 0;
 
         if (keepFlags != null) Flow.ctx.flags.UnionWith(keepFlags);
+
+        if (!string.IsNullOrEmpty(PendingStartId) && set.questions.Exists(q => q != null && q.id == PendingStartId))
+        {
+            Flow.SkipTo(PendingStartId);
+            Flow.ctx.flags.UnionWith(PendingFlags);
+            PendingStartId = null;
+            PendingFlags.Clear();
+        }
 
         if (MyRoom == null && roomStats.Count > 0) MakeRooms();
         if (MyRoom != null)

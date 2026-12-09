@@ -18,6 +18,9 @@ MonoBehaviour:
   - ex_q_001.text
   truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf: []
   answers:
   - textKey: ex_q_001.a0

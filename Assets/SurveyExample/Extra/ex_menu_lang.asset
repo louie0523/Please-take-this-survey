@@ -18,6 +18,9 @@ MonoBehaviour:
   - ex_menu_lang.text
   truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf: []
   answers:
   - textKey: 
@@ -27,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024813188022403
+    - rid: 5172024839879000335
   - textKey: 
     rawText: English
     value: 1
@@ -35,7 +38,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024813188022404
+    - rid: 5172024839879000336
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
@@ -45,11 +48,11 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5172024813188022403
+    - rid: 5172024839879000335
       type: {class: SetLanguage, ns: , asm: Assembly-CSharp}
       data:
         lang: 0
-    - rid: 5172024813188022404
+    - rid: 5172024839879000336
       type: {class: SetLanguage, ns: , asm: Assembly-CSharp}
       data:
         lang: 1

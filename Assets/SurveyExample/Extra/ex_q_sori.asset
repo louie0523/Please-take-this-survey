@@ -18,6 +18,9 @@ MonoBehaviour:
   - ex_q_sori.text
   truthKey: sori
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf: []
   answers:
   - textKey: answer.yes
@@ -27,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024813188022411
+    - rid: 5172024839879000434
   - textKey: answer.no
     rawText: 
     value: 1
@@ -44,7 +47,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5172024813188022411
+    - rid: 5172024839879000434
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: uisim_near

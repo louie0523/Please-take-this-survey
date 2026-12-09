@@ -13,59 +13,25 @@ MonoBehaviour:
   m_Name: ex_q_008
   m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
   id: ex_q_008
-  type: 0
-  textKeys:
-  - ex_q_008.text
+  type: 2
+  textKeys: []
   truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool:
+  - {fileID: 11400000, guid: a1c6422b5aa61784fb635c26e1f28b54, type: 2}
+  - {fileID: 11400000, guid: d2baa8e0002a82a4c907367f26f686dd, type: 2}
+  - {fileID: 11400000, guid: ed41979a527bb7a449ec37601cc09378, type: 2}
+  - {fileID: 11400000, guid: 7849dfdf38659ae4cbb94f5ed00e84e1, type: 2}
   showIf: []
-  answers:
-  - textKey: answer.yes
-    rawText: 
-    value: 0
-    isang: 0
-    onlyLangs: 
-    showIf: []
-    effects: []
-  - textKey: answer.no
-    rawText: 
-    value: 1
-    isang: 0
-    onlyLangs: 
-    showIf: []
-    effects: []
+  answers: []
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
   rangeStep: 1
   rangeEffects: []
-  afterAny:
-  - rid: 5172024813188022449
-  - rid: 5172024813188022450
-  - rid: 5172024813188022451
-  - rid: 5172024813188022452
+  afterAny: []
   references:
     version: 2
-    RefIds:
-    - rid: 5172024813188022449
-      type: {class: PlaySound, ns: , asm: Assembly-CSharp}
-      data:
-        clip: {fileID: 0}
-        volume: 1
-    - rid: 5172024813188022450
-      type: {class: SetTruth, ns: , asm: Assembly-CSharp}
-      data:
-        truthKey: sori
-        value: 0
-    - rid: 5172024813188022451
-      type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
-      data:
-        name: force_turn
-        f: 0
-        s: 
-        useAnswerValue: 1
-        i: 0
-    - rid: 5172024813188022452
-      type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
-      data:
-        question: {fileID: 11400000, guid: bb613ff35239abc4c9af4b1ae406d553, type: 2}
+    RefIds: []

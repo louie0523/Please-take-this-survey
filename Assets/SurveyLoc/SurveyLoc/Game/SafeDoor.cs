@@ -2,15 +2,16 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
-//열쇠 있으면 금고 열림~
+//설문 끝나면 금고 자동으로 열림~ 그전엔 눌러도 덜컥
 public class SafeDoor : MonoBehaviour
 {
     public Transform door;
     public Vector3 openEuler = new Vector3(0f, -100f, 0f);
     public float openTime = 1.2f;
-    public ClickAction pillClick; //열리면 켜짐
+    public float openDelay = 1.5f;  //감사합니다 뜨고 좀 있다가
+    public ClickAction pillClick;   //열리면 켜짐
 
-    public AudioSource sfx;
+    public AudioSource sfx;         //금고 쪽 3D 소리
     public AudioClip lockedClip;
     public AudioClip unlockClip;
 
@@ -24,24 +25,27 @@ public class SafeDoor : MonoBehaviour
         if (pillClick != null) pillClick.enabled = false;
     }
 
-    public void TryOpen()
+    //금고 ClickAction에 연결
+    public void Rattle()
     {
         if (Yeollim) return;
+        Play(lockedClip); //덜컥덜컥
+        onLocked?.Invoke();
+    }
 
-        if (!KeyDrop.HasKey)
-        {
-            Play(lockedClip); //덜컥덜컥
-            onLocked?.Invoke();
-            return;
-        }
-
+    //MainRunner onEnd에 연결
+    public void Open()
+    {
+        if (Yeollim) return;
         Yeollim = true;
-        Play(unlockClip);
         StartCoroutine(OpenCo());
     }
 
     IEnumerator OpenCo()
     {
+        yield return new WaitForSeconds(openDelay);
+        Play(unlockClip);
+
         if (door != null)
         {
             Quaternion a = door.localRotation;

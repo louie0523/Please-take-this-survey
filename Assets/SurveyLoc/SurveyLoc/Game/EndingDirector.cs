@@ -14,9 +14,11 @@ public class EndingDirector : MonoBehaviour
     public GameObject pill;
     public AudioClip gulpClip;
 
-    [Header("눈꺼풀 (Overlay 캔버스 검은 이미지 위아래)")]
-    public RectTransform lidTop;    //앵커 위쪽 가로꽉, 피벗 y 1
-    public RectTransform lidBottom; //앵커 아래쪽 가로꽉, 피벗 y 0
+    [Header("눈꺼풀 = CRT 비네트")]
+    public VolumeFloat vignette;
+    public float openValue = 1f;    //눈 뜬 상태 값
+    public float closedValue = 0f;  //눈 감은 상태 값
+    public CanvasGroup black;       //완전 암전용 (비워도 됨)
 
     [Header("침대 (다른 방)")]
     public ViewPoint bedView;
@@ -36,7 +38,7 @@ public class EndingDirector : MonoBehaviour
 
     bool playing;
 
-    void Awake()
+    void Start()
     {
         SetLid(0f);
         if (revealObjects != null) foreach (var g in revealObjects) if (g != null) g.SetActive(false);
@@ -120,11 +122,9 @@ public class EndingDirector : MonoBehaviour
 
     void SetLid(float closed)
     {
-        if (lidTop == null || lidBottom == null) return;
-        var parent = lidTop.parent as RectTransform;
-        float h = (parent != null ? parent.rect.height : Screen.height) * 0.5f * closed * 1.02f;
-        lidTop.sizeDelta = new Vector2(lidTop.sizeDelta.x, h);
-        lidBottom.sizeDelta = new Vector2(lidBottom.sizeDelta.x, h);
+        if (vignette != null) vignette.Set(Mathf.Lerp(openValue, closedValue, closed));
+        //비네트로 다 안가려지면 마지막 20%는 검은화면으로~
+        if (black != null) black.alpha = Mathf.InverseLerp(0.8f, 1f, closed);
     }
 
     void PlaySfx(AudioClip c)

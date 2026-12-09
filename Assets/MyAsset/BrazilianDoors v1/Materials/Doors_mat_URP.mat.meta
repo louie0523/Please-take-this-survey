@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b1a855c8d00bcad42b1f271bb208222e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 347940
+  packageName: Brazilian Doors
+  packageVersion: 1.1
+  assetPath: Assets/BrazilianDoors v1/Materials/Doors_mat_URP.mat
+  uploadId: 871464

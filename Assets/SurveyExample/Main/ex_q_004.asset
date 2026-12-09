@@ -16,8 +16,12 @@ MonoBehaviour:
   type: 0
   textKeys:
   - ex_q_004.text
+  - ex_q_004.text2
   truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf: []
   answers:
   - textKey: ex_q_004.a0
@@ -43,8 +47,8 @@ MonoBehaviour:
     effects: []
   - textKey: ex_q_004.a3
     rawText: 
-    value: 3
-    isang: 1
+    value: 4
+    isang: 0
     onlyLangs: 
     showIf: []
     effects: []

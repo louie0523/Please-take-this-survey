@@ -18,6 +18,9 @@ MonoBehaviour:
   - ex_menu_screen.text
   truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf: []
   answers:
   - textKey: ex_menu_screen.a0
@@ -27,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024813188022435
+    - rid: 5172024839879000486
   - textKey: ex_menu_screen.a1
     rawText: 
     value: 1
@@ -35,7 +38,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024813188022436
+    - rid: 5172024839879000487
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
@@ -45,7 +48,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5172024813188022435
+    - rid: 5172024839879000486
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: screen
@@ -53,7 +56,7 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 5172024813188022436
+    - rid: 5172024839879000487
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: screen

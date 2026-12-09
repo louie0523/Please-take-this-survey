@@ -13,56 +13,36 @@ MonoBehaviour:
   m_Name: ex_q_011
   m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
   id: ex_q_011
-  type: 2
+  type: 0
   textKeys:
   - ex_q_011.text
-  truthKey: room_ones
-  chance: 1
+  truthKey: 
+  chance: 0.5
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf: []
-  answers: []
-  useRange: 1
+  answers:
+  - textKey: answer.yes
+    rawText: 
+    value: 0
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects: []
+  - textKey: answer.no
+    rawText: 
+    value: 1
+    isang: 0
+    onlyLangs: 
+    showIf: []
+    effects: []
+  useRange: 0
   rangeFrom: 0
   rangeTo: 9
   rangeStep: 1
   rangeEffects: []
-  afterAny:
-  - rid: 5172024813188022405
-  - rid: 5172024813188022406
+  afterAny: []
   references:
     version: 2
-    RefIds:
-    - rid: 5172024813188022405
-      type: {class: UisimByAnswer, ns: , asm: Assembly-CSharp}
-      data:
-        amount: 10
-    - rid: 5172024813188022406
-      type: {class: IfThen, ns: , asm: Assembly-CSharp}
-      data:
-        conditions:
-        - rid: 5172024813188022407
-        then:
-        - rid: 5172024813188022408
-        otherwise: []
-    - rid: 5172024813188022407
-      type: {class: CounterAtLeast, ns: , asm: Assembly-CSharp}
-      data:
-        not: 1
-        counter: liecheck
-        value: 2
-    - rid: 5172024813188022408
-      type: {class: Chance, ns: , asm: Assembly-CSharp}
-      data:
-        p: 0.5
-        then:
-        - rid: 5172024813188022409
-        - rid: 5172024813188022410
-        otherwise: []
-    - rid: 5172024813188022409
-      type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
-      data:
-        question: {fileID: 11400000, guid: e1ab27c0529f2684f8055f04856d68e1, type: 2}
-    - rid: 5172024813188022410
-      type: {class: AddCounter, ns: , asm: Assembly-CSharp}
-      data:
-        counter: liecheck
-        amount: 1
+    RefIds: []

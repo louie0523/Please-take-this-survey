@@ -18,8 +18,11 @@ MonoBehaviour:
   - ex_menu_000.text
   truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf:
-  - rid: 5172024813188022431
+  - rid: 5172024839879000476
   answers:
   - textKey: answer.yes
     rawText: 
@@ -28,8 +31,8 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024813188022432
-    - rid: 5172024813188022433
+    - rid: 5172024839879000477
+    - rid: 5172024839879000478
   - textKey: answer.no
     rawText: 
     value: 1
@@ -37,7 +40,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024813188022434
+    - rid: 5172024839879000479
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
@@ -47,17 +50,17 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5172024813188022431
+    - rid: 5172024839879000476
       type: {class: FlagSet, ns: , asm: Assembly-CSharp}
       data:
         not: 1
         flag: gate
-    - rid: 5172024813188022432
+    - rid: 5172024839879000477
       type: {class: SetFlag, ns: , asm: Assembly-CSharp}
       data:
         flag: gate
         on: 1
-    - rid: 5172024813188022433
+    - rid: 5172024839879000478
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: show_title
@@ -65,7 +68,7 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 5172024813188022434
+    - rid: 5172024839879000479
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: quit

@@ -10,26 +10,50 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1f4e57ab4e40b444a4c6cfee2dc4672, type: 3}
-  m_Name: ex_q_002
+  m_Name: ex_q_016
   m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
-  id: ex_q_002
+  id: ex_q_016
   type: 0
   textKeys:
-  - ex_q_002.text
+  - ex_q_016.text
   truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf: []
   answers:
-  - textKey: answer.yes
+  - textKey: ex_q_016.a0
     rawText: 
     value: 0
     isang: 0
-    onlyLangs: 
+    onlyLangs: 00000000
     showIf: []
     effects: []
-  - textKey: answer.no
+  - textKey: ex_q_016.a1
     rawText: 
     value: 1
+    isang: 0
+    onlyLangs: 00000000
+    showIf: []
+    effects: []
+  - textKey: ex_q_016.a2
+    rawText: 
+    value: 2
+    isang: 0
+    onlyLangs: 01000000
+    showIf: []
+    effects: []
+  - textKey: ex_q_016.a3
+    rawText: 
+    value: 3
+    isang: 0
+    onlyLangs: 01000000
+    showIf: []
+    effects: []
+  - textKey: ex_q_016.a4
+    rawText: 
+    value: 4
     isang: 0
     onlyLangs: 
     showIf: []

@@ -18,6 +18,9 @@ MonoBehaviour:
   - ex_menu_006.text
   truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf: []
   answers:
   - textKey: answer.yes
@@ -27,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024813188022420
+    - rid: 5172024839879000450
   - textKey: answer.no
     rawText: 
     value: 1
@@ -44,7 +47,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5172024813188022420
+    - rid: 5172024839879000450
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: quit

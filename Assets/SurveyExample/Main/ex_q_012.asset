@@ -13,11 +13,14 @@ MonoBehaviour:
   m_Name: ex_q_012
   m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
   id: ex_q_012
-  type: 0
+  type: 1
   textKeys:
   - ex_q_012.text
   truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf: []
   answers:
   - textKey: answer.yes
@@ -30,7 +33,14 @@ MonoBehaviour:
   - textKey: answer.no
     rawText: 
     value: 1
-    isang: 0
+    isang: 1
+    onlyLangs: 
+    showIf: []
+    effects: []
+  - textKey: ex_q_012.a2
+    rawText: 
+    value: 2
+    isang: 1
     onlyLangs: 
     showIf: []
     effects: []

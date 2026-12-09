@@ -18,6 +18,9 @@ MonoBehaviour:
   - ex_menu_003.text
   truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf: []
   answers:
   - textKey: answer.yes
@@ -27,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024813188022421
+    - rid: 5172024839879000451
   - textKey: answer.no
     rawText: 
     value: 1
@@ -44,7 +47,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 5172024813188022421
+    - rid: 5172024839879000451
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: cb07d238bd0127f46a7e64d610424148, type: 2}

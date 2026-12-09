@@ -18,6 +18,9 @@ MonoBehaviour:
   - ex_menu_sfx.text
   truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
   showIf: []
   answers: []
   useRange: 1
@@ -25,12 +28,12 @@ MonoBehaviour:
   rangeTo: 100
   rangeStep: 1
   rangeEffects:
-  - rid: 5172024813188022424
+  - rid: 5172024839879000377
   afterAny: []
   references:
     version: 2
     RefIds:
-    - rid: 5172024813188022424
+    - rid: 5172024839879000377
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: volume_sfx

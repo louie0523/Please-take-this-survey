@@ -1,0 +1,40 @@
+﻿key,ko,en,ja,zh,info
+ex_q_001.text,,,,,ex_q_001 | Normal | 질문
+ex_q_001.a0,,,,,ex_q_001 | 답0 | value=0
+ex_q_001.a1,,,,,ex_q_001 | 답1 | value=1
+ex_q_001.a2,,,,,ex_q_001 | 답2 | value=2
+ex_q_002.text,,,,,ex_q_002 | Normal | 질문
+answer.yes,예,Yes,,,ex_q_002 | 답0 | value=0
+answer.no,아니오,No,,,ex_q_002 | 답1 | value=1
+ex_q_013.text,,,,,ex_q_013 | Normal | 질문
+ex_q_014.text,,,,,ex_q_014 | Normal | 질문
+ex_q_003.text,,,,,ex_q_003 | Tracking | 질문
+ex_q_003.a0,,,,,ex_q_003 | 답0 | value=0
+ex_q_003.a1,,,,,ex_q_003 | 답1 | value=1
+ex_q_003.a2,,,,,ex_q_003 | 답2 | value=2
+ex_q_003.a3,,,,,ex_q_003 | 답3 | value=3
+ex_q_004.text,,,,,ex_q_004 | Normal | 질문
+ex_q_004.a0,,,,,ex_q_004 | 답0 | value=0
+ex_q_004.a1,,,,,ex_q_004 | 답1 | value=1
+ex_q_004.a2,,,,,ex_q_004 | 답2 | value=2
+ex_q_004.a3,,,,,ex_q_004 | 답3 | value=3 | 이상한 답
+ex_q_005.text,,,,,ex_q_005 | Tracking | 질문
+ex_q_005.a0,,,,,ex_q_005 | 답0 | value=0
+ex_q_005.a1,,,,,ex_q_005 | 답1 | value=1
+ex_q_005.a2,,,,,ex_q_005 | 답2 | value=2
+ex_q_005.a3,,,,,ex_q_005 | 답3 | value=3
+ex_q_006.text,,,,,ex_q_006 | Creepy | 질문
+ex_q_006.a0,,,,,ex_q_006 | 답0 | value=0
+ex_q_006.a1,,,,,ex_q_006 | 답1 | value=1
+ex_q_006.a2,,,,,ex_q_006 | 답2 | value=2 | 이상한 답
+ex_q_007.text,,,,,ex_q_007 | Tracking | 질문
+ex_q_007.a0,,,,,ex_q_007 | 답0 | value=0
+ex_q_007.a1,,,,,ex_q_007 | 답1 | value=1
+ex_q_007.a2,,,,,ex_q_007 | 답2 | value=2
+ex_q_007.a3,,,,,ex_q_007 | 답3 | value=3
+ex_q_008.text,,,,,ex_q_008 | Normal | 질문
+ex_q_009.text,,,,,ex_q_009 | Tracking | 질문
+ex_q_010.text,,,,,ex_q_010 | Creepy | 질문
+ex_q_010.a2,,,,,ex_q_010 | 답2 | value=2 | 이상한 답
+ex_q_011.text,,,,,ex_q_011 | Tracking | 질문
+ex_q_012.text,,,,,ex_q_012 | Normal | 질문

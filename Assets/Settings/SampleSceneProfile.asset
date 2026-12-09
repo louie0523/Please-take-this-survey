@@ -18,7 +18,7 @@ MonoBehaviour:
     m_Value: 1
   ShowInSceneView:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   EnableScreenSettings:
     m_OverrideState: 1
     m_Value: 1
@@ -48,7 +48,7 @@ MonoBehaviour:
     m_Value: 1
   ScreenRoundness:
     m_OverrideState: 1
-    m_Value: 0.676
+    m_Value: 1
   VignetteOpacity:
     m_OverrideState: 1
     m_Value: 1
@@ -159,7 +159,7 @@ MonoBehaviour:
     m_Value: 0
   ClampWhite:
     m_OverrideState: 1
-    m_Value: 1
+    m_Value: 0.967
   ShadowTint:
     m_OverrideState: 1
     m_Value: {r: 0.7, g: 0.6, b: 0.9, a: 1}

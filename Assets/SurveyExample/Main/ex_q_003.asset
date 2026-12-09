@@ -14,83 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
   id: ex_q_003
   type: 2
-  textKeys:
-  - ex_q_003.text
-  truthKey: light
+  textKeys: []
+  truthKey: 
   chance: 1
+  askIs: 0
+  askValue: 0
+  pool:
+  - {fileID: 11400000, guid: 44d9dd04f17719046ae3fd69e655ad7e, type: 2}
+  - {fileID: 11400000, guid: 06d35d30e56374544934e81c2c602803, type: 2}
+  - {fileID: 11400000, guid: 4f82eac0a2b95fd41bcee344488b5818, type: 2}
+  - {fileID: 11400000, guid: 4fff7f98bcc0c764fbf7212f86314ad6, type: 2}
   showIf: []
-  answers:
-  - textKey: ex_q_003.a0
-    rawText: 
-    value: 0
-    isang: 0
-    onlyLangs: 
-    showIf: []
-    effects: []
-  - textKey: ex_q_003.a1
-    rawText: 
-    value: 1
-    isang: 0
-    onlyLangs: 
-    showIf: []
-    effects: []
-  - textKey: ex_q_003.a2
-    rawText: 
-    value: 2
-    isang: 0
-    onlyLangs: 
-    showIf: []
-    effects: []
-  - textKey: ex_q_003.a3
-    rawText: 
-    value: 3
-    isang: 0
-    onlyLangs: 
-    showIf: []
-    effects: []
+  answers: []
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
   rangeStep: 1
   rangeEffects: []
-  afterAny:
-  - rid: 5172024813188022425
-  - rid: 5172024813188022426
+  afterAny: []
   references:
     version: 2
-    RefIds:
-    - rid: 5172024813188022425
-      type: {class: UisimByAnswer, ns: , asm: Assembly-CSharp}
-      data:
-        amount: 10
-    - rid: 5172024813188022426
-      type: {class: IfThen, ns: , asm: Assembly-CSharp}
-      data:
-        conditions:
-        - rid: 5172024813188022427
-        then:
-        - rid: 5172024813188022428
-        otherwise: []
-    - rid: 5172024813188022427
-      type: {class: CounterAtLeast, ns: , asm: Assembly-CSharp}
-      data:
-        not: 1
-        counter: liecheck
-        value: 2
-    - rid: 5172024813188022428
-      type: {class: Chance, ns: , asm: Assembly-CSharp}
-      data:
-        p: 0.5
-        then:
-        - rid: 5172024813188022429
-        - rid: 5172024813188022430
-        otherwise: []
-    - rid: 5172024813188022429
-      type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
-      data:
-        question: {fileID: 11400000, guid: e1ab27c0529f2684f8055f04856d68e1, type: 2}
-    - rid: 5172024813188022430
-      type: {class: AddCounter, ns: , asm: Assembly-CSharp}
-      data:
-        counter: liecheck
-        amount: 1
+    RefIds: []
