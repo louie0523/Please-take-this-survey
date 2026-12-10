@@ -39,7 +39,10 @@ public class SurveyRunner : MonoBehaviour
 
     [Header("카운터")]
     public int captchaAt = 3;       //이상한 답 n번이면 캡차
-    public int alarmOver = 3;       //거짓말 n번 넘으면 경보
+    public int errorMax = 3;        //ERROR(거짓말+오답) 이만큼 차면 경보
+
+    public int Errors => Flow != null ? Flow.ctx.Geojit : 0;
+    public bool Alarmed => alarmed;
 
     [Header("너무 빨리 답하면 캡차")]
     public float fastAnswerTime = 0.6f;   //이거보다 빨리 Next 누르면
@@ -185,7 +188,7 @@ public class SurveyRunner : MonoBehaviour
 
         if (captcha) onCaptcha?.Invoke();
 
-        if (!alarmed && ctx.Geojit > alarmOver)
+        if (!alarmed && errorMax > 0 && ctx.Geojit >= errorMax)
         {
             alarmed = true;
             onAlarm?.Invoke(); //경보 BAKEMONDA!!

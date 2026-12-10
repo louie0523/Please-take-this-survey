@@ -30,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024861606543591
+    - rid: 6561947205898863012
   - textKey: menu_title.a1
     rawText: 
     value: 1
@@ -38,7 +38,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024861606543573
+    - rid: 6561947205898862932
   - textKey: menu_title.a2
     rawText: 
     value: 2
@@ -46,7 +46,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024861606543574
+    - rid: 6561947205898862933
   - textKey: menu_title.a3
     rawText: 
     value: 3
@@ -54,7 +54,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024861606543575
+    - rid: 6561947205898862934
   - textKey: menu_title.a4
     rawText: 
     value: 4
@@ -62,17 +62,18 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024861606543576
+    - rid: 6561947205898862935
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
   rangeStep: 1
   rangeEffects: []
   afterAny: []
+  beforeShow: []
   references:
     version: 2
     RefIds:
-    - rid: 5172024861606543573
+    - rid: 6561947205898862932
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: rules
@@ -80,15 +81,15 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 5172024861606543574
+    - rid: 6561947205898862933
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: 1595866a15c32eb49900936f55624eed, type: 2}
-    - rid: 5172024861606543575
+    - rid: 6561947205898862934
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: 332ce5a5ab000b04fa4738f772b2abaa, type: 2}
-    - rid: 5172024861606543576
+    - rid: 6561947205898862935
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: quit
@@ -96,7 +97,7 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 5172024861606543591
+    - rid: 6561947205898863012
       type: {class: LoadScene, ns: , asm: Assembly-CSharp}
       data:
         sceneName: Game

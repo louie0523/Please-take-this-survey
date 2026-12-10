@@ -28,12 +28,13 @@ MonoBehaviour:
   rangeTo: 100
   rangeStep: 1
   rangeEffects:
-  - rid: 5172024861606543590
+  - rid: 6561947205898862949
   afterAny: []
+  beforeShow: []
   references:
     version: 2
     RefIds:
-    - rid: 5172024861606543590
+    - rid: 6561947205898862949
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: volume_sfx

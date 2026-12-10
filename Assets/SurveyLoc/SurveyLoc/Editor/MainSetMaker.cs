@@ -42,15 +42,24 @@ public static class MainSetMaker
         T("q.progress", "문항 {now} / {total}", "Question {now} / {total}");
         T("end.thanks", "설문에 응해 주셔서 감사합니다.", "Thank you for completing the survey.");
         T("captcha.title", "인간이 맞습니까?", "Are you human?");
+        T("alarm.rnd", "귀하의 응답은 사내 R&D 부서에게 전달됩니다.\n감사합니다.", "Your responses will be forwarded to our R&D department.\nThank you.");
         T("captcha.verify", "확인", "Verify");
         T("captcha.p_eyes", "눈이 있는 사진을 모두 선택해 주십시오.", "Select all images with eyes.");
         //죽음 화면도 설문 한 문항 (Death 셋)
         var death = Q(X, pre + "q_death", QType.Menu,
-            "당신은 무언가에게 살해당하였습니다.\n다시 설문조사를 진행해 주시겠습니까?",
-            "You were killed by something.\nWould you like to take the survey again?");
+            "귀하는 설문조사를 완료하지 못하셨습니다.\n다시 설문조사를 해 주시겠습니까?",
+            "You were unable to complete the survey.\nWould you like to take the survey again?");
         Yes(death, 0, new RaiseEvent { name = "retry" });
         No(death, 1, new RaiseEvent { name = "title" });
         Set(root + "/" + setName + "_Death.asset", death);
+
+        //나를 아는 것 같은 질문 (SurveyWatcher가 끼움, 답 상관없음)
+        var lookedBack = Q(X, pre + "q_looked_back", QType.Creepy, "방금 뒤를 돌아보셨습니까?", "Did you just look behind you?");
+        Yes(lookedBack, 0);
+        No(lookedBack, 1);
+        var hesitate = Q(X, pre + "q_hesitate", QType.Creepy, "응답을 망설이고 계십니까?", "Are you hesitating to answer?");
+        Yes(hesitate, 0);
+        No(hesitate, 1);
 
         // ── 끼워넣기 전용 ──
         //[테스트] 거짓확인 (PrevWasLie, IfThen)

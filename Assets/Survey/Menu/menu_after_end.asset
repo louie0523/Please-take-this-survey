@@ -22,7 +22,7 @@ MonoBehaviour:
   askValue: 0
   pool: []
   showIf:
-  - rid: 5172024861606543584
+  - rid: 6561947205898862943
   answers:
   - textKey: answer.yes
     rawText: 
@@ -31,8 +31,8 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024861606543585
-    - rid: 5172024861606543586
+    - rid: 6561947205898862944
+    - rid: 6561947205898862945
   - textKey: answer.no
     rawText: 
     value: 1
@@ -40,31 +40,32 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024861606543587
+    - rid: 6561947205898862946
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
   rangeStep: 1
   rangeEffects: []
   afterAny: []
+  beforeShow: []
   references:
     version: 2
     RefIds:
-    - rid: 5172024861606543584
+    - rid: 6561947205898862943
       type: {class: FlagSet, ns: , asm: Assembly-CSharp}
       data:
         not: 0
         flag: after_ending
-    - rid: 5172024861606543585
+    - rid: 6561947205898862944
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: 332ce5a5ab000b04fa4738f772b2abaa, type: 2}
-    - rid: 5172024861606543586
+    - rid: 6561947205898862945
       type: {class: SetFlag, ns: , asm: Assembly-CSharp}
       data:
         flag: after_ending
         on: 0
-    - rid: 5172024861606543587
+    - rid: 6561947205898862946
       type: {class: SetFlag, ns: , asm: Assembly-CSharp}
       data:
         flag: after_ending

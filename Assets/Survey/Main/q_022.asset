@@ -64,6 +64,7 @@ MonoBehaviour:
   rangeStep: 1
   rangeEffects: []
   afterAny: []
+  beforeShow: []
   references:
     version: 2
     RefIds: []

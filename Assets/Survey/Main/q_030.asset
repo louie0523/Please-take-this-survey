@@ -29,17 +29,21 @@ MonoBehaviour:
   rangeStep: 1
   rangeEffects: []
   afterAny:
-  - rid: 5172024861606543637
-  - rid: 5172024861606543638
+  - rid: 6561947205898862995
+  - rid: 6561947205898862996
+  beforeShow: []
   references:
     version: 2
     RefIds:
-    - rid: 5172024861606543637
-      type: {class: UisimByAnswer, ns: , asm: Assembly-CSharp}
+    - rid: 6561947205898862995
+      type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
-        amount: 50
-        noMul: 0.4
-    - rid: 5172024861606543638
+        name: rush_room
+        f: 0
+        s: 
+        useAnswerValue: 1
+        i: 0
+    - rid: 6561947205898862996
       type: {class: LieCheckChance, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: 3c100ad0ffb984146bf40afef9192e99, type: 2}

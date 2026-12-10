@@ -76,8 +76,8 @@ public static class MenuSetMaker
 
         //크레딧도 설문 한 문항 (답은 확인 하나)
         var credits = Q(X, pre + "menu_credits", QType.Menu,
-            "제작: (이름)\\n폰트: (폰트 이름)\\n셰이더: VNTG (Colby-O)\\n에셋: (에셋 목록)\\n\\n플레이해 주셔서 감사합니다.",
-            "Made by: (name)\\nFont: (font name)\\nShader: VNTG (Colby-O)\\nAssets: (asset list)\\n\\nThank you for playing.");
+            "제작: bellow\\nVoice/SFX by elevenlabs.io\\n에셋 : 링크 참조(itch.io)에 개시함.\\n\\n플레이해 주셔서 감사합니다.",
+            "Made by: bellow\\nVoice/SFX by elevenlabs.io\\nAssets: see the link (posted on itch.io).\\n\\nThank you for playing.");
         Ans(credits, "answer.ok", 0);
 
         // ── 본 순서 ──
@@ -94,7 +94,7 @@ public static class MenuSetMaker
         No(afterEnd, 1, new SetFlag { flag = "after_ending", on = false });
 
         //타이틀: 질문 = 게임 이름, 답 5개
-        var title = Q(M, pre + "menu_title", QType.Menu, "(게임 제목)", "(Game Title)");
+        var title = Q(M, pre + "menu_title", QType.Menu, "Please take this survey", "Please take this survey");
         A(title, "게임 시작", "Start Game", 0, false, new RaiseEvent { name = "play" });
         A(title, "게임 규칙", "How to Play", 1, false, new RaiseEvent { name = "rules" });
         A(title, "설정", "Settings", 2, false, new InsertQuestion { question = settings });

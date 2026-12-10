@@ -22,7 +22,7 @@ MonoBehaviour:
   askValue: 0
   pool: []
   showIf:
-  - rid: 5172024861606543597
+  - rid: 6561947205898862954
   answers:
   - textKey: answer.yes
     rawText: 
@@ -44,10 +44,11 @@ MonoBehaviour:
   rangeStep: 1
   rangeEffects: []
   afterAny: []
+  beforeShow: []
   references:
     version: 2
     RefIds:
-    - rid: 5172024861606543597
+    - rid: 6561947205898862954
       type: {class: ProgressAtLeast, ns: , asm: Assembly-CSharp}
       data:
         not: 0

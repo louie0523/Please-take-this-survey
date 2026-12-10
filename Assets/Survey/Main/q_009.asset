@@ -43,32 +43,12 @@ MonoBehaviour:
   rangeStep: 1
   rangeEffects: []
   afterAny:
-  - rid: 5172024861606543620
-  - rid: 5172024861606543621
-  - rid: 5172024861606543622
-  - rid: 5172024861606543623
+  - rid: 6561947205898862979
+  beforeShow: []
   references:
     version: 2
     RefIds:
-    - rid: 5172024861606543620
-      type: {class: PlaySound, ns: , asm: Assembly-CSharp}
-      data:
-        clip: {fileID: 0}
-        volume: 1
-    - rid: 5172024861606543621
-      type: {class: SetTruth, ns: , asm: Assembly-CSharp}
-      data:
-        truthKey: sori
-        value: 0
-    - rid: 5172024861606543622
-      type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
-      data:
-        name: force_turn
-        f: 0
-        s: 
-        useAnswerValue: 1
-        i: 0
-    - rid: 5172024861606543623
+    - rid: 6561947205898862979
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: b3767ceea147d5b47975c7e68e5c8ca8, type: 2}

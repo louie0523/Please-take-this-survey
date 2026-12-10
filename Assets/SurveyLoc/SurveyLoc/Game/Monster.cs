@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 //괴물~ 모습 없음, 소리로만.
-//방 배치: 10개씩 한 층 (72호 = 7층 2번째). 일의자리 = 복도 방향, 십의자리 = 층
+//방 배치: 한 층에 10x10 격자 (72호 = 7번째 줄 2번째 칸). 일의자리 = hallDir, 십의자리 = rowDir
 public class Monster : MonoBehaviour
 {
     public SurveyRunner runner;
@@ -18,9 +18,13 @@ public class Monster : MonoBehaviour
     public Transform body;                  //괴물 소리 오브젝트. 발소리/목소리/그르릉 다 이 자식
     public Transform myDoor;                //비우면 myDoorPoint 씀
     public Vector3 myDoorPoint = new Vector3(0f, 1f, 4f);
-    public Vector3 hallDir = Vector3.right;  //호수 일의자리 커지는 방향
-    public float roomSpacing = 3f;          //방 하나 폭 (m)
-    public float floorHeight = 3.5f;        //층 높이 (m)
+    public Vector3 hallDir = Vector3.right;  //한 줄 안에서 번호 커지는 방향 (1→2, 11→12)
+    public Vector3 rowDir = Vector3.forward; //다음 줄 방향 (1→11, 10→20)
+    public float roomSpacing = 4f;          //옆방 간격 (m)
+    public float rowSpacing = 4f;           //윗줄 간격 (m)
+
+    [Header("모니터 지직 (문앞에서 듣는중 = 누르지마)")]
+    public MonitorScreen monitor;
 
     [Header("찾기")]
     public float walkSpeed = 0.5f;          //초당 칸
@@ -29,6 +33,7 @@ public class Monster : MonoBehaviour
     public float openRest = 10f;            //문 열고 이만큼 다른 문 안 엶
     public float blockTime = 60f;           //연 방 주변 3x3 이만큼 안 엶
     public float findThreshold = 60f;       //내 방 의심 이거 넘어야 내 방 문 공격
+    public float startMinDist = 4f;         //시작할때 내 방이랑 최소 몇칸 떨어짐
     public float rampTime = 600f;
 
     [Header("내 방 문앞 (의심 모자를때)")]
@@ -36,14 +41,32 @@ public class Monster : MonoBehaviour
     public float listenExtra = 5f;          //딸깍 들리면 이만큼 더 버팀
     public float clickAtDoor = 25f;         //문앞에서 딸깍 하면 내 방 의심 +
 
+    [Header("의심 수치")]
+    public float uisimMax = 100f;           //방 하나 의심 최대치~
+    public float answerMul = 1f;            //설문 답으로 오르는 양 배율
+    public float nearAmount = 15f;          //"소리 들었다" 답 → 괴물 근처 방들 +
+    [Tooltip("초당 내려가는 양 (0이면 안 내려감)")]
+    public float decayPerSec = 0.5f;
+    public float decayDelay = 8f;           //마지막으로 오르고 이만큼은 안 내려감
+    public float myDecayMul = 1f;           //내 방만 따로 (0.5면 반만 내려감)
+    [Range(0f, 1f)] public float leaveKeep = 0.5f; //문앞에서 그냥 가면 내 방 의심 이만큼 남김
+
     [Header("딸깍 의심")]
     public float clickNear = 15f;           //바로 옆(3x3)
     public float clickClose = 3f;           //2칸 이내
 
-    [Header("막판 방번호 질주")]
-    public float rushSpeed = 6f;
-    public float rushOpenTime = 1.1f;
-    public int rushCount = 8;               //근처 몇개 열고 포기
+    [Header("딩 의심 (MISMATCH 오를때 TV 소리)")]
+    public float dingNear = 15f;
+    public float dingClose = 3f;
+    public float dingAtDoor = 25f;
+
+    [Header("ERROR 다 참 → 쫓아옴 (못 막음)")]
+    public float chaseSpeed = 0.9f;         //걷기보다 1.7배쯤, 질주보다 느림
+    public float chaseStepInterval = 0.33f;
+
+    [Header("막판 방번호 질주 (내 방까지 문 다 열면서 옴)")]
+    public float rushSpeed = 3f;            //칸/초
+    public float rushOpenTime = 0.6f;       //쾅 (칸 이동 + 이거 = 1초쯤)
 
     [Header("공격")]
     public Transform doorModel;             //흔들 문 (경첩 피벗)
@@ -53,8 +76,14 @@ public class Monster : MonoBehaviour
     public AudioClip[] bangs;               //쾅 (여러개면 랜덤)
     public int bangMin = 5;
     public int bangMax = 10;
-    public AudioClip doorBurst;             //문 열리며 괴상한 소리
-    public GameObject doorShadow;           //문 밑 그림자 (문앞에 있을때)
+    public AudioClip doorOpenClip;          //문 천천히 열리는 소리 (끼이이익)
+    public float doorOpenTime = 1.8f;
+    public AudioClip doorBurst;             //마지막 괴물 소리 (암전 순간)
+    public ViewPoint deathView;             //문 쪽 보는 시점 (강제로 돌아봄)
+    public Ambience ambience;               //배경음 (정적용)
+    public float silenceTime = 3f;          //불 꺼지고 괴물 소리까지 정적
+    public Transform doorShadow;            //문 밑 그림자 (문 밖 바닥, 지나갈때 미끄러짐)
+    public float shadowSlide = 1.2f;        //한 칸 움직일때 그림자 이동 (m)
     public GameObject doorEyes;             //문틈 눈 (문앞에 있을때, 없어도 됨)
 
     [Header("소리 (body 자식)")]
@@ -102,6 +131,7 @@ public class Monster : MonoBehaviour
 
     readonly float[] uisim = new float[101];
     readonly float[] blockedUntil = new float[101];
+    readonly float[] lastRaise = new float[101];
     readonly bool[] opened = new bool[101];
     readonly List<(int room, float amt)> lastDelta = new List<(int, float)>();
 
@@ -119,11 +149,14 @@ public class Monster : MonoBehaviour
     bool rushing;
     bool attacking;
     bool dead;
+    Vector3 shadowBase;
     Quaternion doorRot0;
     Vector3 doorPos0;
 
     int My => runner.MyRoom != null ? runner.MyRoom.number : 0;
-    static Vector2 G(int n) => new Vector2(n % 10, n / 10);
+    //1번방이 첫칸, 10번방이 첫줄 끝, 11번방이 둘째줄 첫칸~
+    static Vector2 G(int n) => new Vector2((n - 1) % 10, (n - 1) / 10);
+    static int N(Vector2 g) => Mathf.RoundToInt(g.y) * 10 + Mathf.RoundToInt(g.x) + 1;
     static float Cheb(Vector2 a, Vector2 b) => Mathf.Max(Mathf.Abs(a.x - b.x), Mathf.Abs(a.y - b.y));
     int Count => runner.Rooms.Count;
     bool Valid(int n) => n >= 1 && n <= Count;
@@ -150,6 +183,7 @@ public class Monster : MonoBehaviour
         runner.On("fake_voice", _ => FakeVoiceNow());
         runner.On("rush_room", v => Rush(v));
         MonitorScreen.OnScreenClick += OnClick;
+        ErrorDisplay.OnDing += OnDing;
 
         if (doorModel != null)
         {
@@ -157,11 +191,17 @@ public class Monster : MonoBehaviour
             doorPos0 = doorModel.localPosition;
         }
         SetDoorSigns(false);
+        if (doorShadow != null)
+        {
+            shadowBase = doorShadow.position; //놓은 자리 기억
+            doorShadow.gameObject.SetActive(false);
+        }
     }
 
     void OnDestroy()
     {
         MonitorScreen.OnScreenClick -= OnClick;
+        ErrorDisplay.OnDing -= OnDing;
     }
 
     // ───────── 시작 / 끝 ─────────
@@ -174,7 +214,7 @@ public class Monster : MonoBehaviour
 
         //내 방이랑 멀리서 시작
         int n = My;
-        for (int i = 0; i < 60 && Cheb(G(n), G(My)) < 4; i++) n = Random.Range(1, Count + 1);
+        for (int i = 0; i < 60 && Cheb(G(n), G(My)) < startMinDist; i++) n = Random.Range(1, Count + 1);
         Pos = G(n);
 
         loopCo = StartCoroutine(Loop());
@@ -183,7 +223,7 @@ public class Monster : MonoBehaviour
 
     public void Stop()
     {
-        if (attacking) return; //이미 문 두드리는중이면 못멈춤
+        if (attacking || alarm) return; //문 두드리는중 / 에러로 쫓아오는중이면 못멈춤
         Running = false;
         StopAllCoroutines();
         if (growlSource != null) growlSource.Stop();
@@ -208,10 +248,27 @@ public class Monster : MonoBehaviour
         loopCo = StartCoroutine(co);
     }
 
+    //에러 소리 듣고 옴 → 바로 옆방 한번 열어보고 → 내 방
     IEnumerator AlarmCo()
     {
+        int nb = -1;
+        float bd = float.MaxValue;
+        for (int n = 1; n <= Count; n++)
+        {
+            if (n == My || Cheb(G(n), G(My)) != 1f) continue;
+            float d = Vector2.Distance(G(n), Pos);
+            if (d < bd) { bd = d; nb = n; }
+        }
+
+        if (nb > 0)
+        {
+            target = nb;
+            yield return Walk(G(nb), chaseSpeed, false, chaseStepInterval);
+            yield return OpenRoom(nb, openTime * 0.6f, false);
+        }
+
         target = My;
-        yield return Walk(G(My), rushSpeed, true);
+        yield return Walk(G(My), chaseSpeed, false, chaseStepInterval);
         yield return Attack();
     }
 
@@ -269,7 +326,7 @@ public class Monster : MonoBehaviour
         return Random.Range(1, Count + 1);
     }
 
-    IEnumerator Walk(Vector2 to, float speed, bool run)
+    IEnumerator Walk(Vector2 to, float speed, bool run, float interval = -1f)
     {
         float stepT = 0f;
         while (Running && (Pos - to).sqrMagnitude > 0.0001f)
@@ -278,7 +335,7 @@ public class Monster : MonoBehaviour
             stepT -= Time.deltaTime;
             if (stepT <= 0f)
             {
-                stepT = run ? runStepInterval : stepInterval;
+                stepT = interval > 0f ? interval : run ? runStepInterval : stepInterval;
                 var arr = run && runSteps != null && runSteps.Length > 0 ? runSteps : steps;
                 if (arr != null && arr.Length > 0) Play(hallSfx, arr[Random.Range(0, arr.Length)], run ? 1f : 0.7f);
             }
@@ -287,10 +344,13 @@ public class Monster : MonoBehaviour
         Pos = to;
     }
 
-    IEnumerator OpenRoom(int n, float time, bool block)
+    IEnumerator OpenRoom(int n, float time, bool block, bool quick = false)
     {
-        Play(hallSfx, creak, 0.9f);           //끼이익
-        yield return new WaitForSeconds(time * 0.7f);
+        if (!quick)
+        {
+            Play(hallSfx, creak, 0.9f);       //끼이익
+            yield return new WaitForSeconds(time * 0.7f);
+        }
         Play(hallSfx, slam, 1f);              //쾅
         if (Cheb(G(n), G(My)) <= 1f)
         {
@@ -298,7 +358,7 @@ public class Monster : MonoBehaviour
             spikeUntil = Time.time + 2f;
             Shake(0.3f);
         }
-        yield return new WaitForSeconds(time * 0.3f);
+        yield return new WaitForSeconds(quick ? time : time * 0.3f);
 
         bool hadClue = uisim[n] > 0f;
         uisim[n] = 0f;
@@ -362,24 +422,28 @@ public class Monster : MonoBehaviour
         if (growlSource != null) growlSource.Stop();
         AtMyDoor = false;
         SetDoorSigns(false);
-        uisim[My] *= 0.5f;
+        uisim[My] *= leaveKeep;
         blockedUntil[My] = Time.time + blockTime;
     }
 
-    void OnClick()
+    void OnClick() => Noise(clickNear, clickClose, clickAtDoor);
+    void OnDing() => Noise(dingNear, dingClose, dingAtDoor);
+
+    //내 방에서 소리남 → 가까우면 들킴
+    void Noise(float near, float close, float atDoor)
     {
         if (!Running || dead || attacking) return;
 
         if (AtMyDoor)
         {
-            uisim[My] += clickAtDoor;
+            Add(My, atDoor);
             doorTimer = Mathf.Max(doorTimer, listenExtra);
             return;
         }
 
         float c = Cheb(Pos, G(My));
-        if (c <= 1f) uisim[My] += clickNear;
-        else if (c <= 2f) uisim[My] += clickClose;
+        if (c <= 1f) Add(My, near);
+        else if (c <= 2f) Add(My, close);
     }
 
     // ───────── 막판 방번호 질주 ─────────
@@ -394,32 +458,22 @@ public class Monster : MonoBehaviour
         rushing = true;
         target = r;
         yield return Walk(G(r), rushSpeed, true);
-
         if (r == My) { yield return Attack(); yield break; }
-        yield return OpenRoom(r, rushOpenTime, false);
+        yield return OpenRoom(r, rushOpenTime, false, true);
 
-        //그 근처 안 연 방 무차별로 → 가까운 순, 같으면 내 방 쪽 먼저
-        var list = new List<int>();
-        for (int n = 1; n <= Count; n++) if (n != r && !opened[n]) list.Add(n);
-        var rg = G(r);
-        var myg = G(My);
-        list.Sort((a, b) =>
+        //찍은 방 → 내 방까지 한칸씩 오면서 문 다 열기 (시간 싸움)
+        Vector2 cur = G(r);
+        Vector2 my = G(My);
+        while (Running && cur != my)
         {
-            int c = Cheb(G(a), rg).CompareTo(Cheb(G(b), rg));
-            return c != 0 ? c : Vector2.Distance(G(a), myg).CompareTo(Vector2.Distance(G(b), myg));
-        });
-
-        for (int i = 0; i < list.Count && i < rushCount; i++)
-        {
-            int n = list[i];
+            cur.x += Mathf.Sign(my.x - cur.x) * (cur.x != my.x ? 1 : 0);
+            cur.y += Mathf.Sign(my.y - cur.y) * (cur.y != my.y ? 1 : 0);
+            int n = N(cur);
             target = n;
-            yield return Walk(G(n), rushSpeed, true);
+            yield return Walk(cur, rushSpeed, true);
             if (n == My) { yield return Attack(); yield break; }
-            yield return OpenRoom(n, rushOpenTime, false);
+            if (Valid(n)) yield return OpenRoom(n, rushOpenTime, false, true); //쾅
         }
-
-        rushing = false;
-        loopCo = StartCoroutine(Loop());
     }
 
     // ───────── 찾았다 → 공격 ─────────
@@ -451,23 +505,26 @@ public class Monster : MonoBehaviour
             yield return new WaitForSeconds(Random.Range(0.35f, 0.75f) * (1f - i * 0.04f));
         }
 
-        //불 꺼짐 → 문 열림 → 암전
-        if (room != null) room.SetLights(false);
-        yield return new WaitForSeconds(0.7f);
-
-        if (doorSource != null && doorBurst != null) doorSource.PlayOneShot(doorBurst);
-        if (doorModel != null)
+        //강제로 문 쪽 돌아봄 → 문이 천천히 열림
+        shake = 0f;
+        if (deathView != null && rig != null)
         {
-            shake = 0f;
-            Quaternion a = doorModel.localRotation, b = doorRot0 * Quaternion.Euler(doorOpenEuler);
-            float t = 0f;
-            while (t < 1f)
-            {
-                t += Time.deltaTime / 0.25f;
-                doorModel.localRotation = Quaternion.Slerp(a, b, t);
-                yield return null;
-            }
+            rig.Gangje_Dolgi(deathView, 0.35f);
+            yield return new WaitForSeconds(0.45f);
         }
+        if (doorSource != null && doorOpenClip != null) doorSource.PlayOneShot(doorOpenClip);
+        if (doorModel != null) StartCoroutine(OpenDoorSlow());
+
+        //2초 뒤 불 + 배경음 꺼짐 → 정적
+        yield return new WaitForSeconds(2f);
+        if (room != null) room.SetLights(false);
+        if (ambience != null) ambience.Silence();
+        if (growlSource != null) growlSource.Stop();
+        if (monitor != null) monitor.SetGlitch(false);
+
+        //3초 정적 → 괴물 소리 + 암전 (아무것도 안보여줌)
+        yield return new WaitForSeconds(silenceTime);
+        if (doorSource != null && doorBurst != null) doorSource.PlayOneShot(doorBurst);
         if (black != null) black.alpha = 1f; //BAKEMONDA!!
 
         dead = true;
@@ -475,12 +532,25 @@ public class Monster : MonoBehaviour
         onKill?.Invoke();
     }
 
+    IEnumerator OpenDoorSlow()
+    {
+        Quaternion a = doorRot0, b = doorRot0 * Quaternion.Euler(doorOpenEuler);
+        doorModel.localPosition = doorPos0;
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / Mathf.Max(0.1f, doorOpenTime);
+            doorModel.localRotation = Quaternion.Slerp(a, b, Mathf.SmoothStep(0f, 1f, t));
+            yield return null;
+        }
+    }
+
     void Shake(float amount) => shake = Mathf.Max(shake, amount);
 
     void SetDoorSigns(bool on)
     {
-        if (doorShadow != null) doorShadow.SetActive(on);
         if (doorEyes != null) doorEyes.SetActive(on);
+        if (monitor != null) monitor.SetGlitch(on);
     }
 
     // ───────── 가짜 목소리 ─────────
@@ -563,8 +633,8 @@ public class Monster : MonoBehaviour
         {
             if (!r.stats.TryGetValue(key, out int v)) continue;
             if ((v == value) == not) continue;
-            uisim[r.number] += amount;
-            lastDelta.Add((r.number, amount));
+            float got = Add(r.number, amount * answerMul);
+            lastDelta.Add((r.number, got));
         }
     }
 
@@ -576,14 +646,14 @@ public class Monster : MonoBehaviour
 
     void Redo()
     {
-        foreach (var (rm, amt) in lastDelta) uisim[rm] += amt;
+        foreach (var (rm, amt) in lastDelta) Add(rm, amt);
     }
 
     //소리 들었다 = 괴물 근처
     void Near()
     {
         for (int n = 1; n <= Count; n++)
-            if (Cheb(G(n), Pos) <= 2f) uisim[n] += 15f;
+            if (Cheb(G(n), Pos) <= 2f) Add(n, nearAmount);
     }
 
     void ForceTurn()
@@ -597,7 +667,7 @@ public class Monster : MonoBehaviour
     Vector3 WorldOf(Vector2 g)
     {
         var my = G(My);
-        return DoorPoint + hallDir.normalized * (g.x - my.x) * roomSpacing + Vector3.up * (g.y - my.y) * floorHeight;
+        return DoorPoint + hallDir.normalized * (g.x - my.x) * roomSpacing + rowDir.normalized * (g.y - my.y) * rowSpacing;
     }
 
     void Play(AudioSource src, AudioClip c, float vol)
@@ -612,6 +682,16 @@ public class Monster : MonoBehaviour
         if (runner.MyRoom == null) return;
         if (body != null) body.position = WorldOf(Pos);
 
+        //문 밑 그림자: 내 방 칸 지나갈때 휙
+        if (doorShadow != null)
+        {
+            var my = G(My);
+            bool near = Mathf.Abs(Pos.y - my.y) < 0.5f && Mathf.Abs(Pos.x - my.x) < 0.9f;
+            bool show = near || AtMyDoor;
+            if (doorShadow.gameObject.activeSelf != show) doorShadow.gameObject.SetActive(show);
+            if (show) doorShadow.position = shadowBase + hallDir.normalized * (Pos.x - my.x) * shadowSlide;
+        }
+
         //문 흔들림
         if (doorModel != null && shake > 0.001f)
         {
@@ -623,9 +703,37 @@ public class Monster : MonoBehaviour
         }
     }
 
+    void OnValidate()
+    {
+        if (uisimMax < findThreshold) Debug.LogWarning($"[괴물] 의심 최대치({uisimMax})가 찾기 기준({findThreshold})보다 낮음 → 영원히 못 찾음");
+    }
+
+    //의심 올리기 (최대치 넘으면 자름), 실제로 오른 양 돌려줌~
+    float Add(int n, float amt)
+    {
+        if (!Valid(n) || amt == 0f) return 0f;
+        float before = uisim[n];
+        uisim[n] = Mathf.Clamp(before + amt, 0f, uisimMax);
+        if (amt > 0f) lastRaise[n] = Time.time;
+        return uisim[n] - before;
+    }
+
+    //시간 지나면 의심 식음~
+    void Decay()
+    {
+        if (decayPerSec <= 0f || attacking || alarm) return;
+        for (int n = 1; n <= Count; n++)
+        {
+            if (uisim[n] <= 0f || Time.time - lastRaise[n] < decayDelay) continue;
+            float d = decayPerSec * Time.deltaTime * (n == My ? myDecayMul : 1f);
+            uisim[n] = Mathf.Max(0f, uisim[n] - d);
+        }
+    }
+
     void Update()
     {
         if (!Running && !attacking) return;
+        if (Running && !AtMyDoor) Decay(); //문앞에서 듣는중엔 안 식음
         if (breathing == null || runner.MyRoom == null) return;
         float c = Cheb(Pos, G(My));
         float want = AtMyDoor || Time.time < spikeUntil ? 1f : Mathf.Clamp01(1f - c / 3f);
@@ -635,27 +743,64 @@ public class Monster : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Vector3 p = DoorPoint;
-        Vector3 d = hallDir.normalized * roomSpacing;
+        Vector3 h = hallDir.normalized * roomSpacing;
+        Vector3 r = rowDir.normalized * rowSpacing;
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(p, 0.4f);
-        Gizmos.DrawLine(p - d * 9f, p + d * 9f);
-        for (int i = -9; i <= 9; i++) Gizmos.DrawWireCube(p + d * i, Vector3.one * 0.25f);
-        Gizmos.color = new Color(1f, 0.5f, 0.5f, 0.5f);
-        Gizmos.DrawLine(p - d * 9f + Vector3.up * floorHeight, p + d * 9f + Vector3.up * floorHeight);
-        Gizmos.DrawLine(p - d * 9f - Vector3.up * floorHeight, p + d * 9f - Vector3.up * floorHeight);
+        for (int y = -3; y <= 3; y++)
+            for (int x = -3; x <= 3; x++)
+                Gizmos.DrawWireCube(p + h * x + r * y, Vector3.one * (x == 0 && y == 0 ? 0.6f : 0.25f));
     }
+
+    GUIStyle dbgStyle;
 
     void OnGUI()
     {
         if (!debugView || runner.MyRoom == null) return;
-        var top = new List<int>();
-        for (int n = 1; n <= Count; n++) if (uisim[n] > 0f) top.Add(n);
-        top.Sort((a, b) => uisim[b].CompareTo(uisim[a]));
+        if (dbgStyle == null) dbgStyle = new GUIStyle(GUI.skin.label) { fontSize = 16, richText = true };
 
-        int pos = Mathf.RoundToInt(Pos.y) * 10 + Mathf.RoundToInt(Pos.x);
-        string mode = attacking ? "공격" : rushing ? "질주" : alarm ? "경보" : AtMyDoor ? "문앞" : "찾는중";
-        string s = $"괴물 {pos}호 근처  목표 {target}  내방 {My}({uisim[My]:0}/{findThreshold:0})  {mode}  급함 {Urgency:0.00} 단계 {Stage + 1}  쉬는중 {Mathf.Max(0f, nextOpenAt - Time.time):0}초\n";
-        for (int i = 0; i < top.Count && i < 6; i++) s += $"{top[i]}번 {uisim[top[i]]:0}  ";
-        GUI.Label(new Rect(10, 10, 900, 50), s);
+        int pos = N(Pos);
+        float dist = Cheb(Pos, G(My));
+        float mine = uisim[My];
+        float rest = Mathf.Max(0f, nextOpenAt - Time.time);
+
+        //지금 뭐하는지 말로~
+        string doing =
+            attacking ? "<color=red>문 부수는 중!!</color>" :
+            rushing ? $"<color=orange>{target}호로 뛰어가는 중</color>" :
+            alarm ? "<color=orange>들켰음, 쫓아오는 중</color>" :
+            AtMyDoor ? "<color=yellow>내 방 문앞에서 듣는 중... 클릭 ㄴㄴ</color>" :
+            rest > 0f ? $"쉬는 중 ({rest:0}초 남음)" :
+            $"{target}호 보러 가는 중";
+
+        string near = dist <= 1f ? "<color=red>바로 옆</color>" : dist <= 2f ? "<color=yellow>가까움</color>" : $"{dist:0}칸 떨어짐";
+
+        //내 방 의심 막대~
+        int fill = Mathf.Clamp(Mathf.RoundToInt(mine / findThreshold * 20f), 0, 20);
+        string bar = new string('|', fill) + "<color=#555>" + new string('|', 20 - fill) + "</color>";
+        string mineCol = mine >= findThreshold * 0.7f ? "red" : mine >= findThreshold * 0.35f ? "yellow" : "white";
+
+        string s =
+            $"괴물: {pos}호 근처 ({near})\n" +
+            $"현재 행동: {doing}\n" +
+            $"내 방({My}호) 의심: <color={mineCol}>{mine:0}</color> / {findThreshold:0}  {bar}\n" +
+            $"<size=13><color=#aaa>급함 {Urgency * 100f:0}% | {Stage + 1}단계 | 최대치 {uisimMax:0}</color></size>";
+
+        var top = new List<int>();
+        for (int n = 1; n <= Count; n++) if (uisim[n] >= 1f && n != My) top.Add(n);
+        top.Sort((a, b) => uisim[b].CompareTo(uisim[a]));
+        if (top.Count > 0)
+        {
+            s += "\n<size=13>의심하는 방: ";
+            for (int i = 0; i < top.Count && i < 5; i++) s += $"{top[i]}호({uisim[top[i]]:0})  ";
+            s += "</size>";
+        }
+        else s += "\n<size=13><color=#aaa>아직 아무 곳도 의심하지 않습니다.</color></size>";
+
+        var r = new Rect(10, 10, 460, 118);
+        GUI.color = new Color(0f, 0f, 0f, 0.6f);
+        GUI.DrawTexture(r, Texture2D.whiteTexture);
+        GUI.color = Color.white;
+        GUI.Label(new Rect(r.x + 8, r.y + 4, r.width - 16, r.height - 8), s, dbgStyle);
     }
 }

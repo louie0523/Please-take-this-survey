@@ -24,7 +24,7 @@ public class DeathScreen : MonoBehaviour
             runner.startOnAwake = false;
             runner.fastChance = 0f;
             runner.captchaAt = 0;
-            runner.alarmOver = 9999;
+            runner.errorMax = 0;
             runner.roomStats.Clear();
             runner.On("retry", _ => Retry());
             runner.On("title", _ => Title());

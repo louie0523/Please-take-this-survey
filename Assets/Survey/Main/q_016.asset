@@ -64,20 +64,21 @@ MonoBehaviour:
   rangeStep: 1
   rangeEffects: []
   afterAny:
-  - rid: 5172024861606543628
+  - rid: 6561947205898862986
+  beforeShow: []
   references:
     version: 2
     RefIds:
-    - rid: 5172024861606543628
+    - rid: 6561947205898862986
       type: {class: Chance, ns: , asm: Assembly-CSharp}
       data:
         p: 0.5
         then:
-        - rid: 5172024861606543629
-        - rid: 5172024861606543630
+        - rid: 6561947205898862987
+        - rid: 6561947205898862988
         otherwise:
-        - rid: 5172024861606543631
-    - rid: 5172024861606543629
+        - rid: 6561947205898862989
+    - rid: 6561947205898862987
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: light_flicker
@@ -85,12 +86,12 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 5172024861606543630
+    - rid: 6561947205898862988
       type: {class: SetTruth, ns: , asm: Assembly-CSharp}
       data:
         truthKey: flicker
         value: 0
-    - rid: 5172024861606543631
+    - rid: 6561947205898862989
       type: {class: SetTruth, ns: , asm: Assembly-CSharp}
       data:
         truthKey: flicker

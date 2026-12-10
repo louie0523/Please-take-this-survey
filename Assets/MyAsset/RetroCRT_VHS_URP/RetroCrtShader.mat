@@ -100,7 +100,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _AberrationAmount: 0.0067
+    - _AberrationAmount: 0
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
@@ -120,13 +120,13 @@ Material:
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
     - _FlipX: 1
-    - _GlitchFlashIntensity: 0.05
+    - _GlitchFlashIntensity: 0
     - _GlitchFlashSpeed: 2
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _GlowIntensity: 0.417
-    - _JitterIntensity: 0.005
+    - _GlowIntensity: 0
+    - _JitterIntensity: 0
     - _JitterSpeed: 10
     - _Metallic: 0
     - _NoiseIntensity: 0
@@ -142,7 +142,7 @@ Material:
     - _Rotation: 0
     - _Rows: 1
     - _ScanlineCount: 400
-    - _ScanlineIntensity: 0.287
+    - _ScanlineIntensity: 0
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
@@ -150,7 +150,7 @@ Material:
     - _SrcBlendAlpha: 1
     - _Surface: 0
     - _VignetteIntensity: 0
-    - _WaveDistortion: 0.001
+    - _WaveDistortion: 0
     - _WaveFrequency: 5
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1

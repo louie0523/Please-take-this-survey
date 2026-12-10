@@ -22,7 +22,7 @@ MonoBehaviour:
   askValue: 0
   pool: []
   showIf:
-  - rid: 5172024861606543567
+  - rid: 6561947205898862926
   answers:
   - textKey: 
     rawText: "\uD55C\uAD6D\uC5B4"
@@ -31,8 +31,8 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024861606543568
-    - rid: 5172024861606543569
+    - rid: 6561947205898862927
+    - rid: 6561947205898862928
   - textKey: 
     rawText: English
     value: 1
@@ -40,36 +40,37 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 5172024861606543570
-    - rid: 5172024861606543571
+    - rid: 6561947205898862929
+    - rid: 6561947205898862930
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
   rangeStep: 1
   rangeEffects: []
   afterAny: []
+  beforeShow: []
   references:
     version: 2
     RefIds:
-    - rid: 5172024861606543567
+    - rid: 6561947205898862926
       type: {class: FlagSet, ns: , asm: Assembly-CSharp}
       data:
         not: 1
         flag: gate
-    - rid: 5172024861606543568
+    - rid: 6561947205898862927
       type: {class: SetLanguage, ns: , asm: Assembly-CSharp}
       data:
         lang: 0
-    - rid: 5172024861606543569
+    - rid: 6561947205898862928
       type: {class: SetFlag, ns: , asm: Assembly-CSharp}
       data:
         flag: gate
         on: 1
-    - rid: 5172024861606543570
+    - rid: 6561947205898862929
       type: {class: SetLanguage, ns: , asm: Assembly-CSharp}
       data:
         lang: 1
-    - rid: 5172024861606543571
+    - rid: 6561947205898862930
       type: {class: SetFlag, ns: , asm: Assembly-CSharp}
       data:
         flag: gate

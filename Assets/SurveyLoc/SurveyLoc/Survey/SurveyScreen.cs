@@ -11,7 +11,9 @@ public class SurveyScreen : MonoBehaviour
     public string progressKey = "q.progress";
 
     public Transform listParent;    //Vertical Layout Group
-    public Transform gridParent;    //Grid Layout Group (0~100 숫자용)
+    public Transform gridParent;    //Grid Layout Group (1~99 방번호용)
+    [Tooltip("켜면 세로로 10개씩 채움 (1~10 첫 열, 11~20 둘째 열 = 맵이랑 같은 배치)")]
+    public bool gridByTens = true;
     public Toggle answerPrefab;     //자식에 TMP_Text 있어야됨
     public ToggleGroup group;
     public Button nextButton;
@@ -24,6 +26,9 @@ public class SurveyScreen : MonoBehaviour
     SurveyFlow flow;
     string messageKey;
     float shownAt;
+
+    public bool Showing => flow != null && flow.Current != null && !holding && !blocked;
+    public float ShownFor => Time.unscaledTime - shownAt;
     readonly List<Toggle> toggles = new List<Toggle>();
     int pick = -1;
 
@@ -94,6 +99,8 @@ public class SurveyScreen : MonoBehaviour
         Transform parent = q.useRange && gridParent != null ? gridParent : listParent;
         if (gridParent != null) gridParent.gameObject.SetActive(parent == gridParent);
         listParent.gameObject.SetActive(parent == listParent);
+
+        if (parent == gridParent && gridByTens) SetupGrid();
 
         for (int i = 0; i < flow.CurrentAnswers.Count; i++)
         {
@@ -169,6 +176,16 @@ public class SurveyScreen : MonoBehaviour
         f.ctx.LastAnswerSeconds = Time.unscaledTime - shownAt;
         f.Answer(f.CurrentAnswers[pick]);
         if (!f.Ended) f.Next();
+    }
+
+    //세로로 10개씩 = 한 열이 10의 자리 하나~
+    void SetupGrid()
+    {
+        var g = gridParent.GetComponent<GridLayoutGroup>();
+        if (g == null) return;
+        g.startAxis = GridLayoutGroup.Axis.Vertical;
+        g.constraint = GridLayoutGroup.Constraint.FixedRowCount;
+        g.constraintCount = 10;
     }
 
     void Clear()
