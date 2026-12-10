@@ -57,9 +57,18 @@ public class SurveyScreen : MonoBehaviour
         if (progressText != null) progressText.text = "";
     }
 
+    bool blocked;   //캡차/메시지가 가림
+    bool holding;   //소리 끝나길 기다리는중
+
     public void SetSurveyVisible(bool on)
     {
-        if (surveyRoot != null) surveyRoot.SetActive(on);
+        blocked = !on;
+        ApplyVisible();
+    }
+
+    void ApplyVisible()
+    {
+        if (surveyRoot != null) surveyRoot.SetActive(!blocked && !holding);
     }
 
     //끝나면 번호 띄우기 같은거~
@@ -105,6 +114,19 @@ public class SurveyScreen : MonoBehaviour
         Redraw();
         RefreshNext();
         shownAt = Time.unscaledTime;
+
+        if (flow.ctx.HoldUntil > Time.time) StartCoroutine(HoldCo());
+    }
+
+    //소리 다 들리고 나서 질문 보여주기~
+    System.Collections.IEnumerator HoldCo()
+    {
+        holding = true;
+        ApplyVisible();
+        while (flow != null && flow.ctx.HoldUntil > Time.time) yield return null;
+        holding = false;
+        ApplyVisible();
+        shownAt = Time.unscaledTime;
     }
 
     void Redraw()
@@ -141,7 +163,7 @@ public class SurveyScreen : MonoBehaviour
 
     void OnNext()
     {
-        if (flow == null || pick < 0 || pick >= flow.CurrentAnswers.Count) return;
+        if (flow == null || holding || pick < 0 || pick >= flow.CurrentAnswers.Count) return;
         //끝나고 루프로 새 flow 붙을 수 있어서 잡아두기~
         var f = flow;
         f.ctx.LastAnswerSeconds = Time.unscaledTime - shownAt;

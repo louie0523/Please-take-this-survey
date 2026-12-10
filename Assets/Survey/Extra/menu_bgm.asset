@@ -28,12 +28,12 @@ MonoBehaviour:
   rangeTo: 100
   rangeStep: 1
   rangeEffects:
-  - rid: 6561947186293637217
+  - rid: 5172024861606543577
   afterAny: []
   references:
     version: 2
     RefIds:
-    - rid: 6561947186293637217
+    - rid: 5172024861606543577
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: volume_bgm

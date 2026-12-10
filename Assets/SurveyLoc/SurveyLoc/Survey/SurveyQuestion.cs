@@ -36,6 +36,9 @@ public class SurveyQuestion : ScriptableObject
 
     [SerializeReference, SubclassPicker] public List<SurveyEffect> afterAny = new List<SurveyEffect>();
 
+    //질문 뜨기 직전 (소리 먼저 나게 할때)
+    [SerializeReference, SubclassPicker] public List<SurveyEffect> beforeShow = new List<SurveyEffect>();
+
     [NonSerialized] List<SurveyAnswer> rangeCache;
 
     void OnValidate()

@@ -30,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637212
+    - rid: 5172024861606543591
   - textKey: menu_title.a1
     rawText: 
     value: 1
@@ -38,7 +38,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637213
+    - rid: 5172024861606543573
   - textKey: menu_title.a2
     rawText: 
     value: 2
@@ -46,7 +46,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637214
+    - rid: 5172024861606543574
   - textKey: menu_title.a3
     rawText: 
     value: 3
@@ -54,7 +54,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637215
+    - rid: 5172024861606543575
   - textKey: menu_title.a4
     rawText: 
     value: 4
@@ -62,7 +62,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637216
+    - rid: 5172024861606543576
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
@@ -72,15 +72,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 6561947186293637212
-      type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
-      data:
-        name: play
-        f: 0
-        s: 
-        useAnswerValue: 1
-        i: 0
-    - rid: 6561947186293637213
+    - rid: 5172024861606543573
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: rules
@@ -88,15 +80,15 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 6561947186293637214
+    - rid: 5172024861606543574
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: 1595866a15c32eb49900936f55624eed, type: 2}
-    - rid: 6561947186293637215
+    - rid: 5172024861606543575
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: 332ce5a5ab000b04fa4738f772b2abaa, type: 2}
-    - rid: 6561947186293637216
+    - rid: 5172024861606543576
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: quit
@@ -104,3 +96,7 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
+    - rid: 5172024861606543591
+      type: {class: LoadScene, ns: , asm: Assembly-CSharp}
+      data:
+        sceneName: Game

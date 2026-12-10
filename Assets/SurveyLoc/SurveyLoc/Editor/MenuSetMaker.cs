@@ -45,9 +45,9 @@ public static class MenuSetMaker
         T("cut.wall", "벽... {wall}...", "The walls... {wall}...");
         T("cut.room", "방 번호... {room}번...", "Room number... {room}...");
         T("cut.light", "조명... {light}...", "The light... {light}...");
-        T("wall.0", "타일", "tile");
-        T("wall.1", "벽지", "wallpaper");
-        T("wall.2", "콘크리트", "concrete");
+        T("wall.0", "콘크리트", "concrete");
+        T("wall.1", "타일", "tile");
+        T("wall.2", "철판", "steel plate");
         T("wall.3", "나무", "wood");
         T("light.0", "빨간색", "red");
         T("light.1", "파란색", "blue");

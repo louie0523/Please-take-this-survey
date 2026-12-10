@@ -30,8 +30,8 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637218
-    - rid: 6561947186293637219
+    - rid: 5172024861606543578
+    - rid: 5172024861606543579
   - textKey: menu_settings.a1
     rawText: 
     value: 1
@@ -39,7 +39,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637220
+    - rid: 5172024861606543580
   - textKey: menu_settings.a2
     rawText: 
     value: 2
@@ -47,7 +47,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637221
+    - rid: 5172024861606543581
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
@@ -57,19 +57,19 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 6561947186293637218
+    - rid: 5172024861606543578
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: ab9504187ea0b0442afc65104e24eff3, type: 2}
-    - rid: 6561947186293637219
+    - rid: 5172024861606543579
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: c307ee6054f0cef4cb436b5de1fdfba5, type: 2}
-    - rid: 6561947186293637220
+    - rid: 5172024861606543580
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: 73a2a95fe801ccb489e62811ef5b7f01, type: 2}
-    - rid: 6561947186293637221
+    - rid: 5172024861606543581
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: 5b1c24ed4237a134a823dcd8b597726d, type: 2}

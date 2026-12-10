@@ -58,6 +58,7 @@ public class SurveyFlow
             ctx.CurrentQuestion = q;
             CurrentTextKey = q.PickTextKey();
             BuildAnswers(q);
+            SurveyEffect.RunAll(q.beforeShow, ctx);
             OnQuestion?.Invoke(q);
             return q;
         }

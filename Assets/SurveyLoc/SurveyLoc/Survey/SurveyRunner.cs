@@ -72,7 +72,7 @@ public class SurveyRunner : MonoBehaviour
         roomStats = new List<RoomStat>
         {
             new RoomStat { key = "light", min = 0, max = 3 },  //빨 파 흰 초
-            new RoomStat { key = "wall", min = 0, max = 3 },   //타일 벽지 콘크리트 나무
+            new RoomStat { key = "wall", min = 0, max = 3 },   //콘크리트 타일 철판 나무
         };
     }
 
@@ -84,6 +84,12 @@ public class SurveyRunner : MonoBehaviour
 
     public void Begin()
     {
+        if (set == null)
+        {
+            Debug.LogError($"[설문] {name} 의 SurveyRunner에 set(설문 셋)이 비어있음", this);
+            return;
+        }
+
         HashSet<string> keepFlags = Flow != null ? new HashSet<string>(Flow.ctx.flags) : null;
 
         Flow = new SurveyFlow(set);
@@ -210,6 +216,11 @@ public class SurveyRunner : MonoBehaviour
     {
         if (UisimRaised != null) UisimRaised.Invoke(key, value, amount, not);
         else Debug.Log($"[설문] 의심 {key}{(not ? "!=" : "==")}{value} +{amount} (괴물 없음)");
+    }
+
+    public void Hold(float seconds)
+    {
+        Flow?.ctx.Hold(seconds);
     }
 
     //괴물이 못찾았을때 기습 질문 같은거~

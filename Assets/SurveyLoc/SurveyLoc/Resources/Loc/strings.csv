@@ -1,42 +1,116 @@
 ﻿key,ko,en,ja,zh,memo
-// 공용,,,,,
 answer.yes,예,Yes,,,
 answer.no,아니오,No,,,
+answer.ok,확인,OK,,,
+menu.quit_web,브라우저 탭을 닫아 주십시오.,Please close the browser tab.,,,
+end.thanks,설문에 응해 주셔서 감사합니다.,Thank you for completing the survey.,,,
+cut.wall,벽... {wall}...,The walls... {wall}...,,,
+cut.room,방 번호... {room}번...,Room number... {room}...,,,
+cut.light,조명... {light}...,The light... {light}...,,,
+wall.0,콘크리트,concrete,,,
+wall.1,타일,tile,,,
+wall.2,철판,steel plate,,,
+wall.3,나무,wood,,,
+light.0,빨간색,red,,,
+light.1,파란색,blue,,,
+light.2,흰색,white,,,
+light.3,초록색,green,,,
+menu_bgm.text,배경음 소리를 어느 정도로 조절하시겠습니까?,How loud would you like the background music?,,,Menu
+menu_sfx.text,효과음 소리를 어느 정도로 조절하시겠습니까?,How loud would you like the sound effects?,,,Menu
+menu_screen.text,화면 모드를 선택해 주십시오.,Please select a display mode.,,,Menu
+menu_lang.text,사용할 언어를 선택해 주십시오.,Please select a language.,,,Menu
+menu_settings.text,변경할 설정을 선택해 주십시오.,Please select a setting to change.,,,Menu
+menu_credits.text,제작: (이름)\n폰트: (폰트 이름)\n셰이더: VNTG (Colby-O)\n에셋: (에셋 목록)\n\n플레이해 주셔서 감사합니다.,Made by: (name)\nFont: (font name)\nShader: VNTG (Colby-O)\nAssets: (asset list)\n\nThank you for playing.,,,Menu
+menu_lang_first.text,언어를 선택해 주십시오.\nSelect Language,언어를 선택해 주십시오.\nSelect Language,,,Menu
+menu_after_end.text,크레딧을 보시겠습니까?,Would you like to view the credits?,,,Menu
+menu_title.text,(게임 제목),(Game Title),,,Menu
+menu_screen.a0,전체 화면,Fullscreen,,,답 value=0
+menu_screen.a1,창 화면,Windowed,,,답 value=1
+menu_settings.a0,사운드,Sound,,,답 value=0
+menu_settings.a1,화면,Display,,,답 value=1
+menu_settings.a2,언어,Language,,,답 value=2
+menu_title.a0,게임 시작,Start Game,,,답 value=0
+menu_title.a1,게임 규칙,How to Play,,,답 value=1
+menu_title.a2,설정,Settings,,,답 value=2
+menu_title.a3,크레딧,Credits,,,답 value=3
+menu_title.a4,게임 종료,Quit,,,답 value=4
 answer.dontknow,모르겠습니다,I don't know,,,
-q.progress,문항 {now} / {total},Question {now} / {total},,,진행도
-end.thanks,설문에 응해 주셔서 감사합니다.,Thank you for completing the survey.,,,설문 끝
+q.progress,문항 {now} / {total},Question {now} / {total},,,
 captcha.title,인간이 맞습니까?,Are you human?,,,
 captcha.verify,확인,Verify,,,
 captcha.p_eyes,눈이 있는 사진을 모두 선택해 주십시오.,Select all images with eyes.,,,
-answer.ok,확인,OK
-menu.quit_web,브라우저 탭을 닫아 주십시오.,Please close the browser tab.
-cut.wall,벽... {wall}...,The walls... {wall}...
-cut.room,방 번호... {room}번...,Room number... {room}...
-cut.light,조명... {light}...,The light... {light}...
-wall.0,타일,tile
-wall.1,벽지,wallpaper
-wall.2,콘크리트,concrete
-wall.3,나무,wood
-light.0,빨간색,red
-light.1,파란색,blue
-light.2,흰색,white
-light.3,초록색,green
-menu_bgm.text,배경음 소리를 어느 정도로 조절하시겠습니까?,How loud would you like the background music?
-menu_sfx.text,효과음 소리를 어느 정도로 조절하시겠습니까?,How loud would you like the sound effects?
-menu_screen.text,화면 모드를 선택해 주십시오.,Please select a display mode.
-menu_screen.a0,전체 화면,Fullscreen
-menu_screen.a1,창 화면,Windowed
-menu_lang.text,사용할 언어를 선택해 주십시오.,Please select a language.
-menu_settings.text,변경할 설정을 선택해 주십시오.,Please select a setting to change.
-menu_settings.a0,사운드,Sound
-menu_settings.a1,화면,Display
-menu_settings.a2,언어,Language
-menu_credits.text,제작: (이름)\n폰트: (폰트 이름)\n셰이더: VNTG (Colby-O)\n에셋: (에셋 목록)\n\n플레이해 주셔서 감사합니다.,Made by: (name)\nFont: (font name)\nShader: VNTG (Colby-O)\nAssets: (asset list)\n\nThank you for playing.
-menu_lang_first.text,언어를 선택해 주십시오.\nSelect Language,언어를 선택해 주십시오.\nSelect Language
-menu_after_end.text,크레딧을 보시겠습니까?,Would you like to view the credits?
-menu_title.text,(게임 제목),(Game Title)
-menu_title.a0,게임 시작,Start Game
-menu_title.a1,게임 규칙,How to Play
-menu_title.a2,설정,Settings
-menu_title.a3,크레딧,Credits
-menu_title.a4,게임 종료,Quit
+q_death.text,당신은 무언가에게 살해당하였습니다.\n다시 설문조사를 진행해 주시겠습니까?,You were killed by something.\nWould you like to take the survey again?,,,Menu
+q_lie.text,혹시 방금 질문을 거짓으로 작성하지 않으셨습니까?,Did you perhaps answer the previous question falsely?,,,LieCheck
+q_sori.text,방금 소리를 들으셨습니까?,Did you just hear something?,,,Event
+q_001.text,귀하의 성별은 무엇입니까?,What is your gender?,,,Normal
+q_004.text,하루 평균 수면 시간은 어느 정도입니까?,"On average, how many hours do you sleep per day?",,,Normal
+q_022.text,현재 직업을 선택해 주십시오.,Please select your current occupation.,,,Normal
+q_023.text,하루에 커피를 몇 잔 마십니까?,How many cups of coffee do you drink a day?,,,Normal
+q_024.text,혼자 거주하고 계십니까?,Do you live alone?,,,Normal
+q_006.text,불이 꺼진 방에서 침대 아래의 손을 본 적이 있습니까?,Have you ever seen a hand under the bed in a dark room?,,,Creepy
+q_007.text,그 눈은 지금도 보입니까?,Can you still see those eyes?,,,Creepy
+q_009.text,최근 이사를 고려한 적이 있습니까?,Have you recently considered moving?,,,Normal
+q_011.text,최근 악몽을 꾸신 적이 있습니까?,Have you had any nightmares recently?,,,Normal
+q_012.text,귀하는 지금 이 설문을 혼자 하고 계십니까?,Are you taking this survey alone right now?,,,Creepy
+q_025.text,잠들기 전 문단속을 확인하십니까?,Do you check that the doors are locked before going to sleep?,,,Normal
+q_026.text,옷장 문이 저절로 열린 적이 있습니까?,Has your closet door ever opened by itself?,,,Creepy
+q_027.text,가장 최근에 다른 사람과 대화한 것은 언제입니까?,When did you last talk to another person?,,,Normal
+q_014.text,혹시 지금 거짓말을 하고 계십니까?,Are you lying right now?,,,Creepy
+q_016.text,가장 좋아하는 음식은 무엇입니까?,What is your favorite food?,,,Normal
+q_019.text,방금 조명이 잠깐 꺼졌던 것을 눈치채셨습니까?,Did you notice the light went out for a moment just now?,,,Event
+q_017.text,거기 있지?,"You're there, aren't you?",,,Creepy
+q_028.text,지금 등 뒤를 확인해 주시겠습니까?,Could you check behind you right now?,,,Creepy
+q_029.text,이 설문이 길다고 느끼십니까?,Do you feel this survey is long?,,,Normal
+q_030.text,현재 계신 방은 몇 호실입니까?,What is your room number?,,,Tracking
+q_021.text,본 설문에 성실히 응답하셨습니까?,Did you answer this survey honestly?,,,Normal
+q_light_0.text,현재 계신 방의 조명은 빨간색입니까?,Is the light in your room red?,,,Tracking 예/아니오 light=0
+q_light_1.text,현재 계신 방의 조명은 파란색입니까?,Is the light in your room blue?,,,Tracking 예/아니오 light=1
+q_light_2.text,현재 계신 방의 조명은 흰색입니까?,Is the light in your room white?,,,Tracking 예/아니오 light=2
+q_light_3.text,현재 계신 방의 조명은 초록색입니까?,Is the light in your room green?,,,Tracking 예/아니오 light=3
+q_wall_0.text,방의 벽은 콘크리트입니까?,Are the walls of your room concrete?,,,Tracking 예/아니오 wall=0
+q_wall_1.text,방의 벽은 타일입니까?,Are the walls of your room tiled?,,,Tracking 예/아니오 wall=1
+q_wall_2.text,방의 벽은 철판입니까?,Are the walls of your room steel plates?,,,Tracking 예/아니오 wall=2
+q_wall_3.text,방의 벽은 나무입니까?,Are the walls of your room wooden?,,,Tracking 예/아니오 wall=3
+q_010.text,현재 계신 방의 번호는 홀수입니까?,Is your room number odd?,,,Tracking 예/아니오 room_odd=0
+q_ones_0.text,현재 계신 방 번호의 끝자리는 0입니까?,Does your room number end in 0?,,,Tracking 예/아니오 room_ones=0
+q_ones_1.text,현재 계신 방 번호의 끝자리는 1입니까?,Does your room number end in 1?,,,Tracking 예/아니오 room_ones=1
+q_ones_2.text,현재 계신 방 번호의 끝자리는 2입니까?,Does your room number end in 2?,,,Tracking 예/아니오 room_ones=2
+q_ones_3.text,현재 계신 방 번호의 끝자리는 3입니까?,Does your room number end in 3?,,,Tracking 예/아니오 room_ones=3
+q_ones_4.text,현재 계신 방 번호의 끝자리는 4입니까?,Does your room number end in 4?,,,Tracking 예/아니오 room_ones=4
+q_ones_5.text,현재 계신 방 번호의 끝자리는 5입니까?,Does your room number end in 5?,,,Tracking 예/아니오 room_ones=5
+q_ones_6.text,현재 계신 방 번호의 끝자리는 6입니까?,Does your room number end in 6?,,,Tracking 예/아니오 room_ones=6
+q_ones_7.text,현재 계신 방 번호의 끝자리는 7입니까?,Does your room number end in 7?,,,Tracking 예/아니오 room_ones=7
+q_ones_8.text,현재 계신 방 번호의 끝자리는 8입니까?,Does your room number end in 8?,,,Tracking 예/아니오 room_ones=8
+q_ones_9.text,현재 계신 방 번호의 끝자리는 9입니까?,Does your room number end in 9?,,,Tracking 예/아니오 room_ones=9
+q_004.text2,평소 하루에 몇 시간 주무십니까?,How many hours do you usually sleep a day?,,,문장 변형
+q_001.a0,남성,Male,,,답 value=0
+q_001.a1,여성,Female,,,답 value=1
+q_001.a2,응답하지 않음,Prefer not to say,,,답 value=2
+q_004.a0,4시간 이하,4 hours or less,,,답 value=0
+q_004.a1,5~7시간,5-7 hours,,,답 value=1
+q_004.a2,8시간 이상,8 hours or more,,,답 value=2
+q_022.a0,학생,Student,,,답 value=0
+q_022.a1,직장인,Office worker,,,답 value=1
+q_022.a2,자영업,Self-employed,,,답 value=2
+q_022.a3,무직,Unemployed,,,답 value=3
+q_022.a4,응답하지 않음,Prefer not to say,,,답 value=4
+q_023.a0,마시지 않음,None,,,답 value=0
+q_023.a1,1잔,One,,,답 value=1
+q_023.a2,2잔,Two,,,답 value=2
+q_023.a3,3잔 이상,Three or more,,,답 value=3
+q_006.a0,빨간색 손톱,Red fingernails,,,답 value=0
+q_006.a1,검지가 없었다,It had no index finger,,,답 value=1
+q_006.a2,눈이 보였다,I saw eyes,,,답 value=2
+q_012.a2,누군가 보고 있습니다,Someone is watching,,,답 value=2
+q_026.a0,없다,Never,,,답 value=0
+q_026.a1,한 번 있다,Once,,,답 value=1
+q_026.a2,지금 열려 있다,It is open right now,,,답 value=2
+q_027.a0,오늘,Today,,,답 value=0
+q_027.a1,이번 주,This week,,,답 value=1
+q_027.a2,한 달 전,A month ago,,,답 value=2
+q_027.a3,기억나지 않는다,I don't remember,,,답 value=3
+q_016.a0,김치찌개,Kimchi stew,,,답 value=0
+q_016.a1,떡볶이,Tteokbokki,,,답 value=1
+q_016.a2,피자,Pizza,,,답 value=2
+q_016.a3,햄버거,Burger,,,답 value=3
+q_016.a4,아무거나,Anything,,,답 value=4

@@ -351,6 +351,7 @@ public class SurveySetTool : EditorWindow
         Header("질문 조건 / 공통 효과");
         EditorGUILayout.PropertyField(qso.FindProperty("showIf"), true);
         EditorGUILayout.PropertyField(qso.FindProperty("afterAny"), true);
+        EditorGUILayout.PropertyField(qso.FindProperty("beforeShow"), new GUIContent("Before Show (뜨기 직전)"), true);
 
         EditorGUILayout.EndScrollView();
         qso.ApplyModifiedProperties();
@@ -631,6 +632,7 @@ public class SurveySetTool : EditorWindow
 
             CheckEffects(q.showIf, q.id + " showIf", i);
             CheckEffects(q.afterAny, q.id + " afterAny", i);
+            CheckEffects(q.beforeShow, q.id + " beforeShow", i);
 
             if (q.useRange) continue;
             if (q.answers == null || q.answers.Count == 0) { problems.Add(($"{q.id} 답 없음", i)); continue; }

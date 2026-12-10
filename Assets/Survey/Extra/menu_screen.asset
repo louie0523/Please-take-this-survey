@@ -30,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637229
+    - rid: 5172024861606543588
   - textKey: menu_screen.a1
     rawText: 
     value: 1
@@ -38,7 +38,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637230
+    - rid: 5172024861606543589
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
@@ -48,7 +48,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 6561947186293637229
+    - rid: 5172024861606543588
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: screen
@@ -56,7 +56,7 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 6561947186293637230
+    - rid: 5172024861606543589
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: screen

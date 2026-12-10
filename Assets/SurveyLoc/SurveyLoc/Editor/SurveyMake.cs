@@ -18,19 +18,11 @@ public static class SurveyMake
         AssetDatabase.SaveAssets();
     }
 
-    //위치질문 공통: 의심 + 거짓확인 50% (최대 2번)
+    //위치질문 공통: 의심 + 거짓확인 (첫 거짓말 뒤 10→30→70→100%)
     public static void Tracking(SurveyQuestion q, SurveyQuestion lie)
     {
         q.afterAny.Add(new UisimByAnswer { amount = 10f });
-
-        var ch = new Chance { p = 0.5f };
-        ch.then.Add(new InsertQuestion { question = lie });
-        ch.then.Add(new AddCounter { counter = "liecheck", amount = 1 });
-
-        var it = new IfThen();
-        it.conditions.Add(new CounterAtLeast { counter = "liecheck", value = 2, not = true });
-        it.then.Add(ch);
-        q.afterAny.Add(it);
+        q.afterAny.Add(new LieCheckChance { question = lie });
     }
 
     public static SurveyQuestion AskIs(string folder, string id, string key, int value, string ko, string en, SurveyQuestion lie)
@@ -82,6 +74,7 @@ public static class SurveyMake
         q.answers = new List<SurveyAnswer>();
         q.showIf = new List<SurveyCondition>();
         q.afterAny = new List<SurveyEffect>();
+        q.beforeShow = new List<SurveyEffect>();
         q.useRange = false;
         q.rangeEffects = new List<SurveyEffect>();
         q.askIs = false;
@@ -110,7 +103,7 @@ public static class SurveyMake
 
     public static SurveyAnswer A(SurveyQuestion q, string ko, string en, int value, bool isang = false, params SurveyEffect[] fx)
     {
-        string key = q.id + ".a" + q.answers.Count;
+        string key = q.id + ".a" + value; //값으로 키 → csv랑 맞추기 쉬움
         T(key, ko, en);
         return Add(q, new SurveyAnswer { textKey = key, value = value, isang = isang }, fx);
     }

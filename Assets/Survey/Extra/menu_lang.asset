@@ -30,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637222
+    - rid: 5172024861606543582
   - textKey: 
     rawText: English
     value: 1
@@ -38,7 +38,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947186293637223
+    - rid: 5172024861606543583
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
@@ -48,11 +48,11 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 6561947186293637222
+    - rid: 5172024861606543582
       type: {class: SetLanguage, ns: , asm: Assembly-CSharp}
       data:
         lang: 0
-    - rid: 6561947186293637223
+    - rid: 5172024861606543583
       type: {class: SetLanguage, ns: , asm: Assembly-CSharp}
       data:
         lang: 1

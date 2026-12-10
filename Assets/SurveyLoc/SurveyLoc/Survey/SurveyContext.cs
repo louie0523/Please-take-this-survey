@@ -21,6 +21,9 @@ public class SurveyContext
     public bool PrevWasLie;
     public int AnsweredCount;
     public float LastAnswerSeconds = 99f; //문항 뜨고 답하기까지 걸린 시간
+    public float HoldUntil;               //이 시간까지 다음 질문 안보여줌 (소리 끝날때까지)
+
+    public void Hold(float seconds) => HoldUntil = Mathf.Max(HoldUntil, Time.time + seconds);
 
     public event Action<string, int, float, bool> OnUisim;      //truthKey, 값, 양, 반대(값이 아닌 방들)
     public event Action<string, int, float, string> OnGameEvent; //이름, i, f, s

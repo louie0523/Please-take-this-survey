@@ -77,7 +77,13 @@ public class PlaySound : SurveyEffect
 {
     public AudioClip clip;
     [Range(0f, 1f)] public float volume = 1f;
-    public override void Run(SurveyContext ctx) => ctx.PlaySound(clip, volume);
+    public bool holdQuestion = true; //소리 끝날때까지 다음 질문 대기
+
+    public override void Run(SurveyContext ctx)
+    {
+        ctx.PlaySound(clip, volume);
+        if (holdQuestion && clip != null) ctx.Hold(clip.length);
+    }
 }
 
 [Serializable]
@@ -150,4 +156,31 @@ public class LoadScene : SurveyEffect
 {
     public string sceneName = "Game";
     public override void Run(SurveyContext ctx) => UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
+}
+
+//첫 거짓말 뒤부터 위치질문마다 10% → 30% → 70% → 확정. 한번 나오면 10%로
+[Serializable]
+public class LieCheckChance : SurveyEffect
+{
+    public SurveyQuestion question;
+    public float[] steps = { 0.1f, 0.3f, 0.7f, 1f };
+    public string counter = "liecheck_step";
+
+    public override void Run(SurveyContext ctx)
+    {
+        if (question == null || steps == null || steps.Length == 0) return;
+        if (ctx.Geojit == 0) return;
+        if (ctx.Geojit == 1 && ctx.LastWasLie) return; //첫 거짓말 한 그 질문은 패스, 다음부터~
+
+        int i = Mathf.Min(ctx.Get(counter), steps.Length - 1);
+        if (UnityEngine.Random.value < steps[i])
+        {
+            ctx.flow?.Insert(question);
+            ctx.counters[counter] = 0;
+        }
+        else
+        {
+            ctx.Add(counter, 1);
+        }
+    }
 }
