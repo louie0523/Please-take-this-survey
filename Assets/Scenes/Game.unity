@@ -832,7 +832,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -47.350006}
+  m_AnchoredPosition: {x: 0, y: -47.350098}
   m_SizeDelta: {x: 340.40002, y: 94.7}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &225514598
@@ -7450,27 +7450,52 @@ MonoBehaviour:
   myDoorPoint: {x: 0, y: 1, z: 4}
   hallDir: {x: 1, y: 0, z: 0}
   rowDir: {x: 0, y: 0, z: 1}
-  roomSpacing: 3
+  roomSpacing: 6
   rowSpacing: 4
+  hallOffset: {x: 0, y: 0, z: 0}
+  pathMode: 1
   monitor: {fileID: 751073362}
+  rampTime: 900
   walkSpeed: 0.6
   walkSpeedLate: 1.2
   openTime: 3
+  openTimeLate: 1.2
   openRest: 10
+  openRestLate: 3
   blockTime: 60
+  blockTimeLate: 20
   findThreshold: 60
+  findThresholdLate: 30
   startMinDist: 4
-  rampTime: 600
+  farDist: 7
+  farBeat: 10
+  minClue: 10
+  tieRange: 5
+  distPenalty: 1
+  stopChance: 0.25
+  stopTime: 3.5
+  stopHear: 20
+  backChance: 0.35
+  backWait: 6
+  backListen: 4
+  rageAt: 200
+  rageSpeedMul: 1
+  rageSlamChance: 0.5
+  rageRest: 1
+  rageRoar: {fileID: 8300000, guid: 569b2e228256db84cb418770ad7e8027, type: 3}
+  scentPerSec: 0.2
+  voicePitchLate: 1.15
+  ragePitch: 0.8
   listenTime: 5
   listenExtra: 5
   clickAtDoor: 25
   uisimMax: 100
   answerMul: 1
   nearAmount: 15
-  decayPerSec: 0
+  decayPerSec: 0.1
   decayDelay: 8
   myDecayMul: 1
-  leaveKeep: 0.5
+  leaveKeep: 0.6
   clickNear: 15
   clickClose: 3
   dingNear: 15
@@ -7556,7 +7581,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  debugView: 0
+  debugView: 1
 --- !u!1 &1194789860
 GameObject:
   m_ObjectHideFlags: 0

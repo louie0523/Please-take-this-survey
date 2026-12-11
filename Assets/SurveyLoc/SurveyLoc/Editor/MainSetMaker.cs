@@ -45,10 +45,20 @@ public static class MainSetMaker
         T("alarm.rnd", "귀하의 응답은 사내 R&D 부서에게 전달됩니다.\n감사합니다.", "Your responses will be forwarded to our R&D department.\nThank you.");
         T("captcha.verify", "확인", "Verify");
         T("captcha.p_eyes", "눈이 있는 사진을 모두 선택해 주십시오.", "Select all images with eyes.");
+        //죽은 이유 (DeathScreen이 {cause}에 넣음)
+        T("death.cause.door", "귀하는 조사원이 문 앞에 있을 때 응답하셨습니다.\n감사합니다.",
+            "You responded while the surveyor was at your door.\nThank you.");
+        T("death.cause.mismatch", "귀하의 응답이 3회 불일치했습니다.\n좀 더 좋은 품질의 설문조사를 이끌어 주시길 바랍니다.",
+            "Your responses did not match 3 times.\nPlease help us conduct a survey of better quality.");
+        T("death.cause.found", "귀하의 응답으로 귀하의 위치가 확인되었습니다.\n협조에 감사드립니다.",
+            "Your location was confirmed by your responses.\nThank you for your cooperation.");
+        T("death.cause.room", "조사원이 귀하의 호실에 먼저 도착하였습니다.\n감사합니다.",
+            "The surveyor reached your room first.\nThank you.");
+
         //죽음 화면도 설문 한 문항 (Death 셋)
         var death = Q(X, pre + "q_death", QType.Menu,
-            "귀하는 설문조사를 완료하지 못하셨습니다.\n다시 설문조사를 해 주시겠습니까?",
-            "You were unable to complete the survey.\nWould you like to take the survey again?");
+            "{cause}귀하는 설문조사를 완료하지 못하셨습니다.\n다시 설문조사를 해 주시겠습니까?",
+            "{cause}You were unable to complete the survey.\nWould you like to take the survey again?");
         Yes(death, 0, new RaiseEvent { name = "retry" });
         No(death, 1, new RaiseEvent { name = "title" });
         Set(root + "/" + setName + "_Death.asset", death);

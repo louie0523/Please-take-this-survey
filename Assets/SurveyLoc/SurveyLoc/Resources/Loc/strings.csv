@@ -37,14 +37,14 @@ menu_title.a4,게임 종료,Quit,,,답 value=4
 answer.dontknow,모르겠습니다,I don't know,,,
 q.progress,문항 {now} / {total},Question {now} / {total},,,
 captcha.title,인간이 맞습니까?,Are you human?,,,
-alarm.rnd,"귀하의 응답은 사내 R&D 부서에게 전달됩니다.
-감사합니다.","Your responses will be forwarded to our R&D department.
-Thank you.",,,
+alarm.rnd,귀하의 응답은 사내 R&D 부서에게 전달됩니다.\n감사합니다.,Your responses will be forwarded to our R&D department.\nThank you.,,,
 captcha.verify,확인,Verify,,,
 captcha.p_eyes,눈이 있는 사진을 모두 선택해 주십시오.,Select all images with eyes.,,,
-q_death.text,"귀하는 설문조사를 완료하지 못하셨습니다.
-다시 설문조사를 해 주시겠습니까?","You were unable to complete the survey.
-Would you like to take the survey again?",,,Menu
+death.cause.door,귀하는 조사원이 문 앞에 있을 때 응답하셨습니다.\n감사합니다.,You responded while the surveyor was at your door.\nThank you.,,,
+death.cause.mismatch,귀하의 응답이 3회 불일치했습니다.\n좀 더 좋은 품질의 설문조사를 이끌어 주시길 바랍니다.,Your responses did not match 3 times.\nPlease help us conduct a survey of better quality.,,,
+death.cause.found,귀하의 응답으로 귀하의 위치가 확인되었습니다.\n협조에 감사드립니다.,Your location was confirmed by your responses.\nThank you for your cooperation.,,,
+death.cause.room,조사원이 귀하의 호실에 먼저 도착하였습니다.\n감사합니다.,The surveyor reached your room first.\nThank you.,,,
+q_death.text,{cause}귀하는 설문조사를 완료하지 못하셨습니다.\n다시 설문조사를 해 주시겠습니까?,{cause}You were unable to complete the survey.\nWould you like to take the survey again?,,,Menu
 q_looked_back.text,방금 뒤를 돌아보셨습니까?,Did you just look behind you?,,,Creepy
 q_hesitate.text,응답을 망설이고 계십니까?,Are you hesitating to answer?,,,Creepy
 q_lie.text,혹시 방금 질문을 거짓으로 작성하지 않으셨습니까?,Did you perhaps answer the previous question falsely?,,,LieCheck

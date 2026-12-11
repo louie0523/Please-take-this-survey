@@ -45,9 +45,9 @@ public class SurveyRunner : MonoBehaviour
     public bool Alarmed => alarmed;
 
     [Header("너무 빨리 답하면 캡차")]
-    public float fastAnswerTime = 0.6f;   //이거보다 빨리 Next 누르면
-    [Range(0f, 1f)] public float fastChance = 0.2f;     //첫 확률
-    [Range(0f, 1f)] public float fastChanceStep = 0.15f; //연속으로 빨리 누를때마다 +
+    public float fastAnswerTime = 0.6f;   //이거보다 빨리 Next 누르면 카운트 +1
+    public int fastNeed = 3;              //카운트 이만큼 쌓이면 캡차 (0이면 끔)
+    public int FastCount => fastStreak;
     public bool skipFastOnRange = true;   //0~100 숫자 질문은 봐주기
 
     [Header("이벤트 (RaiseEvent 이름)")]
@@ -171,19 +171,14 @@ public class SurveyRunner : MonoBehaviour
 
         //대충 찍는놈 잡기~
         bool rangeQ = ctx.LastAnswer != null && ctx.CurrentQuestion != null && skipFastOnRange && !string.IsNullOrEmpty(ctx.LastAnswer.rawText);
-        if (fastChance > 0f && ctx.AnsweredCount > 0 && ctx.LastAnswerSeconds < fastAnswerTime && !rangeQ)
+        if (fastNeed > 0 && ctx.AnsweredCount > 0 && ctx.LastAnswerSeconds < fastAnswerTime && !rangeQ)
         {
-            float p = Mathf.Clamp01(fastChance + fastChanceStep * fastStreak);
-            fastStreak++;
-            if (UnityEngine.Random.value < p)
+            fastStreak++; //빨리 누름 +1 (쌓임)
+            if (fastStreak >= fastNeed)
             {
                 captcha = true;
                 fastStreak = 0;
             }
-        }
-        else if (ctx.LastAnswerSeconds >= fastAnswerTime)
-        {
-            fastStreak = 0;
         }
 
         if (captcha) onCaptcha?.Invoke();

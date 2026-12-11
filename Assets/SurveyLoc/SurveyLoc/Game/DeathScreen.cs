@@ -20,12 +20,9 @@ public class DeathScreen : MonoBehaviour
 
         if (runner != null)
         {
-            //죽음 화면에선 캡차 같은거 없게
+            if (runner.roomStats.Count > 0)
+                Debug.LogWarning("[DeathScreen] runner에 MainRunner 넣은듯? DeathPannel에 따로 붙인 SurveyRunner(set=Main_Death) 넣어야됨", this);
             runner.startOnAwake = false;
-            runner.fastChance = 0f;
-            runner.captchaAt = 0;
-            runner.errorMax = 0;
-            runner.roomStats.Clear();
             runner.On("retry", _ => Retry());
             runner.On("title", _ => Title());
         }
@@ -40,11 +37,22 @@ public class DeathScreen : MonoBehaviour
     IEnumerator ShowCo()
     {
         if (black != null) black.alpha = 1f;
+
+        //왜 죽었는지 한줄~ (질문 글에 {cause})
+        string c = Monster.LastCause;
+        Loc.SetToken("cause", !string.IsNullOrEmpty(c) && Loc.Has(c) ? Loc.Get(c) + "\n\n" : "");
         yield return new WaitForSeconds(delay);
         if (panel != null) panel.SetActive(true);
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
-        if (runner != null) runner.Begin();
+        if (runner != null)
+        {
+            //죽음 화면에선 캡차 같은거 없게 (죽은 뒤라 본게임 영향 없음)
+            runner.fastNeed = 0;
+            runner.captchaAt = 0;
+            runner.errorMax = 0;
+            runner.Begin();
+        }
     }
 
     void Retry()
