@@ -30,8 +30,8 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947205898862964
-    - rid: 6561947205898862965
+    - rid: 6561947268542103842
+    - rid: 6561947268542103843
   - textKey: answer.no
     rawText: 
     value: 1
@@ -39,7 +39,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947205898862966
+    - rid: 6561947268542103844
   - textKey: answer.dontknow
     rawText: 
     value: 2
@@ -57,15 +57,15 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 6561947205898862964
+    - rid: 6561947268542103842
       type: {class: IfThen, ns: , asm: Assembly-CSharp}
       data:
         conditions:
-        - rid: 6561947205898862967
+        - rid: 6561947268542103845
         then:
-        - rid: 6561947205898862968
+        - rid: 6561947268542103846
         otherwise: []
-    - rid: 6561947205898862965
+    - rid: 6561947268542103843
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: uisim_undo
@@ -73,34 +73,34 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 6561947205898862966
+    - rid: 6561947268542103844
       type: {class: IfThen, ns: , asm: Assembly-CSharp}
       data:
         conditions:
-        - rid: 6561947205898862969
+        - rid: 6561947268542103847
         then:
-        - rid: 6561947205898862970
+        - rid: 6561947268542103848
         otherwise:
-        - rid: 6561947205898862971
-    - rid: 6561947205898862967
+        - rid: 6561947268542103849
+    - rid: 6561947268542103845
       type: {class: PrevWasLie, ns: , asm: Assembly-CSharp}
       data:
         not: 1
-    - rid: 6561947205898862968
+    - rid: 6561947268542103846
       type: {class: AddCounter, ns: , asm: Assembly-CSharp}
       data:
         counter: geojit
         amount: 1
-    - rid: 6561947205898862969
+    - rid: 6561947268542103847
       type: {class: PrevWasLie, ns: , asm: Assembly-CSharp}
       data:
         not: 0
-    - rid: 6561947205898862970
+    - rid: 6561947268542103848
       type: {class: AddCounter, ns: , asm: Assembly-CSharp}
       data:
         counter: geojit
         amount: 1
-    - rid: 6561947205898862971
+    - rid: 6561947268542103849
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: uisim_deep

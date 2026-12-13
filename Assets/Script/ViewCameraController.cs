@@ -54,10 +54,15 @@ public class ViewCameraController : MonoBehaviour
             }
         }
 
+        if (Clicked() && logClick && OverUI())
+            Debug.Log("[시점] 클릭이 UI에 막힘: " + UIUnderMouse(), this);
+
         if (Clicked() && !OverUI())
         {
             Ray ray = cam.ScreenPointToRay(MousePos());
-            if (Physics.Raycast(ray, out RaycastHit hit, clickDistance, clickLayer))
+            bool got = Physics.Raycast(ray, out RaycastHit hit, clickDistance, clickLayer);
+            if (logClick) Debug.Log(got ? "[시점] 클릭 맞은거: " + hit.collider.name : "[시점] 클릭 아무것도 안맞음", got ? hit.collider : this);
+            if (got)
             {
                 var act = hit.collider.GetComponentInParent<ClickAction>();
                 if (act != null && act.Nureul_su_inna(Current))
@@ -85,12 +90,12 @@ public class ViewCameraController : MonoBehaviour
     }
 
     //소리 이벤트 강제 뒤돌기용~
-    public void Gangje_Dolgi(ViewPoint v, float time = -1f)
+    public void Gangje_Dolgi(ViewPoint v, float time = -1f, AnimationCurve curve = null)
     {
         if (v == null) return;
         if (moveCo != null) StopCoroutine(moveCo);
         Idongjung = false;
-        moveCo = StartCoroutine(Move(v, time < 0f ? v.moveTime : time));
+        moveCo = StartCoroutine(Move(v, time < 0f ? v.moveTime : time, curve));
     }
 
     public void Snap(ViewPoint v)
@@ -109,7 +114,7 @@ public class ViewCameraController : MonoBehaviour
         Arrive(v);
     }
 
-    IEnumerator Move(ViewPoint v, float time)
+    IEnumerator Move(ViewPoint v, float time, AnimationCurve curve = null)
     {
         Idongjung = true;
         if (Current != null)
@@ -128,11 +133,11 @@ public class ViewCameraController : MonoBehaviour
         {
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / time);
-            float e = t * t * (3f - 2f * t);
+            float e = curve != null ? curve.Evaluate(t) : t * t * (3f - 2f * t);
 
             transform.SetPositionAndRotation(
-                Vector3.Lerp(p0, v.transform.position, e),
-                Quaternion.Slerp(r0, v.transform.rotation, e));
+                Vector3.LerpUnclamped(p0, v.transform.position, e),
+                Quaternion.SlerpUnclamped(r0, v.transform.rotation, e)); //커브가 1 넘으면 살짝 지나침
             cam.fieldOfView = Mathf.Lerp(f0, v.fov, e);
             yield return null;
         }
@@ -150,6 +155,18 @@ public class ViewCameraController : MonoBehaviour
         v.SetUI(true);
         v.onArrive?.Invoke();
         OnViewChanged?.Invoke(v);
+    }
+
+    [Header("디버그")]
+    public bool logClick = true; //클릭 뭐에 맞았는지 콘솔 (다 되면 끄기)
+
+    string UIUnderMouse()
+    {
+        if (UnityEngine.EventSystems.EventSystem.current == null) return "-";
+        var ped = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) { position = MousePos() };
+        var res = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+        UnityEngine.EventSystems.EventSystem.current.RaycastAll(ped, res);
+        return res.Count > 0 ? res[0].gameObject.name : "-";
     }
 
     bool OverUI()

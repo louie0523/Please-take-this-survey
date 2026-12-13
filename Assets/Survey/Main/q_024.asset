@@ -37,6 +37,13 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects: []
+  - textKey: q_024.a2
+    rawText: 
+    value: 2
+    isang: 1
+    onlyLangs: 
+    showIf: []
+    effects: []
   useRange: 0
   rangeFrom: 0
   rangeTo: 100

@@ -22,7 +22,7 @@ MonoBehaviour:
   askValue: 0
   pool: []
   showIf:
-  - rid: 6561947205898862954
+  - rid: 6561947268542103803
   answers:
   - textKey: answer.yes
     rawText: 
@@ -38,6 +38,13 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects: []
+  - textKey: q_017.a2
+    rawText: 
+    value: 2
+    isang: 1
+    onlyLangs: 
+    showIf: []
+    effects: []
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
@@ -48,7 +55,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 6561947205898862954
+    - rid: 6561947268542103803
       type: {class: ProgressAtLeast, ns: , asm: Assembly-CSharp}
       data:
         not: 0

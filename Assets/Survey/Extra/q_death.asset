@@ -30,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947205898862980
+    - rid: 6561947268542103856
   - textKey: answer.no
     rawText: 
     value: 1
@@ -38,7 +38,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947205898862981
+    - rid: 6561947268542103857
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
@@ -49,7 +49,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 6561947205898862980
+    - rid: 6561947268542103856
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: retry
@@ -57,7 +57,7 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 6561947205898862981
+    - rid: 6561947268542103857
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: title

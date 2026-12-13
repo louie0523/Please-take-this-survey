@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1f4e57ab4e40b444a4c6cfee2dc4672, type: 3}
+  m_Name: ex_q_030
+  m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
+  id: ex_q_030
+  type: 2
+  textKeys:
+  - ex_q_030.text
+  truthKey: room
+  chance: 1
+  askIs: 0
+  askValue: 0
+  pool: []
+  showIf: []
+  answers: []
+  useRange: 1
+  rangeFrom: 1
+  rangeTo: 99
+  rangeStep: 1
+  rangeEffects: []
+  afterAny:
+  - rid: 6561947235138666570
+  - rid: 6561947235138666571
+  beforeShow: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 6561947235138666570
+      type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
+      data:
+        name: rush_room
+        f: 0
+        s: 
+        useAnswerValue: 1
+        i: 0
+    - rid: 6561947235138666571
+      type: {class: LieCheckChance, ns: , asm: Assembly-CSharp}
+      data:
+        question: {fileID: 11400000, guid: aaa366eae6c81c9439880e7d392873c7, type: 2}
+        steps:
+        - 0.1
+        - 0.3
+        - 0.7
+        - 1
+        counter: liecheck_step

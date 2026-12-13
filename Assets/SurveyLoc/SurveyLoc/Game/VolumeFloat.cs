@@ -31,10 +31,23 @@ public class VolumeFloat : MonoBehaviour
             if (comp == null || !comp.GetType().Name.Contains(componentName)) continue;
 
             var f = comp.GetType().GetField(fieldName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+
+            //이름 살짝 달라도 비슷한거 찾기~ (VignetteOpacity, _vignetteOpacity 같은거)
+            if (f == null)
+            {
+                string want = fieldName.Replace("_", "").ToLower();
+                foreach (var ff in comp.GetType().GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
+                {
+                    if (!typeof(VolumeParameter).IsAssignableFrom(ff.FieldType)) continue;
+                    if (ff.Name.Replace("_", "").ToLower().Contains(want)) { f = ff; break; }
+                }
+                if (f != null) Debug.Log($"[VolumeFloat] {fieldName} 대신 {f.Name} 씀");
+            }
+
             if (f == null)
             {
                 var names = "";
-                foreach (var ff in comp.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance))
+                foreach (var ff in comp.GetType().GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
                     if (typeof(VolumeParameter).IsAssignableFrom(ff.FieldType)) names += ff.Name + ", ";
                 Debug.LogWarning($"[VolumeFloat] {comp.GetType().Name}에 {fieldName} 없음. 후보: {names}");
                 return false;
@@ -46,7 +59,9 @@ public class VolumeFloat : MonoBehaviour
             return valueProp != null;
         }
 
-        Debug.LogWarning($"[VolumeFloat] 이름에 {componentName} 들어간 볼륨 컴포넌트 없음");
+        var all = "";
+        foreach (var comp in volume.profile.components) if (comp != null) all += comp.GetType().Name + ", ";
+        Debug.LogWarning($"[VolumeFloat] {volume.name}에 이름에 {componentName} 들어간 컴포넌트 없음. 있는거: {all}", volume);
         return false;
     }
 

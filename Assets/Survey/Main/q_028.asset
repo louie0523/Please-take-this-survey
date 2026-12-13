@@ -30,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947205898862959
+    - rid: 6561947268542103835
   - textKey: answer.no
     rawText: 
     value: 1
@@ -48,7 +48,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 6561947205898862959
+    - rid: 6561947268542103835
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: force_turn

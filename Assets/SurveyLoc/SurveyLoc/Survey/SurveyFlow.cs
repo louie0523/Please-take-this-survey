@@ -154,6 +154,14 @@ public class SurveyFlow
         else inserted.AddFirst(q);
     }
 
+    //치트용~ 끼운거 다 버리고 마지막 본 문항으로
+    public void SkipToLast()
+    {
+        inserted.Clear();
+        pendingInsert.Clear();
+        index = Math.Max(0, main.Count - 1);
+    }
+
     public void SkipTo(string id)
     {
         int i = main.FindIndex(x => x != null && x.id == id);

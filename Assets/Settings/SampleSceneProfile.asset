@@ -366,7 +366,7 @@ MonoBehaviour:
     m_Value: 1
   ColorPrecision:
     m_OverrideState: 1
-    m_Value: 35
+    m_Value: 200
   EnableDither:
     m_OverrideState: 1
     m_Value: 1

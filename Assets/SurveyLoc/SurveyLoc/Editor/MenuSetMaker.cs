@@ -45,6 +45,7 @@ public static class MenuSetMaker
         T("cut.wall", "벽... {wall}...", "The walls... {wall}...");
         T("cut.room", "방 번호... {room}번...", "Room number... {room}...");
         T("cut.light", "조명... {light}...", "The light... {light}...");
+        T("cut.skip", "SPACE / 클릭: 다음    ESC: 건너뛰기", "SPACE / Click: Next    ESC: Skip");
         T("wall.0", "콘크리트", "concrete");
         T("wall.1", "타일", "tile");
         T("wall.2", "철판", "steel plate");
@@ -94,7 +95,7 @@ public static class MenuSetMaker
         No(afterEnd, 1, new SetFlag { flag = "after_ending", on = false });
 
         //타이틀: 질문 = 게임 이름, 답 5개
-        var title = Q(M, pre + "menu_title", QType.Menu, "Please take this survey", "Please take this survey");
+        var title = Q(M, pre + "menu_title", QType.Menu, "이 설문조사에 응해 주십시오", "Please take this survey");
         A(title, "게임 시작", "Start Game", 0, false, new RaiseEvent { name = "play" });
         A(title, "게임 규칙", "How to Play", 1, false, new RaiseEvent { name = "rules" });
         A(title, "설정", "Settings", 2, false, new InsertQuestion { question = settings });

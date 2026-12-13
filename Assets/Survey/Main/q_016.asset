@@ -27,34 +27,27 @@ MonoBehaviour:
     rawText: 
     value: 0
     isang: 0
-    onlyLangs: 00000000
+    onlyLangs: 
     showIf: []
     effects: []
   - textKey: q_016.a1
     rawText: 
     value: 1
     isang: 0
-    onlyLangs: 00000000
+    onlyLangs: 
     showIf: []
     effects: []
   - textKey: q_016.a2
     rawText: 
     value: 2
     isang: 0
-    onlyLangs: 01000000
+    onlyLangs: 
     showIf: []
     effects: []
   - textKey: q_016.a3
     rawText: 
     value: 3
-    isang: 0
-    onlyLangs: 01000000
-    showIf: []
-    effects: []
-  - textKey: q_016.a4
-    rawText: 
-    value: 4
-    isang: 0
+    isang: 1
     onlyLangs: 
     showIf: []
     effects: []
@@ -64,21 +57,21 @@ MonoBehaviour:
   rangeStep: 1
   rangeEffects: []
   afterAny:
-  - rid: 6561947205898862986
+  - rid: 6561947268542103866
   beforeShow: []
   references:
     version: 2
     RefIds:
-    - rid: 6561947205898862986
+    - rid: 6561947268542103866
       type: {class: Chance, ns: , asm: Assembly-CSharp}
       data:
         p: 0.5
         then:
-        - rid: 6561947205898862987
-        - rid: 6561947205898862988
+        - rid: 6561947268542103867
+        - rid: 6561947268542103868
         otherwise:
-        - rid: 6561947205898862989
-    - rid: 6561947205898862987
+        - rid: 6561947268542103869
+    - rid: 6561947268542103867
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: light_flicker
@@ -86,12 +79,12 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 6561947205898862988
+    - rid: 6561947268542103868
       type: {class: SetTruth, ns: , asm: Assembly-CSharp}
       data:
         truthKey: flicker
         value: 0
-    - rid: 6561947205898862989
+    - rid: 6561947268542103869
       type: {class: SetTruth, ns: , asm: Assembly-CSharp}
       data:
         truthKey: flicker

@@ -62,10 +62,18 @@ public class ErrorDisplay : MonoBehaviour
         text.text = Corrupt(string.Format(format, label, max, max));
     }
 
+    //죽음 화면 나오면 끄기~
+    public void Mute()
+    {
+        if (loopSource != null) loopSource.Stop();
+        if (dingSource != null) dingSource.Stop();
+        enabled = false; //글자 깨지는것도 멈춤
+    }
+
     void Break()
     {
         broken = true;
-        if (screen != null) screen.ShowMessage(blockedKey); //설문 막아버림
+        if (screen != null) screen.ShowMessage(runner != null && !string.IsNullOrEmpty(runner.AlarmMessageKey) ? runner.AlarmMessageKey : blockedKey); //설문 막아버림
         if (monitor != null) monitor.ForceGlitch(true);
         if (loopSource != null)
         {

@@ -43,18 +43,18 @@ MonoBehaviour:
   rangeStep: 1
   rangeEffects: []
   afterAny:
-  - rid: 6561947205898862997
-  - rid: 6561947205898862998
+  - rid: 6561947268542103879
+  - rid: 6561947268542103880
   beforeShow: []
   references:
     version: 2
     RefIds:
-    - rid: 6561947205898862997
+    - rid: 6561947268542103879
       type: {class: UisimByAnswer, ns: , asm: Assembly-CSharp}
       data:
         amount: 10
         noMul: 0.4
-    - rid: 6561947205898862998
+    - rid: 6561947268542103880
       type: {class: LieCheckChance, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: 3c100ad0ffb984146bf40afef9192e99, type: 2}

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1f4e57ab4e40b444a4c6cfee2dc4672, type: 3}
+  m_Name: q_070
+  m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
+  id: q_070
+  type: 2
+  textKeys: []
+  truthKey: 
+  chance: 1
+  askIs: 0
+  askValue: 0
+  pool:
+  - {fileID: 11400000, guid: aed7d6099b1bb604ea7363d1f2f85f52, type: 2}
+  - {fileID: 11400000, guid: 31ea12af23d320f45b3d62d115a1acb4, type: 2}
+  - {fileID: 11400000, guid: b57677b392bcfb9468f50c9ea1b10756, type: 2}
+  - {fileID: 11400000, guid: 88b6a478da043a94cb5e4897b141b79a, type: 2}
+  - {fileID: 11400000, guid: 238406e56f773ea48ac4d42eb2b99f15, type: 2}
+  - {fileID: 11400000, guid: d342b09a1b8ea794fae73403bfc63067, type: 2}
+  - {fileID: 11400000, guid: f68ee0666b6549d4cb41061aeed81789, type: 2}
+  - {fileID: 11400000, guid: 53c692c7ccf3de84288f0c4bb6798129, type: 2}
+  - {fileID: 11400000, guid: 2c20baf94b68b924b82a159302e7aa0c, type: 2}
+  - {fileID: 11400000, guid: 469030c3467cb67419ad662081c47155, type: 2}
+  showIf: []
+  answers: []
+  useRange: 0
+  rangeFrom: 0
+  rangeTo: 100
+  rangeStep: 1
+  rangeEffects: []
+  afterAny: []
+  beforeShow: []
+  references:
+    version: 2
+    RefIds: []

@@ -7,6 +7,7 @@ end.thanks,설문에 응해 주셔서 감사합니다.,Thank you for completing 
 cut.wall,벽... {wall}...,The walls... {wall}...,,,
 cut.room,방 번호... {room}번...,Room number... {room}...,,,
 cut.light,조명... {light}...,The light... {light}...,,,
+cut.skip,SPACE / 클릭: 다음    ESC: 건너뛰기,SPACE / Click: Next    ESC: Skip,,,
 wall.0,콘크리트,concrete,,,
 wall.1,타일,tile,,,
 wall.2,철판,steel plate,,,
@@ -23,52 +24,109 @@ menu_settings.text,변경할 설정을 선택해 주십시오.,Please select a s
 menu_credits.text,제작: bellow\nVoice/SFX by elevenlabs.io\n에셋 : 링크 참조(itch.io)에 개시함.\n\n플레이해 주셔서 감사합니다.,Made by: bellow\nVoice/SFX by elevenlabs.io\nAssets: see the link (posted on itch.io).\n\nThank you for playing.,,,Menu
 menu_lang_first.text,언어를 선택해 주십시오.\nSelect Language,언어를 선택해 주십시오.\nSelect Language,,,Menu
 menu_after_end.text,크레딧을 보시겠습니까?,Would you like to view the credits?,,,Menu
-menu_title.text,Please take this survey,Please take this survey,,,Menu
+menu_title.text,이 설문조사에 응해 주십시오,Please take this survey,,,Menu
 menu_screen.a0,전체 화면,Fullscreen,,,답 value=0
 menu_screen.a1,창 화면,Windowed,,,답 value=1
 menu_settings.a0,사운드,Sound,,,답 value=0
 menu_settings.a1,화면,Display,,,답 value=1
 menu_settings.a2,언어,Language,,,답 value=2
-menu_title.a0,게임 시작,Start Game,,,답 value=0
-menu_title.a1,게임 규칙,How to Play,,,답 value=1
+menu_title.a0,설문조사 시작,Start Survey,,,답 value=0
+menu_title.a1,설문조사 규칙,How to Survey,,,답 value=1
 menu_title.a2,설정,Settings,,,답 value=2
 menu_title.a3,크레딧,Credits,,,답 value=3
 menu_title.a4,게임 종료,Quit,,,답 value=4
 answer.dontknow,모르겠습니다,I don't know,,,
 q.progress,문항 {now} / {total},Question {now} / {total},,,
+end.main,설문에 응해 주셔서 감사합니다.\n우측 보관함에 비치된 약을 복용하신 후 퇴실하실 수 있습니다.,Thank you for completing the survey.\nYou may leave after taking the medication provided in the cabinet to your right.,,,
 captcha.title,인간이 맞습니까?,Are you human?,,,
 alarm.rnd,귀하의 응답은 사내 R&D 부서에게 전달됩니다.\n감사합니다.,Your responses will be forwarded to our R&D department.\nThank you.,,,
 captcha.verify,확인,Verify,,,
+captcha.p,이상한 부분을 모두 선택해 주십시오.,Select all the strange parts.,,,
+captcha.fail,확인 결과: 귀하가 사람인지 무엇인지 불분명합니다.\n설문을 종료합니다.,Verification result: It is unclear whether you are human or something else.\nThe survey will now end.,,,
+attack.msg,전부 당신이 자초한 일이에요.\n행운을 빌게요.,You brought all of this on yourself.\nGood luck.,,,
+death.cause.captcha,귀하의 신원이 대체되었을 가능성이 확인되어\n본 설문을 종료하였습니다.,We have identified a possibility that you have been replaced.\nThis survey has therefore been terminated.,,,
 captcha.p_eyes,눈이 있는 사진을 모두 선택해 주십시오.,Select all images with eyes.,,,
-death.cause.door,귀하는 조사원이 문 앞에 있을 때 응답하셨습니다.\n감사합니다.,You responded while the surveyor was at your door.\nThank you.,,,
+death.cause.door,귀하는 인사담당부 직원이 문 앞에 있을 때 응답하셨습니다.\n감사합니다.,You responded while an HR staff member was at your door.\nThank you.,,,
 death.cause.mismatch,귀하의 응답이 3회 불일치했습니다.\n좀 더 좋은 품질의 설문조사를 이끌어 주시길 바랍니다.,Your responses did not match 3 times.\nPlease help us conduct a survey of better quality.,,,
 death.cause.found,귀하의 응답으로 귀하의 위치가 확인되었습니다.\n협조에 감사드립니다.,Your location was confirmed by your responses.\nThank you for your cooperation.,,,
-death.cause.room,조사원이 귀하의 호실에 먼저 도착하였습니다.\n감사합니다.,The surveyor reached your room first.\nThank you.,,,
+death.cause.room,인사담당부 직원이 귀하의 호실에 먼저 도착하였습니다.\n감사합니다.,An HR staff member reached your room first.\nThank you.,,,
 q_death.text,{cause}귀하는 설문조사를 완료하지 못하셨습니다.\n다시 설문조사를 해 주시겠습니까?,{cause}You were unable to complete the survey.\nWould you like to take the survey again?,,,Menu
 q_looked_back.text,방금 뒤를 돌아보셨습니까?,Did you just look behind you?,,,Creepy
 q_hesitate.text,응답을 망설이고 계십니까?,Are you hesitating to answer?,,,Creepy
-q_lie.text,혹시 방금 질문을 거짓으로 작성하지 않으셨습니까?,Did you perhaps answer the previous question falsely?,,,LieCheck
+q_lie.text,방금 질문에 거짓으로 응답하셨습니까?,Did you answer the previous question falsely?,,,LieCheck
 q_sori.text,방금 소리를 들으셨습니까?,Did you just hear something?,,,Event
 q_001.text,귀하의 성별은 무엇입니까?,What is your gender?,,,Normal
-q_004.text,하루 평균 수면 시간은 어느 정도입니까?,"On average, how many hours do you sleep per day?",,,Normal
+q_031.text,귀하의 연령대를 선택해 주십시오.,Please select your age group.,,,Normal
 q_022.text,현재 직업을 선택해 주십시오.,Please select your current occupation.,,,Normal
+q_004.text,하루 평균 수면 시간은 어느 정도입니까?,"On average, how many hours do you sleep per day?",,,Normal
+q_032.text,현재 거주하시는 주거 형태는 무엇입니까?,What type of home do you live in?,,,Normal
 q_023.text,하루에 커피를 몇 잔 마십니까?,How many cups of coffee do you drink a day?,,,Normal
 q_024.text,혼자 거주하고 계십니까?,Do you live alone?,,,Normal
+q_033.text,아침 식사를 하십니까?,Do you eat breakfast?,,,Normal
+q_034.text,반려동물을 키우고 계십니까?,Do you have a pet?,,,Normal
+q_035.text,하루 평균 스마트폰 사용 시간은 어느 정도입니까?,How long do you use your smartphone per day?,,,Normal
+q_036.text,일주일에 운동을 몇 번 하십니까?,How many times a week do you exercise?,,,Normal
+q_037.text,가장 좋아하는 계절은 무엇입니까?,What is your favorite season?,,,Normal
+q_009.text,최근 이사를 고려한 적이 있습니까?,Have you recently considered moving?,,,Normal
+q_038.text,주로 이용하시는 이동 수단은 무엇입니까?,What is your main means of transportation?,,,Normal
+q_011.text,최근 악몽을 꾸신 적이 있습니까?,Have you had any nightmares recently?,,,Normal
+q_039.text,잠들 때 불을 켜 두십니까?,Do you sleep with the lights on?,,,Normal
+q_025.text,잠들기 전 문단속을 확인하십니까?,Do you check that the doors are locked before going to sleep?,,,Normal
 q_006.text,불이 꺼진 방에서 침대 아래의 손을 본 적이 있습니까?,Have you ever seen a hand under the bed in a dark room?,,,Creepy
 q_007.text,그 눈은 지금도 보입니까?,Can you still see those eyes?,,,Creepy
-q_009.text,최근 이사를 고려한 적이 있습니까?,Have you recently considered moving?,,,Normal
-q_011.text,최근 악몽을 꾸신 적이 있습니까?,Have you had any nightmares recently?,,,Normal
 q_012.text,귀하는 지금 이 설문을 혼자 하고 계십니까?,Are you taking this survey alone right now?,,,Creepy
-q_025.text,잠들기 전 문단속을 확인하십니까?,Do you check that the doors are locked before going to sleep?,,,Normal
+q_040.text,이웃과 인사를 나누십니까?,Do you greet your neighbors?,,,Normal
+q_041.text,귀하는 신의 존재를 믿습니까?,Do you believe in God?,,,Normal
+q_042.text,최근 느끼시는 스트레스 정도는 어떻습니까?,How stressed have you felt recently?,,,Normal
 q_026.text,옷장 문이 저절로 열린 적이 있습니까?,Has your closet door ever opened by itself?,,,Creepy
 q_027.text,가장 최근에 다른 사람과 대화한 것은 언제입니까?,When did you last talk to another person?,,,Normal
+q_043.text,지금 무서우십니까?,Are you scared right now?,,,Creepy
+q_045.text,같은 꿈을 반복해서 꾸신 적이 있습니까?,Have you ever had the same dream over and over?,,,Normal
 q_014.text,혹시 지금 거짓말을 하고 계십니까?,Are you lying right now?,,,Creepy
+q_046.text,마지막으로 거울을 본 것은 언제입니까?,When did you last look in a mirror?,,,Creepy
 q_016.text,가장 좋아하는 음식은 무엇입니까?,What is your favorite food?,,,Normal
 q_019.text,방금 조명이 잠깐 꺼졌던 것을 눈치채셨습니까?,Did you notice the light went out for a moment just now?,,,Event
-q_017.text,거기 있지?,"You're there, aren't you?",,,Creepy
+q_047.text,본 설문 진행 중 창문에서 인기척이 느껴지더라도 보지 마십시오.\n이해하셨습니까?,"Even if you sense someone at the window during this survey, do not look.\nDo you understand?",,,Creepy
+q_048.text,집에 최소 2명 이상의 귀하가 존재한다는 사실을 인지하고 계십니까?,Are you aware that there are at least two of you in your home?,,,Creepy
+q_049.text,집 모퉁이에서 귀하와 똑같은 얼굴을 마주친 적이 있습니까?,Have you ever met a face identical to yours around a corner of your home?,,,Creepy
+q_050.text,귀하의 집 계단은 몇 칸입니까?,How many steps are there on your stairs?,,,Creepy
+q_051.text,자주 입는 셔츠의 색은 무슨 색입니까?,What color is the shirt you often wear?,,,Creepy
+q_052.text,지금 책상 밑에 무언가 있는지 알고 싶습니까?,Do you want to know if there is something under your desk right now?,,,Creepy
+q_053.text,최근 귀하가 간 적 없는 곳에서 귀하를 마주쳤다는 연락이 늘었습니까?,Have you recently been getting more messages from people who saw you in places you've never been?,,,Creepy
+q_017.text,그 여성이 아직 그곳에 있을 것 같습니까?,Do you think that woman is still there?,,,Creepy
+q_054.text,최근 가족 중 한 명의 행동이 이상하다고 느끼십니까?,Have you recently felt that a family member is acting strangely?,,,Creepy
+q_055.text,그 사람은 교체된 것 같습니까?,Do you think that person has been replaced?,,,Creepy
+q_056.text,자기 전 창문에 비친 얼굴을 애써 무시하고 주무신 적이 있으십니까?,Have you ever forced yourself to ignore a face in the window and gone to sleep?,,,Creepy
+q_057.text,새벽 3시 이후 현관 초인종이 울린 적이 있습니까?,Has your doorbell ever rung after 3 a.m.?,,,Creepy
+q_058.text,그때 들어온 사람은 지금도 집에 있습니까?,Is the person who came in still in your home?,,,Creepy
+q_059.text,어릴 적 상상 속 친구가 있었습니까?,Did you have an imaginary friend as a child?,,,Normal
+q_060.text,그 친구는 지금 어디에 있습니까?,Where is that friend now?,,,Creepy
+q_061.text,손가락의 개수를 세어 주십시오.,Please count your fingers.,,,Creepy
+q_062.text,1372 - 148은 무엇입니까?,What is 1372 - 148?,,,Creepy
+q_063.text,거울 속 귀하가 귀하보다 늦게 움직인 적이 있습니까?,Has your reflection ever moved later than you?,,,Creepy
+q_064.text,넣어 둔 적 없는 음식이 냉장고에 들어 있던 적이 있습니까?,Have you ever found food in your fridge that you never put there?,,,Creepy
+q_065.text,가족사진 속 인원이 실제 가족 수와 달랐던 적이 있습니까?,Has the number of people in your family photo ever differed from your actual family?,,,Creepy
+q_066.text,다음 문항은 읽지 마십시오.,Do not read the next question.,,,Creepy
+q_067.text,읽으셨군요.\n계속하시겠습니까?,You read it.\nWould you like to continue?,,,Creepy
+q_068.text,귀하의 그림자는 지금 귀하와 같은 방향을 보고 있습니까?,Is your shadow facing the same direction as you right now?,,,Creepy
+q_069.text,잠든 사이 귀하의 휴대전화에서 보낸 적 없는 메시지가 발송된 적이 있습니까?,Has your phone ever sent a message you never wrote while you were asleep?,,,Creepy
 q_028.text,지금 등 뒤를 확인해 주시겠습니까?,Could you check behind you right now?,,,Creepy
+q_071.text,지금 이 방에 계신 분의 수를 선택해 주십시오.,Please select the number of people in this room right now.,,,Creepy
+q_072.text,지금 들리는 숨소리는 귀하의 것입니까?,Is the breathing you hear right now your own?,,,Creepy
+q_073.text,조금 전 화면이 어두워졌던 것을 인지하셨습니까?,Did you notice the screen went dark a moment ago?,,,Event
+q_074.text,귀하는 오늘 아침 귀하의 집에서 일어나셨습니까?,Did you wake up in your own home this morning?,,,Creepy
+q_075.text,귀하는 귀하가 맞으십니까?,Are you really you?,,,Creepy
+q_076b.text,정말로 그렇게 생각하십니까?,Do you really think so?,,,Creepy
+q_076.text,이 모든 일은 무엇 때문에 발생한 것 같습니까?,Why do you think all of this is happening?,,,Creepy
+q_077.text,최근 귀하의 이름이 기억나지 않았던 적이 있습니까?,Have you recently been unable to remember your own name?,,,Creepy
+q_078.text,설문 중 화면에 귀하를 부르는 소리가 들려도 답하지 마십시오.\n확인하셨습니까?,"Even if you hear something calling you during the survey, do not answer.\nDo you understand?",,,Creepy
+q_079.text,본 설문은 몇 번째 응시입니까?,How many times have you taken this survey?,,,Creepy
+q_080.text,귀하가 지금 생각하는 사람은 아직 그 사람이 맞습니까?,Is the person you're thinking of still that person?,,,Creepy
+q_081.text,이 설문이 끝난 뒤 돌아가실 곳이 있습니까?,Do you have a place to return to after this survey?,,,Creepy
 q_029.text,이 설문이 길다고 느끼십니까?,Do you feel this survey is long?,,,Normal
 q_030.text,현재 계신 방은 몇 호실입니까?,What is your room number?,,,Tracking
+q_082.text,귀하의 응답은 귀하가 직접 선택한 것입니까?,Were your answers chosen by you?,,,Creepy
+q_083.text,본 설문을 다른 분께 추천하시겠습니까?,Would you recommend this survey to someone else?,,,Normal
 q_021.text,본 설문에 성실히 응답하셨습니까?,Did you answer this survey honestly?,,,Normal
 q_light_0.text,현재 계신 방의 조명은 빨간색입니까?,Is the light in your room red?,,,Tracking 예/아니오 light=0
 q_light_1.text,현재 계신 방의 조명은 파란색입니까?,Is the light in your room blue?,,,Tracking 예/아니오 light=1
@@ -89,35 +147,129 @@ q_ones_6.text,현재 계신 방 번호의 끝자리는 6입니까?,Does your roo
 q_ones_7.text,현재 계신 방 번호의 끝자리는 7입니까?,Does your room number end in 7?,,,Tracking 예/아니오 room_ones=7
 q_ones_8.text,현재 계신 방 번호의 끝자리는 8입니까?,Does your room number end in 8?,,,Tracking 예/아니오 room_ones=8
 q_ones_9.text,현재 계신 방 번호의 끝자리는 9입니까?,Does your room number end in 9?,,,Tracking 예/아니오 room_ones=9
+q_tens_0.text,현재 계신 방 번호의 십의 자리는 0입니까?,Is the tens digit of your room number 0?,,,Tracking 예/아니오 room_tens=0
+q_tens_1.text,현재 계신 방 번호의 십의 자리는 1입니까?,Is the tens digit of your room number 1?,,,Tracking 예/아니오 room_tens=1
+q_tens_2.text,현재 계신 방 번호의 십의 자리는 2입니까?,Is the tens digit of your room number 2?,,,Tracking 예/아니오 room_tens=2
+q_tens_3.text,현재 계신 방 번호의 십의 자리는 3입니까?,Is the tens digit of your room number 3?,,,Tracking 예/아니오 room_tens=3
+q_tens_4.text,현재 계신 방 번호의 십의 자리는 4입니까?,Is the tens digit of your room number 4?,,,Tracking 예/아니오 room_tens=4
+q_tens_5.text,현재 계신 방 번호의 십의 자리는 5입니까?,Is the tens digit of your room number 5?,,,Tracking 예/아니오 room_tens=5
+q_tens_6.text,현재 계신 방 번호의 십의 자리는 6입니까?,Is the tens digit of your room number 6?,,,Tracking 예/아니오 room_tens=6
+q_tens_7.text,현재 계신 방 번호의 십의 자리는 7입니까?,Is the tens digit of your room number 7?,,,Tracking 예/아니오 room_tens=7
+q_tens_8.text,현재 계신 방 번호의 십의 자리는 8입니까?,Is the tens digit of your room number 8?,,,Tracking 예/아니오 room_tens=8
+q_tens_9.text,현재 계신 방 번호의 십의 자리는 9입니까?,Is the tens digit of your room number 9?,,,Tracking 예/아니오 room_tens=9
 q_004.text2,평소 하루에 몇 시간 주무십니까?,How many hours do you usually sleep a day?,,,문장 변형
 q_001.a0,남성,Male,,,답 value=0
 q_001.a1,여성,Female,,,답 value=1
 q_001.a2,응답하지 않음,Prefer not to say,,,답 value=2
-q_004.a0,4시간 이하,4 hours or less,,,답 value=0
-q_004.a1,5~7시간,5-7 hours,,,답 value=1
-q_004.a2,8시간 이상,8 hours or more,,,답 value=2
+q_031.a0,10대,Teens,,,답 value=0
+q_031.a1,20대,20s,,,답 value=1
+q_031.a2,30대,30s,,,답 value=2
+q_031.a3,40대 이상,40s or older,,,답 value=3
 q_022.a0,학생,Student,,,답 value=0
 q_022.a1,직장인,Office worker,,,답 value=1
 q_022.a2,자영업,Self-employed,,,답 value=2
 q_022.a3,무직,Unemployed,,,답 value=3
 q_022.a4,응답하지 않음,Prefer not to say,,,답 value=4
+q_004.a0,4시간 이하,4 hours or less,,,답 value=0
+q_004.a1,5~7시간,5-7 hours,,,답 value=1
+q_004.a2,8시간 이상,8 hours or more,,,답 value=2
+q_032.a0,아파트,Apartment,,,답 value=0
+q_032.a1,단독주택,House,,,답 value=1
+q_032.a2,원룸,Studio,,,답 value=2
+q_032.a3,기숙사,Dormitory,,,답 value=3
 q_023.a0,마시지 않음,None,,,답 value=0
 q_023.a1,1잔,One,,,답 value=1
 q_023.a2,2잔,Two,,,답 value=2
-q_023.a3,3잔 이상,Three or more,,,답 value=3
+q_023.a3,거울 속 나의 손 개수만큼,As many as the hands of the me in the mirror,,,답 value=3
+q_024.a2,아닐겁니다.,Probably not.,,,답 value=2
+q_034.a2,인육을 잘 먹습니다.,It eats human flesh well.,,,답 value=2
+q_035.a0,2시간 이하,2 hours or less,,,답 value=0
+q_035.a1,2~5시간,2-5 hours,,,답 value=1
+q_035.a2,5시간 이상,5 hours or more,,,답 value=2
+q_036.a0,하지 않음,Never,,,답 value=0
+q_036.a1,1~2회,1-2 times,,,답 value=1
+q_036.a2,3회 이상,3 or more times,,,답 value=2
+q_037.a0,봄,Spring,,,답 value=0
+q_037.a1,여름,Summer,,,답 value=1
+q_037.a2,가을,Autumn,,,답 value=2
+q_037.a3,겨울,Winter,,,답 value=3
+q_037.a4,탈피기,Molting season,,,답 value=4
+q_009.a2,집에 있는 나 때문에,Because of the me who lives in my house,,,답 value=2
+q_038.a0,대중교통,Public transport,,,답 value=0
+q_038.a1,자가용,Car,,,답 value=1
+q_038.a2,도보,Walking,,,답 value=2
+q_038.a3,해당 없음,Not applicable,,,답 value=3
+q_011.a2,악몽보다 더 심한 것이 있습니다.,There is something worse than nightmares.,,,답 value=2
+q_039.a2,거울 속 나와 눈이 마주칠 것 같습니다.,I feel like I'll meet the eyes of the me in the mirror.,,,답 value=2
 q_006.a0,빨간색 손톱,Red fingernails,,,답 value=0
 q_006.a1,검지가 없었다,It had no index finger,,,답 value=1
 q_006.a2,눈이 보였다,I saw eyes,,,답 value=2
 q_012.a2,누군가 보고 있습니다,Someone is watching,,,답 value=2
+q_040.a2,하루 아침에 점의 위치가 뒤바뀌었습니다.,"Overnight, my moles switched places.",,,답 value=2
+q_041.a3,본 적 있습니다.,I have seen it.,,,답 value=3
+q_042.a0,낮음,Low,,,답 value=0
+q_042.a1,보통,Moderate,,,답 value=1
+q_042.a2,높음,High,,,답 value=2
+q_042.a3,미안합니다,I'm sorry,,,답 value=3
 q_026.a0,없다,Never,,,답 value=0
 q_026.a1,한 번 있다,Once,,,답 value=1
 q_026.a2,지금 열려 있다,It is open right now,,,답 value=2
 q_027.a0,오늘,Today,,,답 value=0
 q_027.a1,이번 주,This week,,,답 value=1
 q_027.a2,한 달 전,A month ago,,,답 value=2
-q_027.a3,기억나지 않는다,I don't remember,,,답 value=3
-q_016.a0,김치찌개,Kimchi stew,,,답 value=0
-q_016.a1,떡볶이,Tteokbokki,,,답 value=1
-q_016.a2,피자,Pizza,,,답 value=2
-q_016.a3,햄버거,Burger,,,답 value=3
-q_016.a4,아무거나,Anything,,,답 value=4
+q_027.a3,기억이 나지 않습니다,I can't remember,,,답 value=3
+q_043.a2,흥분됩니다,I'm excited,,,답 value=2
+q_045.a2,꿈 속에서 자꾸 그 남자와 마주칩니다,I keep running into that man in my dreams,,,답 value=2
+q_046.a0,오늘,Today,,,답 value=0
+q_046.a1,어제,Yesterday,,,답 value=1
+q_046.a2,기억나지 않습니다,I don't remember,,,답 value=2
+q_046.a3,거울에서 비칩니다,It's showing in the mirror,,,답 value=3
+q_016.a0,햄버거,Burger,,,답 value=0
+q_016.a1,피자,Pizza,,,답 value=1
+q_016.a2,스테이크,Steak,,,답 value=2
+q_016.a3,싱싱한 손가락,Fresh fingers,,,답 value=3
+q_047.a2,방금 보았습니다.,I just looked.,,,답 value=2
+q_050.a0,13칸,13,,,답 value=0
+q_050.a1,14칸,14,,,답 value=1
+q_050.a2,셀 때마다 다릅니다,It changes every time I count,,,답 value=2
+q_050.a3,계단이 없습니다,There are no stairs,,,답 value=3
+q_051.a0,파란색,Blue,,,답 value=0
+q_051.a1,하얀색,White,,,답 value=1
+q_051.a2,땅에서 굳어가는 혈액 색,The color of blood drying on the ground,,,답 value=2
+q_052.a1,알고 싶지 않습니다,I don't want to know,,,답 value=1
+q_052.a2,모른 척하고 있습니다,I'm pretending not to know,,,답 value=2
+q_017.a2,"그저께 가봤는데, 없었습니다.",I went there the day before yesterday. She wasn't there.,,,답 value=2
+q_057.a0,없다,Never,,,답 value=0
+q_057.a1,있다,Yes,,,답 value=1
+q_057.a2,문을 열어 주었다,I opened the door,,,답 value=2
+q_058.a2,환풍구에서 살고 있습니다,They live in the vent,,,답 value=2
+q_060.a0,기억나지 않습니다,I don't remember,,,답 value=0
+q_060.a1,떠났습니다,They left,,,답 value=1
+q_060.a2,옆에 있습니다,Right next to me,,,답 value=2
+q_061.a0,10개,10,,,답 value=0
+q_061.a1,11개,11,,,답 value=1
+q_061.a2,세지 않겠습니다,I won't count them,,,답 value=2
+q_062.a0,1224,1224,,,답 value=0
+q_062.a1,12월 24일,December 24th,,,답 value=1
+q_062.a2,그때까지 어떻게 살아 있었을까?,How did I stay alive until then?,,,답 value=2
+q_066.a0,확인했습니다,Understood,,,답 value=0
+q_067.a1,예.,Yes.,,,답 value=1
+q_071.a0,1명,1,,,답 value=0
+q_071.a1,2명,2,,,답 value=1
+q_071.a2,3명 이상,3 or more,,,답 value=2
+q_071.a3,세지 않겠습니다,I won't count,,,답 value=3
+q_072.a2,숨을 참겠습니다,I'll hold my breath,,,답 value=2
+q_075.a3,맞을 겁니다,I should be,,,답 value=3
+q_076.a0,그 여자를 죽여서,Because I killed that woman,,,답 value=0
+q_076.a1,그 여자를 묻어서,Because I buried that woman,,,답 value=1
+q_076.a2,재작년 7월 15일 의식을 진행해서,"Because of the ritual on July 15th, two years ago",,,답 value=2
+q_077.a2,그가 알고 있었습니다,He knew,,,답 value=2
+q_078.a1,이미 답하였습니다.,I already answered.,,,답 value=1
+q_079.a0,처음입니다,This is my first time,,,답 value=0
+q_079.a1,두 번째입니다,This is my second time,,,답 value=1
+q_079.a2,세지 않았습니다,I stopped counting,,,답 value=2
+q_080.a3,12일 전부터 바뀐 것 같습니다,I think they changed 12 days ago,,,답 value=3
+q_081.a2,이 곳보다 더합니다,It's worse than here,,,답 value=2
+q_082.a2,절반은 그렇습니다,Half of them were,,,답 value=2
+q_083.a2,집에 있는 존재에게 하겠습니다,I'll recommend it to the thing in my house,,,답 value=2
+q_021.a2,행복합니다,I'm happy,,,답 value=2

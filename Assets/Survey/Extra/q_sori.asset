@@ -30,7 +30,7 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects:
-    - rid: 6561947205898862976
+    - rid: 6561947268542103852
   - textKey: answer.no
     rawText: 
     value: 1
@@ -45,12 +45,12 @@ MonoBehaviour:
   rangeEffects: []
   afterAny: []
   beforeShow:
-  - rid: 6561947205898862977
-  - rid: 6561947205898862978
+  - rid: 6561947268542103853
+  - rid: 6561947268542103854
   references:
     version: 2
     RefIds:
-    - rid: 6561947205898862976
+    - rid: 6561947268542103852
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: uisim_near
@@ -58,7 +58,7 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 6561947205898862977
+    - rid: 6561947268542103853
       type: {class: RaiseEvent, ns: , asm: Assembly-CSharp}
       data:
         name: fake_voice
@@ -66,7 +66,7 @@ MonoBehaviour:
         s: 
         useAnswerValue: 1
         i: 0
-    - rid: 6561947205898862978
+    - rid: 6561947268542103854
       type: {class: SetTruth, ns: , asm: Assembly-CSharp}
       data:
         truthKey: sori

@@ -37,18 +37,25 @@ MonoBehaviour:
     onlyLangs: 
     showIf: []
     effects: []
+  - textKey: q_009.a2
+    rawText: 
+    value: 2
+    isang: 1
+    onlyLangs: 
+    showIf: []
+    effects: []
   useRange: 0
   rangeFrom: 0
   rangeTo: 100
   rangeStep: 1
   rangeEffects: []
   afterAny:
-  - rid: 6561947205898862979
+  - rid: 6561947268542103855
   beforeShow: []
   references:
     version: 2
     RefIds:
-    - rid: 6561947205898862979
+    - rid: 6561947268542103855
       type: {class: InsertQuestion, ns: , asm: Assembly-CSharp}
       data:
         question: {fileID: 11400000, guid: b3767ceea147d5b47975c7e68e5c8ca8, type: 2}

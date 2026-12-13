@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1f4e57ab4e40b444a4c6cfee2dc4672, type: 3}
+  m_Name: ex_q_003
+  m_EditorClassIdentifier: Assembly-CSharp::SurveyQuestion
+  id: ex_q_003
+  type: 2
+  textKeys: []
+  truthKey: 
+  chance: 1
+  askIs: 0
+  askValue: 0
+  pool:
+  - {fileID: 11400000, guid: 894b31d45f22b834a84133496b793a49, type: 2}
+  - {fileID: 11400000, guid: 0f2c5220904dbee44b4b9cb36e58c81b, type: 2}
+  - {fileID: 11400000, guid: afd8d8c258f5b6a4f9a38a35cc4a8bf6, type: 2}
+  - {fileID: 11400000, guid: 3c5510242530e69409f58682abb38629, type: 2}
+  showIf: []
+  answers: []
+  useRange: 0
+  rangeFrom: 0
+  rangeTo: 100
+  rangeStep: 1
+  rangeEffects: []
+  afterAny: []
+  beforeShow: []
+  references:
+    version: 2
+    RefIds: []

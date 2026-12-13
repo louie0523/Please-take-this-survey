@@ -47,7 +47,7 @@ MonoBehaviour:
   - textKey: q_023.a3
     rawText: 
     value: 3
-    isang: 0
+    isang: 1
     onlyLangs: 
     showIf: []
     effects: []

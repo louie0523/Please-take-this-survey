@@ -31,6 +31,7 @@ public class SurveyRunner : MonoBehaviour
     public SurveyScreen screen;
     public AudioSource sfx;
     public bool loop;               //메뉴용. 끝나면 처음부터 (플래그는 유지)
+    public string endMessageKey;    //끝나면 화면에 이 글 띄우고 설문 닫음 (메인: end.main)
     public bool startOnAwake = true;
 
     [Header("방 (비우면 방 생성 안함)")]
@@ -38,17 +39,35 @@ public class SurveyRunner : MonoBehaviour
     public List<RoomStat> roomStats = new List<RoomStat>();
 
     [Header("카운터")]
-    public int captchaAt = 3;       //이상한 답 n번이면 캡차
-    public int errorMax = 3;        //ERROR(거짓말+오답) 이만큼 차면 경보
+    public int errorMax = 3;        //MISMATCH(거짓말+오답) 이만큼 차면 경보
+    [Tooltip("MISMATCH 없이 이만큼 연속 답하면 MISMATCH -1 (0이면 안 깎음)")]
+    public int recoverEvery = 8;
+    public bool balanceStats = true;  //방 조명/벽 골고루
 
     public int Errors => Flow != null ? Flow.ctx.Geojit : 0;
     public bool Alarmed => alarmed;
+    public string AlarmCause { get; private set; } = "mismatch"; //죽은 이유 키 (death.cause.이거)
+    public string AlarmMessageKey { get; private set; }          //비면 ErrorDisplay 기본 문구
 
-    [Header("너무 빨리 답하면 캡차")]
-    public float fastAnswerTime = 0.6f;   //이거보다 빨리 Next 누르면 카운트 +1
-    public int fastNeed = 3;              //카운트 이만큼 쌓이면 캡차 (0이면 끔)
-    public int FastCount => fastStreak;
-    public bool skipFastOnRange = true;   //0~100 숫자 질문은 봐주기
+    //강제 경보~ (캡차 다 끝남 같은거)
+    public void ForceAlarm(string cause, string messageKey = null)
+    {
+        if (alarmed) return;
+        AlarmCause = cause;
+        AlarmMessageKey = messageKey;
+        if (Flow != null) Flow.ctx.counters[SurveyContext.GEOJIT] = Mathf.Max(errorMax, 1);
+        alarmed = true;
+        onAlarm?.Invoke();
+    }
+
+    [Header("캡차 스택 (이상한 답 or 너무 빠른 답 → +1, 다 차면 캡차 뜨고 0)")]
+    public int captchaAt = 3;             //스택 이만큼이면 캡차 (0이면 끔)
+    public bool stackCreepy = true;       //이상한 답(isang) +1
+    public bool stackFast = true;         //너무 빠른 답 +1
+    public float fastAnswerTime = 0.6f;   //이거보다 빨리 Next 누르면 빠른 답
+    public bool skipFastOnRange = true;   //1~99 숫자 질문은 봐주기
+    public int CaptchaStack => fastStreak;
+    public bool logCaptcha = true;        //콘솔에 스택 찍기 (다 맞추면 끄기)
 
     [Header("이벤트 (RaiseEvent 이름)")]
     public List<NamedEvent> events = new List<NamedEvent>();
@@ -68,7 +87,9 @@ public class SurveyRunner : MonoBehaviour
 
     bool alarmed;
     bool stopped;
-    int fastStreak;
+    int fastStreak;   //캡차 스택
+    int lastIsang;
+    int lastGeojit, cleanStreak;
 
     void Reset()
     {
@@ -97,8 +118,13 @@ public class SurveyRunner : MonoBehaviour
 
         Flow = new SurveyFlow(set);
         alarmed = false;
+        AlarmCause = "mismatch";
+        AlarmMessageKey = null;
         stopped = false;
         fastStreak = 0;
+        lastIsang = 0;
+        lastGeojit = 0;
+        cleanStreak = 0;
 
         if (keepFlags != null) Flow.ctx.flags.UnionWith(keepFlags);
 
@@ -141,10 +167,23 @@ public class SurveyRunner : MonoBehaviour
     public void MakeRooms()
     {
         Rooms.Clear();
+
+        //값 골고루 나눠주기 (조명 4종이면 각각 1/4씩)~
+        var bags = new Dictionary<string, List<int>>();
+        foreach (var s in roomStats)
+        {
+            var bag = new List<int>();
+            int span = s.max - s.min + 1;
+            for (int i = 0; i < roomCount; i++) bag.Add(s.min + i % Mathf.Max(1, span));
+            for (int i = bag.Count - 1; i > 0; i--) { int j = UnityEngine.Random.Range(0, i + 1); (bag[i], bag[j]) = (bag[j], bag[i]); }
+            bags[s.key] = bag;
+        }
+
         for (int n = 1; n <= roomCount; n++)
         {
             var r = new Room { number = n };
-            foreach (var s in roomStats) r.stats[s.key] = UnityEngine.Random.Range(s.min, s.max + 1);
+            foreach (var s in roomStats)
+                r.stats[s.key] = balanceStats ? bags[s.key][n - 1] : UnityEngine.Random.Range(s.min, s.max + 1);
 
             //방번호로 만드는 값들~
             r.stats["room"] = n;
@@ -163,25 +202,35 @@ public class SurveyRunner : MonoBehaviour
 
         bool captcha = false;
 
-        if (captchaAt > 0 && ctx.Isang >= captchaAt)
-        {
-            ctx.counters[SurveyContext.ISANG] = 0;
-            captcha = true;
-        }
+        //이상한 답 +1~
+        int isangNow = ctx.Isang;
+        if (stackCreepy && isangNow > lastIsang) fastStreak += isangNow - lastIsang;
+        lastIsang = isangNow;
 
-        //대충 찍는놈 잡기~
+        //대충 찍는놈 +1~
         bool rangeQ = ctx.LastAnswer != null && ctx.CurrentQuestion != null && skipFastOnRange && !string.IsNullOrEmpty(ctx.LastAnswer.rawText);
-        if (fastNeed > 0 && ctx.AnsweredCount > 0 && ctx.LastAnswerSeconds < fastAnswerTime && !rangeQ)
+        if (stackFast && ctx.AnsweredCount > 0 && ctx.LastAnswerSeconds < fastAnswerTime && !rangeQ)
+            fastStreak++;
+
+        if (logCaptcha && fastStreak > 0) Debug.Log($"[캡차] 스택 {fastStreak}/{captchaAt}", this);
+        if (captchaAt > 0 && fastStreak >= captchaAt)
         {
-            fastStreak++; //빨리 누름 +1 (쌓임)
-            if (fastStreak >= fastNeed)
-            {
-                captcha = true;
-                fastStreak = 0;
-            }
+            captcha = true;
+            fastStreak = 0; //뜨면 초기화
+            if (onCaptcha == null || onCaptcha.GetPersistentEventCount() == 0)
+                Debug.LogWarning("[캡차] 스택 다 찼는데 On Captcha 비어있음 → CaptchaScreen.Open 연결하기", this);
         }
 
         if (captcha) onCaptcha?.Invoke();
+
+        //한동안 안 틀리면 MISMATCH 하나 회복~
+        if (ctx.Geojit > lastGeojit) cleanStreak = 0;
+        else if (recoverEvery > 0 && ctx.Geojit > 0 && !alarmed && ++cleanStreak >= recoverEvery)
+        {
+            ctx.counters[SurveyContext.GEOJIT] = ctx.Geojit - 1;
+            cleanStreak = 0;
+        }
+        lastGeojit = ctx.Geojit;
 
         if (!alarmed && errorMax > 0 && ctx.Geojit >= errorMax)
         {
@@ -231,6 +280,7 @@ public class SurveyRunner : MonoBehaviour
     {
         if (stopped) return;
         onEnd?.Invoke();
-        if (loop) Begin();
+        if (loop) { Begin(); return; }
+        if (!string.IsNullOrEmpty(endMessageKey) && screen != null) screen.ShowMessage(endMessageKey);
     }
 }
